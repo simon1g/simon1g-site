@@ -4,13 +4,18 @@
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2e020d" id="theme-color-meta" />
   <meta name="description" content="Personal website of simon1g filled with my interests and about me" />
   <script>
     (function () {
       const theme = localStorage.getItem('theme') || 'dark';
+      const meta = document.getElementById('theme-color-meta');
       if (theme === 'light') {
         document.documentElement.setAttribute('data-theme', 'light');
+        if (meta) meta.setAttribute('content', '#ffffff');
+      } else {
+        if (meta) meta.setAttribute('content', '#2e020d');
       }
     })();
   </script>

@@ -14,10 +14,13 @@ export default function ThemeToggle() {
 
     useEffect(() => {
         const root = document.documentElement;
+        const meta = document.getElementById('theme-color-meta');
         if (theme === 'light') {
             root.setAttribute('data-theme', 'light');
+            if (meta) meta.setAttribute('content', '#ffffff');
         } else {
             root.removeAttribute('data-theme');
+            if (meta) meta.setAttribute('content', '#2e020d');
         }
         localStorage.setItem('theme', theme);
     }, [theme]);
