@@ -52,32 +52,34 @@ def optimize_image(path: Path):
             width, height = img.size
             
             if is_pixelart:
-                output_path = path.with_suffix(".webp")
-                # For pixel art, we want lossless WebP and NO resizing
                 if is_already_webp: return 
-                
+                output_path = path.with_suffix(".webp")
                 print(f"Applying lossless optimization for pixelart: {path.name}")
                 img.save(output_path, "WEBP", lossless=True, optimize=True)
-                if not is_already_webp: path.unlink()
+                path.unlink()
             else:
                 if img.mode in ("RGBA", "P"):
                     img = img.convert("RGBA")
                 else:
                     img = img.convert("RGB")
 
-                # Generate variants
+                # Generate variants only if they don't exist
+                generated_any = False
                 for size in SIZES:
                     variant_path = path.with_name(f"{path.stem}-{size}w.webp")
-                    new_size = save_variant(img, variant_path, size, QUALITY)
-                    print(f"  ✔ {variant_path.name} ({new_size//1024}KB)")
+                    if not variant_path.exists():
+                        new_size = save_variant(img, variant_path, size, QUALITY)
+                        print(f"  ✔ {variant_path.name} ({new_size//1024}KB)")
+                        generated_any = True
                 
-                # Also save the "original" but optimized at 1600px max if needed
-                main_path = path.with_suffix(".webp")
-                main_size = save_variant(img, main_path, 1600, QUALITY)
-                print(f"✔ {path.name} → {main_path.name} ({orig_size//1024}KB -> {main_size//1024}KB)")
-                
+                # Only optimize/convert the main file if it's not already webp
                 if not is_already_webp:
+                    main_path = path.with_suffix(".webp")
+                    main_size = save_variant(img, main_path, 1600, QUALITY)
+                    print(f"✔ {path.name} → {main_path.name} ({orig_size//1024}KB -> {main_size//1024}KB)")
                     path.unlink()
+                elif generated_any:
+                    print(f"✔ Generated missing variants for {path.name}")
 
     except Exception as e:
         print(f"✖ Failed: {path} ({e})")

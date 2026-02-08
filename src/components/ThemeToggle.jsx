@@ -20,7 +20,7 @@ export default function ThemeToggle() {
             if (meta) meta.setAttribute('content', '#ffffff');
         } else {
             root.removeAttribute('data-theme');
-            if (meta) meta.setAttribute('content', '#2e020d');
+            if (meta) meta.setAttribute('content', '#000000');
         }
         localStorage.setItem('theme', theme);
     }, [theme]);

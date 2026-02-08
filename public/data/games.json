@@ -138,5 +138,10 @@
         "name": "The Binding of Isaac",
         "icon": "/games/The Binding of Isaac.png",
         "url": "https://store.steampowered.com/app/250900/The_Binding_of_Isaac_Rebirth/"
+    },
+    {
+        "name": "Half-Life 2",
+        "icon": "/games/Half-Life-2.png",
+        "url": "https://store.steampowered.com/app/220/HalfLife_2/"
     }
 ]

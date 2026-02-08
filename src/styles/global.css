@@ -76,13 +76,12 @@
 html {
     font-family: var(--font-main);
     background-color: #000;
-    /* Match background gradient edges */
+    /* Use black to avoid maroon bars on scroll shifts */
     color: var(--text-color);
     line-height: 1.5;
     scroll-behavior: smooth;
-    transition: background-color var(--theme-transition-duration) var(--theme-transition-ease), color var(--theme-transition-duration) var(--theme-transition-ease), border-color var(--theme-transition-duration) var(--theme-transition-ease), box-shadow var(--theme-transition-duration) var(--theme-transition-ease);
+    transition: background-color var(--theme-transition-duration) var(--theme-transition-ease), color var(--theme-transition-duration) var(--theme-transition-ease);
     overflow-x: hidden;
-    /* Prevent horizontal scroll */
     width: 100%;
 }
 
@@ -92,10 +91,10 @@ html {
 
 body {
     min-height: 100vh;
+    min-height: 100dvh;
     background-color: transparent;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
-    /* Prevent horizontal scroll */
     width: 100%;
     transition: background-color var(--theme-transition-duration) var(--theme-transition-ease),
         color var(--theme-transition-duration) var(--theme-transition-ease);
