@@ -45,14 +45,19 @@ def optimize_image(path: Path):
 
     is_pixelart = is_excluded(path)
     is_already_webp = (ext == ".webp")
-    
+
+    if is_already_webp:
+        if is_pixelart: return
+        # Check if all variants already exist to avoid opening the file
+        if all(path.with_name(f"{path.stem}-{size}w.webp").exists() for size in SIZES):
+            return
+
     try:
         with Image.open(path) as img:
             orig_size = path.stat().st_size
             width, height = img.size
             
             if is_pixelart:
-                if is_already_webp: return 
                 output_path = path.with_suffix(".webp")
                 print(f"Applying lossless optimization for pixelart: {path.name}")
                 img.save(output_path, "WEBP", lossless=True, optimize=True)
