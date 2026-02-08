@@ -32,14 +32,53 @@ const Background = () => {
 
     React.useEffect(() => {
         const handleMouseMove = (e) => {
-            // Convert to normalized coordinates -1 to 1
             const x = (e.clientX / window.innerWidth) * 2 - 1;
             const y = (e.clientY / window.innerHeight) * 2 - 1;
             setMousePos({ x, y });
         };
 
+        const handleOrientation = (e) => {
+            // gamma is left-to-right tilting [-90, 90]
+            // beta is front-to-back tilting [-180, 180]
+            if (e.gamma === null || e.beta === null) return;
+
+            // Normalize to roughly -1 to 1
+            const x = Math.max(-1, Math.min(1, e.gamma / 30));
+            const y = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); // 45 is a comfortable holding angle
+
+            setMousePos({ x, y });
+        };
+
+        // Standard Mouse Move
         window.addEventListener('mousemove', handleMouseMove);
-        return () => window.removeEventListener('mousemove', handleMouseMove);
+
+        // Gyroscope
+        if (window.DeviceOrientationEvent) {
+            window.addEventListener('deviceorientation', handleOrientation);
+
+            // Handle iOS 13+ permission requirement
+            const requestPermission = () => {
+                if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+                    DeviceOrientationEvent.requestPermission()
+                        .then(response => {
+                            if (response === 'granted') {
+                                window.addEventListener('deviceorientation', handleOrientation);
+                            }
+                        })
+                        .catch(console.error);
+                }
+                window.removeEventListener('click', requestPermission);
+                window.removeEventListener('touchstart', requestPermission);
+            };
+
+            window.addEventListener('click', requestPermission);
+            window.addEventListener('touchstart', requestPermission);
+        }
+
+        return () => {
+            window.removeEventListener('mousemove', handleMouseMove);
+            window.removeEventListener('deviceorientation', handleOrientation);
+        };
     }, []);
 
     const stars = useMemo(() => {
