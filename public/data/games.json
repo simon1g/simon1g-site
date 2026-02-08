@@ -143,5 +143,30 @@
         "name": "Half-Life 2",
         "icon": "/games/Half-Life-2.png",
         "url": "https://store.steampowered.com/app/220/HalfLife_2/"
+    },
+    {
+        "name": "My Summer Car",
+        "icon": "/games/My Summer Car.png",
+        "url": "https://store.steampowered.com/app/516750/My_Summer_Car/"
+    },
+    {
+        "name": "The Legend of Zelda: Breath of the Wild",
+        "icon": "/games/The Legend of Zelda Breath of the Wild.png",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Zelda-Breath-of-the-Wild-1173609.html"
+    },
+    {
+        "name": "The Legend of Zelda: Tears of the Kingdom",
+        "icon": "/games/The Legend of Zelda Tears of the Kingdom.png",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Zelda-Tears-of-the-Kingdom-1576884.html"
+    },
+    {
+        "name": "The Legend of Zelda: The Wind Waker HD",
+        "icon": "/games/The Legend of Zelda The Wind Waker HD.png",
+        "url": "https://www.nintendo.com/en-gb/Games/Wii-U-games/The-Legend-of-Zelda-The-Wind-Waker-HD-765386.html"
+    },
+    {
+        "name": "The Legend of Zelda: Twilight Princess HD",
+        "icon": "/games/The Legend of Zelda Twilight Princess HD.png",
+        "url": "https://www.nintendo.com/en-gb/Games/Wii-U-games/The-Legend-of-Zelda-Twilight-Princess-HD-1082222.html"
     }
 ]
