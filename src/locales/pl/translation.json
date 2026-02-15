@@ -1,0 +1,101 @@
+{
+    "nav": {
+        "home": "Główna",
+        "pixelArt": "Pixel Art",
+        "photography": "Fotografia",
+        "astrophotography": "Astrofotografia",
+        "about": "O mnie",
+        "games": "Gry",
+        "mute": "Wycisz dźwięki",
+        "unmute": "Włącz dźwięki",
+        "online": "Online",
+        "offline": "Offline"
+    },
+    "home": {
+        "title": "Cześć, jestem",
+        "description": "Cześć, jestem Szymon \"simon1g\", jestem zajebisty i lubię mnóstwo rzeczy, mam wiele zainteresowań, mam nadzieję, że zostaniemy kumplami :D",
+        "question": "Masz do mnie pytanie? Wyślij",
+        "toMe": "do mnie."
+    },
+    "about": {
+        "title": "O mnie",
+        "intro": "Cześć, ponownie Szymon tutaj w dojrzałym wieku 23 lat, jestem spoko gościem (tak sądzę), który lubi od groma rzeczy, zawsze jestem radosny i otwarty na nowe wyzwania, przewiń niżej po więcej info",
+        "mobileHint": "kliknij, żeby rozwinąć zainteresowanie głuptasie",
+        "detailPlaceholder": "kliknij zainteresowanie, żeby dowiedzieć się więcej głuptasie",
+        "socialsLinks": "Linki do moich sociali:",
+        "bio": "Jestem też ambiwertykiem i mam autyzm stopnia 1, więc czasem mogę być trochę sztywny, cierpię na stany lękowe ¯\\_(ツ)_/¯, jestem niskim królem o wysokości 174cm z Polski (POLSKA GUROM). Połowę czasu spędzam na zewnątrz,a tu hiking,a tu na rowerze, spacerując, gapiąc się w gwiazdy, a drugą połowę głównie w środku, głównie grając, czasem programując lub rysując, albo po prostu będąc smutasem lub wesołkiem. Jestem też wielkim weebem, więc ten tego, ulubiony kolor to bordowy (jeśli to nie było wystarczająco oczywiste), kocham monsterki i marzę o dziewczynie vtuberce, ale darowanemu koniowi w zęby się nie zagląda",
+        "interests": {
+            "astronomy": {
+                "name": "Astronomia",
+                "description": "Interesuję się gwiazdami od dłuższego czasu, kocham wszystko co związane z kosmosem, a moją ulubioną częścią jest astrofotografia. Moją ulubioną misją jest ESA JUICE"
+            },
+            "astrophotography": {
+                "name": "Astrofotografia",
+                "description": "To samo co astronomia, ale ze zdjęciami, bawię się w to od jakiegoś czasu, wszystkie moje zdjęcia zostały zrobione telefonem, a moim ulubionym obiektem kosmicznym są Plejady (Siedem Sióstr)"
+            },
+            "programming": {
+                "name": "Programowanie",
+                "description": "Uczę się tego od dłuższego czasu, głównie używam pythona, ale znam też HTML, CSS i JavaScript do tworzenia stron internetowych"
+            },
+            "pixelArt": {
+                "name": "Pixel Art",
+                "description": "Rysowanie pixel artu jest zajebiste, robię to odkąd skończyłem 15 lat, więc już całkiem długo"
+            },
+            "gaming": {
+                "name": "Gry",
+                "description": "Gram od wieków, chyba od 4 roku życia, kiedy dostałem swój pierwszy PC. Kocham gry, głównie multiplayer ze znajomymi lub singleplayer, gram po prostu dla frajdy żaden sweat"
+            },
+            "hiking": {
+                "name": "Hiking",
+                "description": "Spacerowanie i hiking są najlepsze, najdłuższa trasa jaką przeszedłem bez przerwy to 15km (30k kroków), kocham naturę więc to dla mnie naturalne"
+            },
+            "cycling": {
+                "name": "Jazda na rowerze",
+                "description": "Podobnie jak z hikingiem, uwielbiam to. Najwięcej przejechałem 45km na raz, prawie mi sie umarło, ale było warto"
+            },
+            "anime": {
+                "name": "Anime",
+                "description": "Obejrzałem ponad 500 tytułów, więc chyba można powiedzieć, że lubię to"
+            },
+            "music": {
+                "name": "Muzyka",
+                "description": "EDM, hardstyle, electronic, pop, indie, rock, upbeat i MÓJ ULUBIONY AVICII ◢◤ mam też około 30 albumów na CD, więc no"
+            },
+            "animals": {
+                "name": "Zwierzęta",
+                "description": "Bardzo lubię wszystkie żywe stworzonka, moje ulubione to: świnki morskie, chomiki, foki, lwy morskie, samogłowy, kaczki, żaby, koty i psy (i wiele innych)"
+            },
+            "cooking": {
+                "name": "Gotowanie",
+                "description": "Nie jestem żadnym gordonem ramsayem, ale radzę sobie w kuchni, to relaksujące i przyjemne, chciałbym też kiedyś nauczyć się piec"
+            }
+        }
+    },
+    "common": {
+        "loading": "Ładowanie...",
+        "back": "Wstecz"
+    },
+    "games": {
+        "title": "Gry w które gram"
+    },
+    "footer": {
+        "credits": "Zbudowane w React. I trochę miłości hehehehe ❤️",
+        "messages": [
+            "hejka",
+            "jak się masz?",
+            "pamiętaj o piciu wody",
+            "miłego dzionka!",
+            "nawadniaj się",
+            "jesteś super!",
+            "zrób sobie przerwę jeśli potrzebujesz",
+            "bądź sobą",
+            "uśmiechnij się, ładnie Ci w uśmiechu",
+            "świetnie Ci idzie!",
+            "weź prysznic, co?",
+            "kocham Cię",
+            "przydałaby się dziewczyna",
+            "wciąż wolny",
+            "jesteś wystarczający"
+        ]
+    }
+}

@@ -1,0 +1,101 @@
+{
+    "nav": {
+        "home": "Home",
+        "pixelArt": "Pixel Art",
+        "photography": "Photography",
+        "astrophotography": "Astrophotography",
+        "about": "About",
+        "games": "Games",
+        "mute": "Mute sounds",
+        "unmute": "Unmute sounds",
+        "online": "Online",
+        "offline": "Offline"
+    },
+    "home": {
+        "title": "Hello, I'm",
+        "description": "Hello, I'm Simon \"simon1g\", I'm cool and I like lots of things, I have lots of interests, I hope we can be friends :D",
+        "question": "Have a question for me? Send an",
+        "toMe": "to me."
+    },
+    "about": {
+        "title": "About",
+        "intro": "Hello again, Simon here at the big age of 23, im a cool guy (i think) who likes shit ton of things, i'm always happy and open to try new things, scroll down fro more info",
+        "mobileHint": "click to expand the intrest silly",
+        "detailPlaceholder": "click on an interest to learn more silly",
+        "socialsLinks": "Links to my socials:",
+        "bio": "Also im an ambivert and i have level 1 autism so i may be a bit stiff sometimes, suffer from anxiety ¯\\_(ツ)_/¯ it is what it is, im a short king of 174cm (or 5'7 american tall) from Poland (POLSKA GUROM). Spend half of my time outside, hiking, cycling, walking, stargazing and the other half inside mostly, gaming, sometimes programming or drawing or just being sad or happy. I'm also a massive weeb soooo, also favorite color being maroon (if it wasnt obvious enough), lover of monster energy drinks and and i wish i had a vtuber girlfriend but beggers cant be choosers",
+        "interests": {
+            "astronomy": {
+                "name": "Astronomy",
+                "description": "Been into starts for a while, love everything about space, with my favorite being astrophotography. My favorite mission being ESA JUICE mission"
+            },
+            "astrophotography": {
+                "name": "Astrophotography",
+                "description": "Same as astronomy but with photos, been at it for a while, all my photos have been taken with my phone, with favrite space objecting being The seven sisters, Pleiades"
+            },
+            "programming": {
+                "name": "Programming",
+                "description": "Studied it for a while, i mostly use python but i also know html, css and javascript for web development"
+            },
+            "pixelArt": {
+                "name": "Pixel Art",
+                "description": "Drawing pixel art is fun, doing it since i was 15 so for a while now"
+            },
+            "gaming": {
+                "name": "Gaming",
+                "description": "And this one ive been for at for ages since i was maybe 4 with my first PC, love games mostly multipleyer with friends or singleplayer, playing just for fun"
+            },
+            "hiking": {
+                "name": "Hiking",
+                "description": "Walking and hiking are fun, longest ive ever hiked was 15km nonstop 30k steps, love the nature so its natural to me"
+            },
+            "cycling": {
+                "name": "Cycling",
+                "description": "Same with hiking, love it, longest ive ever cycled was 45km died after, but i was worth it"
+            },
+            "anime": {
+                "name": "Anime",
+                "description": "Over 500 anime watched so yea i guess i like it"
+            },
+            "music": {
+                "name": "Music",
+                "description": "EDM, hardstyle, electronic, pop, indie, rock, upbeat, AND MY BOY AVICII ◢◤ also i have like 30 albums on CDs so yeah"
+            },
+            "animals": {
+                "name": "Animals",
+                "description": "I fuck heavy with all things alive. My favorites include: guinea pigs, hamsters, seals, sea lions, sunfish, ducks, frogs, cats, and dogs. (and more)"
+            },
+            "cooking": {
+                "name": "Cooking",
+                "description": "I ain't gordon ramsay but i know my way within a kitchen, it's relaxing and fun, i wish i knew how to bake too maybe one day"
+            }
+        }
+    },
+    "common": {
+        "loading": "Loading...",
+        "back": "Back"
+    },
+    "games": {
+        "title": "Games I Play"
+    },
+    "footer": {
+        "credits": "Built with React. And some love hehehehe ❤️",
+        "messages": [
+            "hello",
+            "how you doing?",
+            "remember to drink water",
+            "hope you're having a great day!",
+            "stay hydrated",
+            "you are awesome!",
+            "take a break if you need to",
+            "keep being you",
+            "smile it looks good on you",
+            "u're doing great!",
+            "take a shower ok?",
+            "i love you",
+            "lowkey need a gf",
+            "still single",
+            "you are enough"
+        ]
+    }
+}

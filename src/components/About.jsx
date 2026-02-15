@@ -1,6 +1,7 @@
 import React from 'react';
 import { Telescope, Code, Palette, Gamepad2, Mountain, Bike, Star, Tv, Twitter, Youtube, Music, PawPrint, Cloud, Utensils } from 'lucide-react';
 import { useSound } from '../context/SoundContext';
+import { useTranslation } from 'react-i18next';
 import '../styles/interests.css';
 
 const NGLIcon = ({ size = 24 }) => (
@@ -25,34 +26,35 @@ const RedditIcon = ({ size = 24 }) => (
 
 export default function About() {
     const { playHover, playClick } = useSound();
+    const { t } = useTranslation();
     const [activeInterest, setActiveInterest] = React.useState(null);
 
     const interests = [
-        { name: 'Astronomy', icon: <Star size={32} />, description: 'Been into starts for a while, love everything about space, with my favorite being astrophotography. My favorite mission being ESA JUICE mission' },
-        { name: 'Astrophotography', icon: <Telescope size={32} />, description: 'Same as astronomy but with photos, been at it for a while, all my photos have been taken with my phone, with favrite space objecting being The seven sisters, Pleiades' },
-        { name: 'Programming', icon: <Code size={32} />, description: 'Studied it for a while, i mostly use python but i also know html, css and javascript for web development' },
-        { name: 'Pixel Art', icon: <Palette size={32} />, description: 'Drawing pixel art is fun, doing it since i was 15 so for a while now' },
-        { name: 'Gaming', icon: <Gamepad2 size={32} />, description: 'And this one ive been for at for ages since i was maybe 4 with my first PC, love games mostly multipleyer with friends or singleplayer, playing just for fun' },
-        { name: 'Hiking', icon: <Mountain size={32} />, description: 'Walking and hiking are fun, longest ive ever hiked was 15km nonstop 30k steps, love the nature so its natural to me' },
-        { name: 'Cycling', icon: <Bike size={32} />, description: 'Same with hiking, love it, longest ive ever cycled was 45km died after, but i was worth it' },
-        { name: 'Anime', icon: <Tv size={32} />, description: 'Over 500 anime watched so yea i guess i like it' },
-        { name: 'Music', icon: <Music size={32} />, description: 'EDM, hardstyle, electronic, pop, indie, rock, upbeat, AND MY BOY AVICII ◢◤ also i have like 30 albums on CDs so yeah' },
-        { name: 'Animals', icon: <PawPrint size={32} />, description: 'I fuck heavy with all things alive. My favorites include: guinea pigs, hamsters, seals, sea lions, sunfish, ducks, frogs, cats, and dogs. (and more)' },
-        { name: 'Cooking', icon: <Utensils size={32} />, description: "I ain't gordon ramsay but i know my way within a kitchen, it's relaxing and fun, i wish i knew how to bake too maybe one day" },
+        { name: t('about.interests.astronomy.name'), icon: <Star size={32} />, description: t('about.interests.astronomy.description') },
+        { name: t('about.interests.astrophotography.name'), icon: <Telescope size={32} />, description: t('about.interests.astrophotography.description') },
+        { name: t('about.interests.programming.name'), icon: <Code size={32} />, description: t('about.interests.programming.description') },
+        { name: t('about.interests.pixelArt.name'), icon: <Palette size={32} />, description: t('about.interests.pixelArt.description') },
+        { name: t('about.interests.gaming.name'), icon: <Gamepad2 size={32} />, description: t('about.interests.gaming.description') },
+        { name: t('about.interests.hiking.name'), icon: <Mountain size={32} />, description: t('about.interests.hiking.description') },
+        { name: t('about.interests.cycling.name'), icon: <Bike size={32} />, description: t('about.interests.cycling.description') },
+        { name: t('about.interests.anime.name'), icon: <Tv size={32} />, description: t('about.interests.anime.description') },
+        { name: t('about.interests.music.name'), icon: <Music size={32} />, description: t('about.interests.music.description') },
+        { name: t('about.interests.animals.name'), icon: <PawPrint size={32} />, description: t('about.interests.animals.description') },
+        { name: t('about.interests.cooking.name'), icon: <Utensils size={32} />, description: t('about.interests.cooking.description') },
     ];
 
     return (
         <div className="container section">
-            <h2 className="section-title">About</h2>
+            <h2 className="section-title">{t('about.title')}</h2>
 
             <div className="glass-card about-card intro">
                 <p className="about-card-text">
-                    Hello again, Simon here at the big age of 23, im a cool guy (i think) who likes shit ton of things, i'm always happy and open to try new things, scroll down fro more info
+                    {t('about.intro')}
                 </p>
             </div>
 
             <div className="mobile-hint">
-                <p>click to expand the intrest silly</p>
+                <p>{t('about.mobileHint')}</p>
             </div>
 
             <div className={`interest-detail-view ${activeInterest ? 'visible' : ''}`}>
@@ -66,7 +68,7 @@ export default function About() {
                     </div>
                 ) : (
                     <div className="detail-placeholder">
-                        <p>click on an interest to learn more silly</p>
+                        <p>{t('about.detailPlaceholder')}</p>
                     </div>
                 )}
             </div>
@@ -96,7 +98,7 @@ export default function About() {
             </div>
 
             <p className="about-links-text">
-                Links to my socials:
+                {t('about.socialsLinks')}
             </p>
 
             <div className="about-socials">
@@ -127,10 +129,14 @@ export default function About() {
             </div>
             <div className="glass-card about-card bio">
                 <p className="about-card-text">
-                    Also im an ambivert and i have level 1 autism so i may be a bit stiff sometimes, suffer from anxiety ¯\_(ツ)_/¯ it is what it is, im a short king of 174cm (or 5'7 american tall) from Poland
-                    (<a href="https://tenor.com/view/polska-gurom-polska-gurom-pudzian-pudzianowski-gif-21488300" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-color)' }}>POLSKA GUROM</a>).
-                    Spend half of my time outside, hiking, cycling, walking, stargazing and the other half inside mostly, gaming, sometimes programming or drawing or just being sad or happy. I'm also a massive weeb soooo, also favorite color being maroon (if it wasnt obvious enough),
-                    lover of monster energy drinks and and i wish i had a vtuber girlfriend but beggers cant be choosers
+                    {t('about.bio').split('(POLSKA GUROM)').map((part, i, arr) => (
+                        <React.Fragment key={i}>
+                            {part}
+                            {i < arr.length - 1 && (
+                                <a href="https://tenor.com/view/polska-gurom-polska-gurom-pudzian-pudzianowski-gif-21488300" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-color)' }}>POLSKA GUROM</a>
+                            )}
+                        </React.Fragment>
+                    ))}
                 </p>
             </div>
         </div>

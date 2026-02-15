@@ -3,7 +3,9 @@ import { createPortal } from 'react-dom';
 import { NavLink } from 'react-router-dom';
 import { Menu, X, Volume2, VolumeX } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import LanguageToggle from './LanguageToggle';
 import { useSound } from '../context/SoundContext';
+import { useTranslation } from 'react-i18next';
 import '../styles/navbar.css';
 
 const MOBILE_BREAKPOINT = 768;
@@ -13,6 +15,7 @@ export default function Navbar() {
     const [isOnline, setIsOnline] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
     const { playHover, playClick, isEnabled, toggleSound } = useSound();
+    const { t } = useTranslation();
 
     useEffect(() => {
         const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
@@ -44,12 +47,12 @@ export default function Navbar() {
     const toggleMenu = () => setIsOpen(!isOpen);
 
     const navItems = [
-        { name: 'Home', path: '/' },
-        { name: 'Pixel Art', path: '/pixelart' },
-        { name: 'Photography', path: '/photography' },
-        { name: 'Astrophotography', path: '/astropics' },
-        { name: 'About', path: '/about' },
-        { name: 'Games', path: '/games' },
+        { name: t('nav.home'), path: '/' },
+        { name: t('nav.pixelArt'), path: '/pixelart' },
+        { name: t('nav.photography'), path: '/photography' },
+        { name: t('nav.astrophotography'), path: '/astropics' },
+        { name: t('nav.about'), path: '/about' },
+        { name: t('nav.games'), path: '/games' },
     ];
 
     const navLinksContent = (
@@ -93,8 +96,8 @@ export default function Navbar() {
                         <div className="nav-actions">
                             <span
                                 className={`status-indicator ${isOnline ? 'status-online' : ''}`}
-                                title={isOnline ? "Online" : "Offline"}
-                                aria-label={isOnline ? "Status: Online" : "Status: Offline"}
+                                title={isOnline ? t('nav.online') : t('nav.offline')}
+                                aria-label={isOnline ? `${t('nav.online')}: ${isOnline ? t('nav.online') : t('nav.offline')}` : `${t('nav.online')}: ${t('nav.offline')}`}
                             />
 
                             <button
@@ -104,13 +107,14 @@ export default function Navbar() {
                                     toggleSound();
                                 }}
                                 onMouseEnter={playHover}
-                                title={isEnabled ? "Mute sounds" : "Unmute sounds"}
-                                aria-label={isEnabled ? "Mute sounds" : "Unmute sounds"}
+                                title={isEnabled ? t('nav.mute') : t('nav.unmute')}
+                                aria-label={isEnabled ? t('nav.mute') : t('nav.unmute')}
                             >
                                 {isEnabled ? <Volume2 size={20} /> : <VolumeX size={20} />}
                             </button>
 
                             <ThemeToggle />
+                            <LanguageToggle />
                         </div>
 
                         <div className="hamburger" onClick={toggleMenu}>
