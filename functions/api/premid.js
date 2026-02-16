@@ -110,19 +110,35 @@ export async function onRequest({ request, env }) {
                     const lastFmData = await lastFmRes.json();
                     const latestTrack = lastFmData.recenttracks?.track?.[0];
 
-                    // Check if the track is actually playing right now
                     if (latestTrack && latestTrack['@attr']?.nowplaying === "true") {
-                        // Find the largest available image that isn't an empty string
-                        const images = latestTrack.image || [];
-                        const bestImage = [...images].reverse().find(img => img['#text'] && img['#text'].length > 0)?.['#text'] || null;
+                        const artistName = latestTrack.artist?.['#text'];
+                        const trackName = latestTrack.name;
+
+                        // 1. Try to get Track Artwork
+                        let artwork = latestTrack.image?.[latestTrack.image.length - 1]?.['#text'];
+
+                        // 2. FALLBACK: If track artwork is missing, try Artist Artwork
+                        if (!artwork || artwork === "") {
+                            try {
+                                const artistRes = await fetch(
+                                    `https://ws.audioscrobbler.com/2.0/?method=artist.getinfo&artist=${encodeURIComponent(artistName)}&api_key=${LASTFM_API_KEY}&format=json`
+                                );
+                                if (artistRes.ok) {
+                                    const artistData = await artistRes.json();
+                                    artwork = artistData.artist?.image?.[artistData.artist.image.length - 1]?.['#text'];
+                                }
+                            } catch (e) {
+                                console.error("Artist art fallback failed", e);
+                            }
+                        }
 
                         const mappedActivity = {
                             active_activity: {
                                 name: "On my phone",
-                                details: latestTrack.name,
-                                state: latestTrack.artist?.['#text'] || "Unknown Artist",
+                                details: trackName,
+                                state: artistName || "Unknown Artist",
                                 assets: {
-                                    large_image: bestImage
+                                    large_image: artwork && artwork !== "" ? artwork : null
                                 },
                                 details_url: latestTrack.url
                             }
