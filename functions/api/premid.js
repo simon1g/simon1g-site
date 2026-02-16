@@ -112,13 +112,17 @@ export async function onRequest({ request, env }) {
 
                     // Check if the track is actually playing right now
                     if (latestTrack && latestTrack['@attr']?.nowplaying === "true") {
+                        // Find the largest available image that isn't an empty string
+                        const images = latestTrack.image || [];
+                        const bestImage = [...images].reverse().find(img => img['#text'] && img['#text'].length > 0)?.['#text'] || null;
+
                         const mappedActivity = {
                             active_activity: {
-                                name: "Last.fm (Mobile)",
+                                name: "On my phone",
                                 details: latestTrack.name,
                                 state: latestTrack.artist?.['#text'] || "Unknown Artist",
                                 assets: {
-                                    large_image: latestTrack.image?.[latestTrack.image.length - 1]?.['#text'] || null
+                                    large_image: bestImage
                                 },
                                 details_url: latestTrack.url
                             }
