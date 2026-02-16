@@ -1,5 +1,5 @@
 import React from 'react';
-import { Telescope, Code, Palette, Gamepad2, Mountain, Bike, Star, Tv, Twitter, Youtube, Music, PawPrint, Cloud, Utensils } from 'lucide-react';
+import { Telescope, Code, Palette, Gamepad2, Mountain, Bike, Star, Tv, Twitter, Youtube, Music, PawPrint, Cloud, Utensils, Instagram } from 'lucide-react';
 import { useSound } from '../context/SoundContext';
 import { useTranslation } from 'react-i18next';
 import '../styles/interests.css';
@@ -109,6 +109,10 @@ export default function About() {
                 <a href="https://www.youtube.com/@imon1G" target="_blank" rel="noopener noreferrer" className="about-social-link youtube" onMouseEnter={playHover} onClick={playClick}>
                     <Youtube size={24} />
                     <span>YouTube</span>
+                </a>
+                <a href="https://www.instagram.com/simon1g_ryba/" target="_blank" rel="noopener noreferrer" className="about-social-link instagram" onMouseEnter={playHover} onClick={playClick}>
+                    <Instagram size={24} />
+                    <span>Instagram</span>
                 </a>
                 <a href="https://ngl.link/simon1g" target="_blank" rel="noopener noreferrer" className="about-social-link ngl" onMouseEnter={playHover} onClick={playClick}>
                     <NGLIcon size={24} />

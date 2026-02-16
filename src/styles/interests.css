@@ -255,6 +255,11 @@
     border-color: #FF0000;
 }
 
+.about-social-link.instagram:hover {
+    color: #E4405F;
+    border-color: #E4405F;
+}
+
 .about-social-link.ngl:hover {
     color: #FF3B5C;
     border-color: #FF3B5C;
