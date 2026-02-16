@@ -69,47 +69,84 @@ export async function onRequest({ request, env }) {
 
         // --- GET (your site / widgets read from here) ---
         if (request.method === "GET") {
-            if (!env.PREMID_STORE) {
-                return new Response(
-                    JSON.stringify({ active_activity: null }),
-                    { headers: { "content-type": "application/json" } }
-                );
-            }
+            const LASTFM_USER = "simon1g";
+            const LASTFM_API_KEY = "5a8eb143fc9244b8a8bd54f3472e3119";
 
-            const value = await env.PREMID_STORE.get("activity");
+            let premidActivity = null;
 
-            if (!value) {
-                return new Response(
-                    JSON.stringify({ active_activity: null }),
-                    { headers: { "content-type": "application/json" } }
-                );
-            }
-
-            let data;
-            try {
-                data = JSON.parse(value);
-            } catch {
-                return new Response(
-                    JSON.stringify({ active_activity: null }),
-                    { headers: { "content-type": "application/json" } }
-                );
-            }
-
-            // 20-minute inactivity timeout
-            if (Date.now() - data.last_updated > 1_200_000) {
-                return new Response(
-                    JSON.stringify({ active_activity: null }),
-                    { headers: { "content-type": "application/json" } }
-                );
-            }
-
-            return new Response(JSON.stringify(data), {
-                headers: {
-                    "content-type": "application/json",
-                    "Access-Control-Allow-Origin": "*",
-                    "Cache-Control": "public, max-age=30, s-maxage=30"
+            if (env.PREMID_STORE) {
+                const value = await env.PREMID_STORE.get("activity");
+                if (value) {
+                    try {
+                        const data = JSON.parse(value);
+                        // 15-minute inactivity timeout for PreMiD (PC usually updates more frequently)
+                        if (Date.now() - data.last_updated < 900000) {
+                            premidActivity = data;
+                        }
+                    } catch (e) {
+                        console.error("KV parse error", e);
+                    }
                 }
-            });
+            }
+
+            // If PreMiD is active, return it immediately
+            if (premidActivity && premidActivity.active_activity) {
+                return new Response(JSON.stringify(premidActivity), {
+                    headers: {
+                        "content-type": "application/json",
+                        "Access-Control-Allow-Origin": "*",
+                        "Cache-Control": "public, max-age=15, s-maxage=15"
+                    }
+                });
+            }
+
+            // --- FALLBACK: Check Last.fm (for Mobile/Phone) ---
+            try {
+                const lastFmRes = await fetch(
+                    `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=1`
+                );
+
+                if (lastFmRes.ok) {
+                    const lastFmData = await lastFmRes.json();
+                    const latestTrack = lastFmData.recenttracks?.track?.[0];
+
+                    // Check if the track is actually playing right now
+                    if (latestTrack && latestTrack['@attr']?.nowplaying === "true") {
+                        const mappedActivity = {
+                            active_activity: {
+                                name: "Last.fm (Mobile)",
+                                details: latestTrack.name,
+                                state: latestTrack.artist?.['#text'] || "Unknown Artist",
+                                assets: {
+                                    large_image: latestTrack.image?.[latestTrack.image.length - 1]?.['#text'] || null
+                                },
+                                details_url: latestTrack.url
+                            }
+                        };
+
+                        return new Response(JSON.stringify(mappedActivity), {
+                            headers: {
+                                "content-type": "application/json",
+                                "Access-Control-Allow-Origin": "*",
+                                "Cache-Control": "public, max-age=15, s-maxage=15"
+                            }
+                        });
+                    }
+                }
+            } catch (error) {
+                console.error("Last.fm fetch error", error);
+            }
+
+            // If everything is offline
+            return new Response(
+                JSON.stringify({ active_activity: null }),
+                {
+                    headers: {
+                        "content-type": "application/json",
+                        "Access-Control-Allow-Origin": "*"
+                    }
+                }
+            );
         }
 
         return new Response("Method not allowed", { status: 405 });
