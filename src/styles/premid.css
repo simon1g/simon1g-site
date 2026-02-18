@@ -70,10 +70,19 @@
     flex-shrink: 0;
 }
 
+.premid-icon-placeholder-wrapper {
+    height: 52px;
+    width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+    flex-shrink: 0;
+}
+
 .premid-icon-placeholder {
     color: var(--text-secondary);
-    opacity: 0.6;
-    margin: 0 var(--spacing-xs);
+    opacity: 0.8;
 }
 
 .premid-details {
@@ -127,15 +136,15 @@
         gap: var(--spacing-sm);
         padding-top: 5px;
     }
-    
+
     .premid-label {
         order: -1;
     }
-    
+
     .premid-activity-wrapper {
         width: 100%;
     }
-    
+
     .premid-platform {
         display: none;
     }

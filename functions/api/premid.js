@@ -71,6 +71,7 @@ export async function onRequest({ request, env }) {
         if (request.method === "GET") {
             const LASTFM_USER = "simon1g";
             const LASTFM_API_KEY = "5a8eb143fc9244b8a8bd54f3472e3119";
+            const isPlaceholder = (url) => url && url.includes("2a96cbd8b46e442fc41c2b86b821562f");
 
             let premidActivity = null;
 
@@ -91,6 +92,11 @@ export async function onRequest({ request, env }) {
 
             // If PreMiD is active, return it immediately
             if (premidActivity && premidActivity.active_activity) {
+                // Filter placeholder from PreMiD data too
+                if (premidActivity.active_activity.assets?.large_image && isPlaceholder(premidActivity.active_activity.assets.large_image)) {
+                    premidActivity.active_activity.assets.large_image = null;
+                }
+
                 return new Response(JSON.stringify(premidActivity), {
                     headers: {
                         "content-type": "application/json",
@@ -138,7 +144,7 @@ export async function onRequest({ request, env }) {
                                 details: trackName,
                                 state: artistName || "Unknown Artist",
                                 assets: {
-                                    large_image: artwork && artwork !== "" ? artwork : null
+                                    large_image: artwork && artwork !== "" && !isPlaceholder(artwork) ? artwork : null
                                 },
                                 details_url: latestTrack.url
                             }

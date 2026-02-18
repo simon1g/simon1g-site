@@ -9,7 +9,9 @@ const ActivityContent = ({ activity }) => (
         {activity.assets?.large_image ? (
             <img src={activity.assets.large_image} alt={activity.name} className="premid-icon" />
         ) : (
-            <Music size={24} className="premid-icon-placeholder" />
+            <div className="premid-icon-placeholder-wrapper">
+                <Music size={20} className="premid-icon-placeholder" />
+            </div>
         )}
         <div className="premid-details">
             {activity.details && <span className="premid-name">{activity.details}</span>}
