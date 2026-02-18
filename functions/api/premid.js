@@ -134,7 +134,7 @@ export async function onRequest({ request, env }) {
 
                         const mappedActivity = {
                             active_activity: {
-                                name: "my phone",
+                                name: "Last FM",
                                 details: trackName,
                                 state: artistName || "Unknown Artist",
                                 assets: {
