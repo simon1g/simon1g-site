@@ -28,56 +28,70 @@ const randomCloudsOnParabola = (count = 10) =>
     });
 
 const Background = () => {
-    const [mousePos, setMousePos] = React.useState({ x: 0, y: 0 });
+    const bgRef = React.useRef(null);
+    const targetPos = React.useRef({ x: 0, y: 0 });
+    const currentPos = React.useRef({ x: 0, y: 0 });
 
     React.useEffect(() => {
+        let rafId;
+
+        const update = () => {
+            // Smooth interpolation (lerp)
+            currentPos.current.x += (targetPos.current.x - currentPos.current.x) * 0.1;
+            currentPos.current.y += (targetPos.current.y - currentPos.current.y) * 0.1;
+
+            if (bgRef.current) {
+                bgRef.current.style.setProperty('--mouse-x', currentPos.current.x.toString());
+                bgRef.current.style.setProperty('--mouse-y', currentPos.current.y.toString());
+            }
+            rafId = requestAnimationFrame(update);
+        };
+
         const handleMouseMove = (e) => {
-            const x = (e.clientX / window.innerWidth) * 2 - 1;
-            const y = (e.clientY / window.innerHeight) * 2 - 1;
-            setMousePos({ x, y });
+            targetPos.current = {
+                x: (e.clientX / window.innerWidth) * 2 - 1,
+                y: (e.clientY / window.innerHeight) * 2 - 1
+            };
         };
 
         const handleOrientation = (e) => {
-            // gamma is left-to-right tilting [-90, 90]
-            // beta is front-to-back tilting [-180, 180]
             if (e.gamma === null || e.beta === null) return;
-
-            // Normalize to roughly -1 to 1
-            const x = Math.max(-1, Math.min(1, e.gamma / 30));
-            const y = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); // 45 is a comfortable holding angle
-
-            setMousePos({ x, y });
+            // Normalize to roughly -1 to 1. Gamma is tilt L/R, Beta is tilt F/B.
+            targetPos.current = {
+                x: Math.max(-1, Math.min(1, e.gamma / 30)),
+                y: Math.max(-1, Math.min(1, (e.beta - 45) / 30))
+            };
         };
 
-        // Standard Mouse Move
+        rafId = requestAnimationFrame(update);
         window.addEventListener('mousemove', handleMouseMove);
 
-        // Gyroscope
+        const requestPermission = () => {
+            if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+                DeviceOrientationEvent.requestPermission()
+                    .then(response => {
+                        if (response === 'granted') {
+                            window.addEventListener('deviceorientation', handleOrientation);
+                        }
+                    })
+                    .catch(console.error);
+            }
+            window.removeEventListener('click', requestPermission);
+            window.removeEventListener('touchstart', requestPermission);
+        };
+
         if (window.DeviceOrientationEvent) {
             window.addEventListener('deviceorientation', handleOrientation);
-
-            // Handle iOS 13+ permission requirement
-            const requestPermission = () => {
-                if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-                    DeviceOrientationEvent.requestPermission()
-                        .then(response => {
-                            if (response === 'granted') {
-                                window.addEventListener('deviceorientation', handleOrientation);
-                            }
-                        })
-                        .catch(console.error);
-                }
-                window.removeEventListener('click', requestPermission);
-                window.removeEventListener('touchstart', requestPermission);
-            };
-
             window.addEventListener('click', requestPermission);
             window.addEventListener('touchstart', requestPermission);
         }
 
         return () => {
+            cancelAnimationFrame(rafId);
             window.removeEventListener('mousemove', handleMouseMove);
             window.removeEventListener('deviceorientation', handleOrientation);
+            window.removeEventListener('click', requestPermission);
+            window.removeEventListener('touchstart', requestPermission);
         };
     }, []);
 
@@ -89,7 +103,7 @@ const Background = () => {
             size: Math.random() * 2 + 1,
             duration: `${Math.random() * 3 + 2}s`,
             delay: `${Math.random() * 5}s`,
-            parallax: Math.random() * 15 + 5, // Parallax intensity
+            parallax: Math.random() * 15 + 5,
         }));
     }, []);
 
@@ -105,22 +119,19 @@ const Background = () => {
 
     const sunPosition = useMemo(() => {
         const pos = randomPointOnParabola();
-        return { ...pos, parallax: 15 }; // Sun parallax intensity
+        return { ...pos, parallax: 15 };
     }, []);
 
     const clouds = useMemo(() => {
         const baseClouds = randomCloudsOnParabola(10);
         return baseClouds.map(c => ({
             ...c,
-            parallax: Math.random() * 20 + 10 // Varying cloud parallax
+            parallax: Math.random() * 20 + 10
         }));
     }, []);
 
     return (
-        <div className="background" style={{
-            '--mouse-x': mousePos.x,
-            '--mouse-y': mousePos.y
-        }}>
+        <div className="background" ref={bgRef}>
             <div className="star-container">
                 {stars.map((star) => (
                     <div
