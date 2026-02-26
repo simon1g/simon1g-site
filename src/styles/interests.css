@@ -280,6 +280,11 @@
     border-color: #00ADEE;
 }
 
+.about-social-link.lastfm:hover {
+    color: #D51007;
+    border-color: #D51007;
+}
+
 /* About Page Extra Styles */
 .about-card {
     padding: 2rem;
