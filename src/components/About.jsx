@@ -104,7 +104,7 @@ export default function About() {
             </p>
 
             <div className="about-socials">
-                <a href="https://twitter.com/simon1g_" target="_blank" rel="noopener noreferrer" className="about-social-link twitter" onMouseEnter={playHover} onClick={playClick}>
+                <a href="https://twitter.com/simon_1g" target="_blank" rel="noopener noreferrer" className="about-social-link twitter" onMouseEnter={playHover} onClick={playClick}>
                     <Twitter size={24} />
                     <span>Twitter</span>
                 </a>
