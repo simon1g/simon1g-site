@@ -19,11 +19,11 @@
     },
     "about": {
         "title": "About",
-        "intro": "Hello again, Simon here at the big age of 23, im a cool guy (i think) who likes shit ton of things, i'm always happy and open to try new things, scroll down fro more info",
+        "intro": "Hi, I'm Simon! I'm 23 and I enjoy exploring new things. Scroll down to learn more about my hobbies.",
         "mobileHint": "click to expand the intrest silly",
         "detailPlaceholder": "click on an interest to learn more silly",
         "socialsLinks": "Links to my socials:",
-        "bio": "Also im an ambivert and i have level 1 autism so i may be a bit stiff sometimes, suffer from anxiety ¯\\_(ツ)_/¯ it is what it is, im a short king of 174cm (or 5'7 american tall) from Poland (POLSKA GUROM). Spend half of my time outside, hiking, cycling, walking, stargazing and the other half inside mostly, gaming, sometimes programming or drawing or just being sad or happy. I'm also a massive weeb soooo, also favorite color being maroon (if it wasnt obvious enough), lover of monster energy drinks",
+        "bio": "I'm from Poland. I enjoy hiking and stargazing as much as gaming and programming. I'm also a big anime fan, my favorite color is maroon, and I love Monster Energy.",
         "interests": {
             "astronomy": {
                 "name": "Astronomy",
