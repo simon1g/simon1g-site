@@ -26,6 +26,9 @@ const FooterMessage = () => {
             <div key={key} className="footer-message-text">
                 {currentMessage}
             </div>
+            <div className="footer-links">
+                <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+            </div>
         </div>
     );
 };

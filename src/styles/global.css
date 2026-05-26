@@ -225,6 +225,7 @@ button {
     justify-content: center;
     pointer-events: none;
     margin-top: 1rem;
+    position: relative;
 }
 
 .footer-message-text {
@@ -245,6 +246,25 @@ button {
         opacity: 0.7;
         transform: translateY(0);
     }
+}
+
+.footer-links {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    font-size: 0.8rem;
+    pointer-events: auto;
+}
+
+.footer-links a {
+    color: var(--accent-color);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.footer-links a:hover {
+    opacity: 1;
 }
 
 /* Mobile: add a bit more horizontal padding so text doesn't touch screen edges */
