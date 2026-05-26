@@ -1,0 +1,156 @@
+.privacy-container {
+    width: 100%;
+    min-height: calc(100vh - 70px - 60px);
+    padding: 2rem 0;
+}
+
+.privacy-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.privacy-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.privacy-last-updated {
+    color: var(--accent-color);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    opacity: 0.7;
+}
+
+.privacy-section {
+    margin-bottom: 2rem;
+}
+
+.privacy-section h2 {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 0.5rem;
+}
+
+.privacy-section h3 {
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.privacy-section h4 {
+    font-size: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.privacy-section p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.privacy-section ul,
+.privacy-section ol {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+}
+
+.privacy-section li {
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.privacy-table {
+    width: 100%;
+    margin: 1rem 0;
+    border-collapse: collapse;
+}
+
+.privacy-table th {
+    background-color: var(--accent-color);
+    color: var(--background-color);
+    padding: 0.75rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+.privacy-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--accent-color);
+    color: var(--text-color);
+}
+
+.privacy-highlight {
+    background-color: var(--accent-color);
+    padding: 1rem;
+    border-left: 4px solid var(--accent-color);
+    margin: 1rem 0;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.privacy-contact {
+    font-weight: 600;
+    margin: 0.5rem 0;
+}
+
+.privacy-footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--accent-color);
+    text-align: center;
+    color: var(--text-color);
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .privacy-content {
+        padding: 1rem;
+    }
+
+    .privacy-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .privacy-section h2 {
+        font-size: 1.2rem;
+        margin-top: 1.5rem;
+    }
+
+    .privacy-table {
+        font-size: 0.85rem;
+    }
+
+    .privacy-table th,
+    .privacy-table td {
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .privacy-content {
+        padding: 1rem 0.75rem;
+    }
+
+    .privacy-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .privacy-section h2 {
+        font-size: 1.1rem;
+    }
+
+    .privacy-table {
+        font-size: 0.75rem;
+        overflow-x: auto;
+    }
+}

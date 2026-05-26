@@ -1,5 +1,6 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+// Added 'Link' to the import below so we can navigate without reloading
+import { Routes, Route, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Navbar from './components/Navbar';
 import PreMiD from './components/PreMiD';
@@ -11,6 +12,7 @@ import About from './components/About';
 import Games from './components/Games';
 import Background from './components/Background';
 import FooterMessage from './components/FooterMessage';
+import Privacy from './components/Privacy';
 
 function App() {
   const { t } = useTranslation();
@@ -27,11 +29,20 @@ function App() {
           <Route path="/astropics" element={<Astrophotography />} />
           <Route path="/about" element={<About />} />
           <Route path="/games" element={<Games />} />
+          <Route path="/privacy" element={<Privacy />} />
         </Routes>
       </main>
       <FooterMessage />
-      <footer className="footer-credits">
-        © {new Date().getFullYear()} simon1g. {t('footer.credits')}
+      <footer className="footer-credits" style={{ textAlign: 'center', padding: '10px 0' }}>
+        <div>
+          © {new Date().getFullYear()} simon1g. {t('footer.credits')}
+        </div>
+        {/* Privacy Policy Link placed right below the copyright credits */}
+        <div style={{ marginTop: '5px', fontSize: '0.9em' }}>
+          <Link to="/privacy" style={{ color: 'inherit', textDecoration: 'underline' }}>
+            Privacy Policy
+          </Link>
+        </div>
       </footer>
     </>
   );
