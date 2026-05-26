@@ -23,9 +23,9 @@ export default function Home() {
                 <Link to="/games" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.games')}</Link>
             </div>
 
-            <p style={{ marginTop: '3rem', color: 'var(--text-secondary)', fontSize: '1.2rem' }}>
-                {t('home.question')} <a href="https://ngl.link/simon1g" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-color)', textDecoration: 'none', fontWeight: '600' }} onMouseEnter={playHover} onClick={playClick}>ngl</a> {t('home.toMe')}
-            </p>
+           {/* <p style={{ marginTop: '3rem', color: 'var(--text-secondary)', fontSize: '1.2rem' }}>
+               {t('home.question')} <a href="https://ngl.link/simon1g" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-color)', textDecoration: 'none', fontWeight: '600' }} onMouseEnter={playHover} onClick={playClick}>ngl</a> {t('home.toMe')}
+            </p>*/}
 
             <style>{`
         .home-btn {

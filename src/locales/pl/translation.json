@@ -19,7 +19,7 @@
     },
     "about": {
         "title": "O mnie",
-        "intro": "Cześć, jestem Szymon! Mam 23 lata i uwielbiam odkrywać nowe rzeczy. Przewiń niżej, aby dowiedzieć się więcej o moich pasjach.",
+        "intro": "Cześć, jestem Szymon! Mam 24 lata i uwielbiam odkrywać nowe rzeczy. Przewiń niżej, aby dowiedzieć się więcej o moich pasjach.",
         "mobileHint": "kliknij, żeby rozwinąć zainteresowanie głuptasie",
         "detailPlaceholder": "kliknij zainteresowanie, żeby dowiedzieć się więcej głuptasie",
         "socialsLinks": "Linki do moich sociali:",
@@ -63,7 +63,7 @@
             },
             "animals": {
                 "name": "Zwierzęta",
-                "description": "Bardzo lubię wszystkie żywe stworzonka, moje ulubione to: świnki morskie, chomiki, foki, lwy morskie, samogłowy, kaczki, żaby, koty i psy (i wiele innych)"
+                "description": "Bardzo lubię wszystkie żywe stworzonka, moje ulubione to: świnki morskie, foki, chomiki, foki, lwy morskie, foki, samogłowy (se wygoogluj), foki, kaczki, foki żaby, foki, koty, foki i psy i foki"
             },
             "cooking": {
                 "name": "Gotowanie",
@@ -95,7 +95,8 @@
             "kocham cię <3",
             "przydałaby mi się dziewczyna",
             "wciąż wolny",
-            "jesteś wystarczający nie ważne co"
+            "jesteś wystarczający nie ważne co",
+            "🦭🦭🦭"
         ]
     }
 }
