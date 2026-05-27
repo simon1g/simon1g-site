@@ -34,3 +34,6 @@
 # robots.txt and other static files
 /*.txt
   Cache-Control: public, max-age=3600
+
+/privacy
+  Cache-Control: no-cache, must-revalidate

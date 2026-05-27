@@ -79,170 +79,170 @@
     "games": {
         "title": "Gry w które gram"
     },
-"privacy": {
-    "title": "Polityka Prywatności",
-    "lastUpdated": "Ostatnia aktualizacja: Maj 2026",
-    "section1": "Wprowadzenie",
-    "section1_text1": "Witamy na stronie simon1g.xyz (zwanej dalej \"Witryną\"). Szanujemy Twoją prywatność i jesteśmy zobowiązani do przejrzystości w kwestii przetwarzania Twoich danych. Niniejsza Polityka Prywatności wyjaśnia, jakie informacje zbieramy, jak je wykorzystujemy oraz jakie masz prawa dotyczące Twoich danych.",
-    "section1_text2": "Witryna to osobisty portfel i blog hostowany na platformie Cloudflare Pages. Nie sprzedajemy Twoich danych osobom trzecim i utrzymujemy minimalne praktyki zbierania danych.",
-    "dataController": "Administrator Danych Osobowych: simon1g (kontakt: szynka305@gmail.com)",
-    "section2": "Zbierane Informacje",
-    "section2_1": "Informacje Zbierane Automatycznie",
-    "section2_1_text": "Gdy odwiedzasz Witrynę, automatycznie zbieramy:",
-    "section2_1_items": [
-      "Informacje o Przeglądarce i Urządzeniu: Typ przeglądarki, system operacyjny i typ urządzenia",
-      "Adres IP: Twój adres Protokołu Internetowego (IP) do celów logowania serwera i bezpieczeństwa",
-      "Informacje o Dostępie do Stron: Które strony odwiedzasz i kiedy",
-      "Informacje o Źródle Wizyty: Witryna, z której trafiłeś na naszą Witrynę",
-      "Znaczniki Czasowe: Data i godzina Twojej wizyty"
-    ],
-    "section2_1_note": "Te informacje są zbierane przez Cloudflare Pages (naszego dostawcę hostingu) w ramach standardowych operacji serwera internetowego. Więcej informacji o Cloudflare znajduje się w Sekcji 5.",
-    "section2_2": "Automatyczne Rozpoznawanie Języka Przeglądarki",
-    "section2_2_text": "Witryna wykorzystuje i18next-browser-languagedetector do automatycznego rozpoznawania preferencji języka Twojej przeglądarki. To rozpoznawanie odbywa się wyłącznie w Twojej przeglądarce przy użyciu lokalnych web API. Aby zapobiec ponownemu rozpoznawaniu języka przy każdym załadowaniu strony, wybór ten jest zapisywany bezpośrednio na Twoim urządzeniu.",
-    "section2_3": "Dane Przechowywane w Local Storage",
-    "section2_3_text": "Witryna przechowuje następujące preferencje w local storage Twojej przeglądarki:",
-    "section2_3_note": "Dane te przechowywane są wyłącznie na Twoim urządzeniu i nigdy nie są przesyłane na nasze serwery. Możesz wyczyścić te dane w dowolnym momencie poprzez wyczyszczenie local storage w ustawieniach przeglądarki.",
-    "section2_4": "Integracje Osób Trzecich",
-    "section2_4_1": "Integracja z Last.fm",
-    "section2_4_1_intro": "WAŻNE: W ramach tej funkcji NIE są zbierane żadne dane odwiedzających. Strona wyświetla publicznie dostępną aktywność muzyczną należącą wyłącznie do właściciela Strony (\"simon1g\"). Ta funkcja pobiera publicznie dostępne informacje z API Last.fm przy użyciu stałego identyfikatora użytkownika Last.fm należącego do właściciela Strony. Wyświetla ona wyłącznie zbiorczą aktywność muzyczną właściciela — Twoja aktywność słuchania nie jest śledzona ani przesyłana do Last.fm. Funkcja ta jest całkowicie opcjonalna i może być wyłączona poprzez wyłączenie obsługi JavaScript lub zablokowanie API Last.fm. Nie zbiera, nie przetwarza ani nie przesyła żadnych danych odwiedzających.",
-    "section2_4_1_items": [],
-    "section2_4_1_privacy": "Więcej informacji o praktykach przetwarzania danych przez Last.fm znajduje się w ich polityce prywatności: https://www.last.fm/about/privacy",
-    "section2_4_2": "Bogata Obecność w Discord (PreMiD)",
-    "section2_4_2_intro": "WAŻNE: W ramach tej funkcji NIE są zbierane żadne dane odwiedzających. Strona integruje się z systemem PreMiD in celu wyświetlania statusu Discord (rich presence) należącego wyłącznie do właściciela Strony (\"simon1g\"). Funkcja ta wyświetla aktualną aktywność właściciela na Discordzie tylko wtedy, gdy właściciel aktywnie korzysta ze Strony. Przesyła ona dane o aktywności wyłącznie do punktu końcowego Cloudflare Workers API należącego do właściciela — dane odwiedzających nie są wysyłane. Przechowuje aktywność właściciela tymczasowo w pamięci Cloudflare KV z 15-minutowym czasem wygaśnięcia. Nie zbiera, nie przetwarza ani nie przesyła żadnych danych odwiedzających.",
-    "section2_4_2_items": [],
-    "section2_4_2_note": "Dla odwiedzających stronę: Twoja aktywność, status ani żadne dane osobowe nigdy nie są przesyłane do PreMiD, Cloudflare Workers ani Discord'a za pośrednictwem tej funkcji. Pozostajesz całkowicie anonimowy. Dane zbierane przez PreMiD podlegają ich polityce prywatności: https://premid.app/privacy",
-    "section2_4_2_privacy": "",
-    "section3": "Jak Wykorzystujemy Twoje Informacje",
-    "section3_text": "Wykorzystujemy zbierane informacje w następujących celach:",
-    "section3_items": [
-      "Hosting i Dostarczanie: Aby dostarczać Ci Witrynę i jej zawartość efektywnie",
-      "Bezpieczeństwo: Aby chronić przed oszustwami, nadużyciami i nieautoryzowanym dostępem",
-      "Utrzymanie Witryny: Aby rozwiązywać problemy techniczne i utrzymywać funkcjonalność Witryny",
-      "Prawnie Uzasadniony Interes: Aby zrozumieć wzorce wykorzystania Witryny i poprawić doświadczenie użytkownika",
-      "Funkcjonalności opcjonalne: Widgety Last.fm i PreMiD wyświetlają wyłącznie publicznie dostępne dane właściciela Strony i nie przetwarzają informacji odwiedzających"
-    ],
-    "section3_important": "Ważne: NIE wykorzystujemy Twoich informacji do celów reklamowych, marketingowych, śledzenia przez podmioty trzecie, sprzedaży lub udostępniania danych, profilowania czy analizy behawioralnej. Nie monitorujemy ani nie śledzimy aktywności odwiedzających za pośrednictwem Last.fm lub PreMiD.",
-    "section3_not_items": [],
-    "section4": "Ciasteczka i Śledzenie",
-    "section4_intro": "Witryna nie wykorzystuje ciasteczek do celów śledzenia. Nie używamy:",
-    "section4_items": [
-      "Google Analytics ani podobnych usług analitycznych",
-      "Sieci reklamowych osób trzecich",
-      "Pikseli śledzących lub majaków internetowych",
-      "Ciasteczek marketingowych"
-    ],
-    "section4_note": "Witryna może wykorzystywać niezbędne ciasteczka wyłącznie do funkcjonalności (np. zarządzania sesją), jeśli jest to konieczne. Nie są one wykorzystywane do śledzenia.",
-    "section5": "Dostawcy Usług Osób Trzecich",
-    "section5_1": "Cloudflare Pages",
-    "section5_1_text": "Witryna jest hostowana na platformie Cloudflare Pages, co oznacza:",
-    "section5_1_items": [
-      "Cloudflare przetwarza Twój adres IP i dzienniki serwera",
-      "Cloudflare może wykorzystywać informacje zgodnie ze swoją polityką prywatności",
-      "Twoje żądania przesyłane są przez infrastrukturę Cloudflare"
-    ],
-    "section5_1_link": "Szczegóły dotyczące praktyk przetwarzania danych przez Cloudflare: https://www.cloudflare.com/privacypolicy/",
-    "section5_2": "Cloudflare Workers",
-    "section5_2_text": "Punkt końcowy API PreMiD jest uruchamiany na Cloudflare Workers, który:",
-    "section5_2_items": [
-      "Przetwarza żądania POST z danymi aktywności (tylko dane właściciela Strony)",
-      "Przechowuje dane tymczasowo na Cloudflare KV storage",
-      "Automatycznie wygasza dane po 15 minutach bezczynności",
-      "Nie otrzymuje i nie przetwarza danych odwiedzających"
-    ],
-    "section5_2_note": "Ta usługa podlega warunkom i politykom prywatności Cloudflare.",
-    "section5_3": "Inne Osoby Trzecie",
-    "section5_3_text": "Witryna może zawierać odnośniki do witryn osób trzecich. Nie jesteśmy odpowiedzialni za ich praktyki dotyczące prywatności. Zachęcamy Cię do zapoznania się z ich polityką prywatności przed udostępnieniem jakichkolwiek informacji.",
-    "section6": "Twoje Prawa do Prywatności",
-    "section6_1": "Użytkownicy z Unii Europejskiej (RODO)",
-    "section6_1_text": "Jeśli jesteś mieszkańcem Unii Europejskiej, masz następujące prawa:",
-    "section6_1_items": [
-      "Prawo Dostępu: Możesz zażądać informacji, jakie dane osobowe o Tobie przetwarzamy",
-      "Prawo do Sprostowania: Możesz zażądać poprawienia niedokładnych danych",
-      "Prawo do Usunięcia: Możesz zażądać usunięcia Twoich danych (w granicach prawa)",
-      "Prawo do Ograniczenia Przetwarzania: Możesz zażądać ograniczenia sposobu przetwarzania Twoich danych",
-      "Prawo do Przenoszalności Danych: Możesz zażądać swoich danych w formacie przenośnym",
-      "Prawo do Sprzeciwu: Możesz sprzeciwić się przetwarzaniu danych"
-    ],
-    "section6_1_contact": "Aby skorzystać z tych praw, skontaktuj się z nami, używając informacji z Sekcji 12.",
-    "section6_2": "Użytkownicy z Kalifornii (CCPA)",
-    "section6_2_text": "Jeśli jesteś mieszkańcem Kalifornii, masz następujące prawa:",
-    "section6_2_items": [
-      "Prawo do Poznania: Możesz zażądać informacji, jakie dane osobowe zbieramy",
-      "Prawo do Usunięcia: Możesz zażądać usunięcia zebranych danych osobowych",
-      "Prawo do Rezygnacji: Możesz zrezygnować ze sprzedaży swoich danych osobowych (choć ich nie sprzedajemy)",
-      "Prawo do Niedyskryminacji: Nie będziemy dyskryminować Cię za wykonanie swoich praw"
-    ],
-    "section6_2_contact": "Aby skorzystać z tych praw, skontaktuj się z nami, używając informacji z Sekcji 12.",
-    "section6_3": "Wszyscy Użytkownicy",
-    "section6_3_items": [
-      "Czyszczenie pamięci przeglądarki: Możesz wyczyścić dane pamięci lokalnej w dowolnym momencie w ustawieniach przeglądarki",
-      "Wyłączenie skryptów: Możesz wyłączyć obsługę JavaScript, aby zablokować działanie niektórych funkcji",
-      "Do Not Track: Możesz ustawić w przeglądarce preferencję 'Do Not Track' (choć ta Witryna nie śledzi)",
-      "Rezygnacja z opcjonalnych funkcji: Możesz wyłączyć PreMiD lub zapobiec integracji z Last.fm poprzez wyłączenie JavaScript lub zablokowanie żądań stron trzecich"
-    ],
-    "section7": "Bezpieczeństwo Danych",
-    "section7_text": "Wdrażamy standardowe branżowe środki bezpieczeństwa w celu ochrony Twoich informacji:",
-    "section7_items": [
-      "Wszystkie komunikacje są szyfrowane w transicie przy użyciu HTTPS/TLS",
-      "Cloudflare zapewnia ochronę DDoS i usługi bezpieczeństwa",
-      "Magazyn Cloudflare KV jest szyfrowany w stanie spoczynku",
-      "Utrzymujemy minimalne przechowywanie danych (15 minut dla danych PreMiD)"
-    ],
-    "section7_note": "Jednak żadna metoda transmisji przez Internet nie jest w 100% bezpieczna. Dążymy do ochrony Twoich informacji, ale nie możemy gwarantować absolutnego bezpieczeństwa.",
-    "section8": "Przechowywanie Danych",
-    "section8_text": "Przechowujemy informacje w następujący sposób:",
-    "section9": "Prywatność Dzieci",
-    "section9_text": "Witryna nie jest przeznaczona dla dzieci poniżej 13 lat. Nie zbieramy świadomie informacji od dzieci poniżej 13 lat. Jeśli dowiemy się, że zebraliśmy informacje od dziecka poniżej 13 lat, niezwłocznie je usuniemy.",
-    "section10": "Międzynarodowe Transfery Danych",
-    "section10_text": "Your informacje mogą być transferowane do, przechowywane w i przetwarzane w krajach innych niż kraj Twojego zamieszkania. Kraje te mogą mieć prawa do ochrony danych różniące się od prawa Twojego kraju. Korzystając z tej Witryny, wyrażasz zgodę na transfer Twoich informacji do krajów poza Twoim krajem zamieszkania.",
-    "section11": "Zmiany w Polityce Prywatności",
-    "section11_text": "Możemy aktualizować tę Politykę Prywatności od czasu do czasu, aby odzwierciedlać zmiany w naszych praktykach, technologii, wymogach prawnych lub innych czynnikach. O istotnych zmianach poinformujemy Cię poprzez aktualizację daty 'Ostatnia aktualizacja' na górze tej polityki. Dalsze korzystanie z Witryny po wprowadzeniu zmian stanowi przyjęcie zaktualizowanej Polityki Prywatności.",
-    "section12": "Skontaktuj Się z Nami",
-    "section12_text": "Jeśli masz pytania dotyczące tej Polityki Prywatności, chcesz skorzystać z praw do prywatności lub masz wątpliwości dotyczące naszych praktyk przetwarzania danych, skontaktuj się z nami:",
-    "section12_controller": "Administrator Danych Osobowych: simon1g",
-    "section12_email": "Email: szynka305@gmail.com",
-    "section12_response": "Odpowiemy na Twoje zapytania w ciągu 30 dni lub zgodnie z wymaganiami prawa.",
-    "section13": "Podstawa Prawna Przetwarzania",
-    "section13_1": "Unia Europejska (RODO)",
-    "section13_1_text": "Zgodnie z RODO, Administrator Danych Osobowych (simon1g) przetrawia Twoje informacje na następujących podstawach prawnych: Prawnie uzasadnione interesy (działanie Strony, bezpieczeństwo i ulepszenia) oraz Obowiązek prawny (zgodność z żądaniami organów ścigania). Zgoda nie jest wyraźnie żądana od odwiedzających, ponieważ żadne dane odwiedzających nie są przetwarzane na potrzeby funkcji opcjonalnych.",
-    "section13_1_items": [],
-    "section13_1_complaint": "Masz prawo wnieść skargę do lokalnego organu ochrony danych, jeśli uważasz, że naruszyliśmy Twoje prawa do prywatności.",
-    "section13_1_puodo": "Użytkownicy z Polski mogą skontaktować się z Prezesem Urzędu Ochrony Danych Osobowych (PUODO) pod adresem: https://uodo.gov.pl",
-    "section13_2": "Wielka Brytania (UK GDPR)",
-    "section13_2_text": "Użytkownicy z Wielkiej Brytanii mają podobne prawa zgodnie z UK GDPR. Podstawy prawne przetwarzania są takie same jak opisane powyżej dla użytkowników UE. Możesz skontaktować się z Information Commissioner's Office (ICO), jeśli masz wątpliwości.",
-    "section13_3": "Brazylia (LGPD)",
-    "section13_3_text": "Zgodnie z brazylijską ustawą LGPD, masz prawo do dostępu do swoich danych osobowych, poprawiania nieprawidłowych danych, żądania usunięcia swoich danych oraz uzyskania informacji o tym, jak Twoje dane są udostępniane.",
-    "section13_3_items": [],
-    "section14": "Definicje",
-    "section14_items": [
-      "Dane Osobowe: Informacje, które Cię identyfikują lub mogą być użyte do Twojej identyfikacji, w tym: imię i nazwisko, adres email, adres IP i informacje o urządzeniu.",
-      "Przetwarzanie: Każda czynność wykonana na danych osobowych, takie jak zbieranie, przechowywanie, modyfikacja, pobieranie lub usuwanie.",
-      "Administrator Danych Osobowych: Podmiot, który określa cele i sposoby przetwarzania danych osobowych (w tym przypadku: simon1g).",
-      "Procesor Danych Osobowych: Podmiot, który przetwarza dane osobowe w imieniu Administratora."
-    ],
-    "section15": "Potwierdzenie",
-    "section15_text": "Uzyskując dostęp do Strony i korzystając z niej, potwierdzasz, że przeczytałeś, zrozumiałeś i zgadzasz się przestrzegać postanowień niniejszej Polityki Prywatności.",
-    "footer_copyright": "© 2026 simon1g. Wszystkie prawa zastrzeżone.",
-    "table_data": [
-      {
-        "headers": ["Typ Danych", "Cel", "Lokalizacja Przechowywania"],
-        "rows": [
-          ["Preferencja Motywu", "Zapamiętanie, czy preferujesz tryb jasny czy ciemny", "Twoja Przeglądarka (Local Storage)"],
-          ["Ustawienia Dźwięku", "Zapamiętanie, czy masz włączone/wyłączone efekty dźwiękowe", "Twoja Przeglądarka (Local Storage)"],
-          ["Ustawienia Językowe", "Zapisywane przez i18next w celu zapamiętania preferowanego tłumaczenia językowego", "Twoja Przeglądarka (Local Storage)"]
+    "privacy": {
+        "title": "Polityka Prywatności",
+        "lastUpdated": "Ostatnia aktualizacja: Maj 2026",
+        "section1": "Wprowadzenie",
+        "section1_text1": "Witamy na stronie simon1g.xyz (zwanej dalej \"Witryną\"). Szanujemy Twoją prywatność i jesteśmy zobowiązani do przejrzystości w kwestii przetwarzania Twoich danych. Niniejsza Polityka Prywatności wyjaśnia, jakie informacje zbieramy, jak je wykorzystujemy oraz jakie masz prawa dotyczące Twoich danych.",
+        "section1_text2": "Witryna to osobisty portfel i blog hostowany na platformie Cloudflare Pages. Nie sprzedajemy Twoich danych osobom trzecim i utrzymujemy minimalne praktyki zbierania danych.",
+        "dataController": "Administrator Danych Osobowych: simon1g (kontakt: szynka305@gmail.com)",
+        "section2": "Zbierane Informacje",
+        "section2_1": "Informacje Zbierane Automatycznie",
+        "section2_1_text": "Gdy odwiedzasz Witrynę, automatycznie zbieramy:",
+        "section2_1_items": [
+        "Informacje o Przeglądarce i Urządzeniu: Typ przeglądarki, system operacyjny i typ urządzenia",
+        "Adres IP: Twój adres Protokołu Internetowego (IP) do celów logowania serwera i bezpieczeństwa",
+        "Informacje o Dostępie do Stron: Które strony odwiedzasz i kiedy",
+        "Informacje o Źródle Wizyty: Witryna, z której trafiłeś na naszą Witrynę",
+        "Znaczniki Czasowe: Data i godzina Twojej wizyty"
+        ],
+        "section2_1_note": "Te informacje są zbierane przez Cloudflare Pages (naszego dostawcę hostingu) w ramach standardowych operacji serwera internetowego. Więcej informacji o Cloudflare znajduje się w Sekcji 5.",
+        "section2_2": "Automatyczne Rozpoznawanie Języka Przeglądarki",
+        "section2_2_text": "Witryna wykorzystuje i18next-browser-languagedetector do automatycznego rozpoznawania preferencji języka Twojej przeglądarki. To rozpoznawanie odbywa się wyłącznie w Twojej przeglądarce przy użyciu lokalnych web API. Aby zapobiec ponownemu rozpoznawaniu języka przy każdym załadowaniu strony, wybór ten jest zapisywany bezpośrednio na Twoim urządzeniu.",
+        "section2_3": "Dane Przechowywane w Local Storage",
+        "section2_3_text": "Witryna przechowuje następujące preferencje w local storage Twojej przeglądarki:",
+        "section2_3_note": "Dane te przechowywane są wyłącznie na Twoim urządzeniu i nigdy nie są przesyłane na nasze serwery. Możesz wyczyścić te dane w dowolnym momencie poprzez wyczyszczenie local storage w ustawieniach przeglądarki.",
+        "section2_4": "Integracje Osób Trzecich",
+        "section2_4_1": "Integracja z Last.fm",
+        "section2_4_1_intro": "WAŻNE: W ramach tej funkcji NIE są zbierane żadne dane odwiedzających. Strona wyświetla publicznie dostępną aktywność muzyczną należącą wyłącznie do właściciela Strony (\"simon1g\"). Ta funkcja pobiera publicznie dostępne informacje z API Last.fm przy użyciu stałego identyfikatora użytkownika Last.fm należącego do właściciela Strony. Wyświetla ona wyłącznie zbiorczą aktywność muzyczną właściciela — Twoja aktywność słuchania nie jest śledzona ani przesyłana do Last.fm. Funkcja ta jest całkowicie opcjonalna i może być wyłączona poprzez wyłączenie obsługi JavaScript lub zablokowanie API Last.fm. Nie zbiera, nie przetwarza ani nie przesyła żadnych danych odwiedzających.",
+        "section2_4_1_items": [],
+        "section2_4_1_privacy": "Więcej informacji o praktykach przetwarzania danych przez Last.fm znajduje się w ich polityce prywatności: https://www.last.fm/about/privacy",
+        "section2_4_2": "Bogata Obecność w Discord (PreMiD)",
+        "section2_4_2_intro": "WAŻNE: W ramach tej funkcji NIE są zbierane żadne dane odwiedzających. Strona integruje się z systemem PreMiD in celu wyświetlania statusu Discord (rich presence) należącego wyłącznie do właściciela Strony (\"simon1g\"). Funkcja ta wyświetla aktualną aktywność właściciela na Discordzie tylko wtedy, gdy właściciel aktywnie korzysta ze Strony. Przesyła ona dane o aktywności wyłącznie do punktu końcowego Cloudflare Workers API należącego do właściciela — dane odwiedzających nie są wysyłane. Przechowuje aktywność właściciela tymczasowo w pamięci Cloudflare KV z 15-minutowym czasem wygaśnięcia. Nie zbiera, nie przetwarza ani nie przesyła żadnych danych odwiedzających.",
+        "section2_4_2_items": [],
+        "section2_4_2_note": "Dla odwiedzających stronę: Twoja aktywność, status ani żadne dane osobowe nigdy nie są przesyłane do PreMiD, Cloudflare Workers ani Discord'a za pośrednictwem tej funkcji. Pozostajesz całkowicie anonimowy. Dane zbierane przez PreMiD podlegają ich polityce prywatności: https://premid.app/privacy",
+        "section2_4_2_privacy": "",
+        "section3": "Jak Wykorzystujemy Twoje Informacje",
+        "section3_text": "Wykorzystujemy zbierane informacje w następujących celach:",
+        "section3_items": [
+        "Hosting i Dostarczanie: Aby dostarczać Ci Witrynę i jej zawartość efektywnie",
+        "Bezpieczeństwo: Aby chronić przed oszustwami, nadużyciami i nieautoryzowanym dostępem",
+        "Utrzymanie Witryny: Aby rozwiązywać problemy techniczne i utrzymywać funkcjonalność Witryny",
+        "Prawnie Uzasadniony Interes: Aby zrozumieć wzorce wykorzystania Witryny i poprawić doświadczenie użytkownika",
+        "Funkcjonalności opcjonalne: Widgety Last.fm i PreMiD wyświetlają wyłącznie publicznie dostępne dane właściciela Strony i nie przetwarzają informacji odwiedzających"
+        ],
+        "section3_important": "Ważne: NIE wykorzystujemy Twoich informacji do celów reklamowych, marketingowych, śledzenia przez podmioty trzecie, sprzedaży lub udostępniania danych, profilowania czy analizy behawioralnej. Nie monitorujemy ani nie śledzimy aktywności odwiedzających za pośrednictwem Last.fm lub PreMiD.",
+        "section3_not_items": [],
+        "section4": "Ciasteczka i Śledzenie",
+        "section4_intro": "Witryna nie wykorzystuje ciasteczek do celów śledzenia. Nie używamy:",
+        "section4_items": [
+        "Google Analytics ani podobnych usług analitycznych",
+        "Sieci reklamowych osób trzecich",
+        "Pikseli śledzących lub majaków internetowych",
+        "Ciasteczek marketingowych"
+        ],
+        "section4_note": "Witryna może wykorzystywać niezbędne ciasteczka wyłącznie do funkcjonalności (np. zarządzania sesją), jeśli jest to konieczne. Nie są one wykorzystywane do śledzenia.",
+        "section5": "Dostawcy Usług Osób Trzecich",
+        "section5_1": "Cloudflare Pages",
+        "section5_1_text": "Witryna jest hostowana na platformie Cloudflare Pages, co oznacza:",
+        "section5_1_items": [
+        "Cloudflare przetwarza Twój adres IP i dzienniki serwera",
+        "Cloudflare może wykorzystywać informacje zgodnie ze swoją polityką prywatności",
+        "Twoje żądania przesyłane są przez infrastrukturę Cloudflare"
+        ],
+        "section5_1_link": "Szczegóły dotyczące praktyk przetwarzania danych przez Cloudflare: https://www.cloudflare.com/privacypolicy/",
+        "section5_2": "Cloudflare Workers",
+        "section5_2_text": "Punkt końcowy API PreMiD jest uruchamiany na Cloudflare Workers, który:",
+        "section5_2_items": [
+        "Przetwarza żądania POST z danymi aktywności (tylko dane właściciela Strony)",
+        "Przechowuje dane tymczasowo na Cloudflare KV storage",
+        "Automatycznie wygasza dane po 15 minutach bezczynności",
+        "Nie otrzymuje i nie przetwarza danych odwiedzających"
+        ],
+        "section5_2_note": "Ta usługa podlega warunkom i politykom prywatności Cloudflare.",
+        "section5_3": "Inne Osoby Trzecie",
+        "section5_3_text": "Witryna może zawierać odnośniki do witryn osób trzecich. Nie jesteśmy odpowiedzialni za ich praktyki dotyczące prywatności. Zachęcamy Cię do zapoznania się z ich polityką prywatności przed udostępnieniem jakichkolwiek informacji.",
+        "section6": "Twoje Prawa do Prywatności",
+        "section6_1": "Użytkownicy z Unii Europejskiej (RODO)",
+        "section6_1_text": "Jeśli jesteś mieszkańcem Unii Europejskiej, masz następujące prawa:",
+        "section6_1_items": [
+        "Prawo Dostępu: Możesz zażądać informacji, jakie dane osobowe o Tobie przetwarzamy",
+        "Prawo do Sprostowania: Możesz zażądać poprawienia niedokładnych danych",
+        "Prawo do Usunięcia: Możesz zażądać usunięcia Twoich danych (w granicach prawa)",
+        "Prawo do Ograniczenia Przetwarzania: Możesz zażądać ograniczenia sposobu przetwarzania Twoich danych",
+        "Prawo do Przenoszalności Danych: Możesz zażądać swoich danych w formacie przenośnym",
+        "Prawo do Sprzeciwu: Możesz sprzeciwić się przetwarzaniu danych"
+        ],
+        "section6_1_contact": "Aby skorzystać z tych praw, skontaktuj się z nami, używając informacji z Sekcji 12.",
+        "section6_2": "Użytkownicy z Kalifornii (CCPA)",
+        "section6_2_text": "Jeśli jesteś mieszkańcem Kalifornii, masz następujące prawa:",
+        "section6_2_items": [
+        "Prawo do Poznania: Możesz zażądać informacji, jakie dane osobowe zbieramy",
+        "Prawo do Usunięcia: Możesz zażądać usunięcia zebranych danych osobowych",
+        "Prawo do Rezygnacji: Możesz zrezygnować ze sprzedaży swoich danych osobowych (choć ich nie sprzedajemy)",
+        "Prawo do Niedyskryminacji: Nie będziemy dyskryminować Cię za wykonanie swoich praw"
+        ],
+        "section6_2_contact": "Aby skorzystać z tych praw, skontaktuj się z nami, używając informacji z Sekcji 12.",
+        "section6_3": "Wszyscy Użytkownicy",
+        "section6_3_items": [
+        "Czyszczenie pamięci przeglądarki: Możesz wyczyścić dane pamięci lokalnej w dowolnym momencie w ustawieniach przeglądarki",
+        "Wyłączenie skryptów: Możesz wyłączyć obsługę JavaScript, aby zablokować działanie niektórych funkcji",
+        "Do Not Track: Możesz ustawić w przeglądarce preferencję 'Do Not Track' (choć ta Witryna nie śledzi)",
+        "Rezygnacja z opcjonalnych funkcji: Możesz wyłączyć PreMiD lub zapobiec integracji z Last.fm poprzez wyłączenie JavaScript lub zablokowanie żądań stron trzecich"
+        ],
+        "section7": "Bezpieczeństwo Danych",
+        "section7_text": "Wdrażamy standardowe branżowe środki bezpieczeństwa w celu ochrony Twoich informacji:",
+        "section7_items": [
+        "Wszystkie komunikacje są szyfrowane w transicie przy użyciu HTTPS/TLS",
+        "Cloudflare zapewnia ochronę DDoS i usługi bezpieczeństwa",
+        "Magazyn Cloudflare KV jest szyfrowany w stanie spoczynku",
+        "Utrzymujemy minimalne przechowywanie danych (15 minut dla danych PreMiD)"
+        ],
+        "section7_note": "Jednak żadna metoda transmisji przez Internet nie jest w 100% bezpieczna. Dążymy do ochrony Twoich informacji, ale nie możemy gwarantować absolutnego bezpieczeństwa.",
+        "section8": "Przechowywanie Danych",
+        "section8_text": "Przechowujemy informacje w następujący sposób:",
+        "section9": "Prywatność Dzieci",
+        "section9_text": "Witryna nie jest przeznaczona dla dzieci poniżej 13 lat. Nie zbieramy świadomie informacji od dzieci poniżej 13 lat. Jeśli dowiemy się, że zebraliśmy informacje od dziecka poniżej 13 lat, niezwłocznie je usuniemy.",
+        "section10": "Międzynarodowe Transfery Danych",
+        "section10_text": "Twoje informacje mogą być transferowane do, przechowywane w i przetwarzane w krajach innych niż kraj Twojego zamieszkania. Kraje te mogą mieć prawa do ochrony danych różniące się od prawa Twojego kraju. Korzystając z tej Witryny, wyrażasz zgodę na transfer Twoich informacji do krajów poza Twoim krajem zamieszkania.",
+        "section11": "Zmiany w Polityce Prywatności",
+        "section11_text": "Możemy aktualizować tę Politykę Prywatności od czasu do czasu, aby odzwierciedlać zmiany w naszych praktykach, technologii, wymogach prawnych lub innych czynnikach. O istotnych zmianach poinformujemy Cię poprzez aktualizację daty 'Ostatnia aktualizacja' na górze tej polityki. Dalsze korzystanie z Witryny po wprowadzeniu zmian stanowi przyjęcie zaktualizowanej Polityki Prywatności.",
+        "section12": "Skontaktuj Się z Nami",
+        "section12_text": "Jeśli masz pytania dotyczące tej Polityki Prywatności, chcesz skorzystać z praw do prywatności lub masz wątpliwości dotyczące naszych praktyk przetwarzania danych, skontaktuj się z nami:",
+        "section12_controller": "Administrator Danych Osobowych: simon1g",
+        "section12_email": "Email: szynka305@gmail.com",
+        "section12_response": "Odpowiemy na Twoje zapytania w ciągu 30 dni lub zgodnie z wymaganiami prawa.",
+        "section13": "Podstawa Prawna Przetwarzania",
+        "section13_1": "Unia Europejska (RODO)",
+        "section13_1_text": "Zgodnie z RODO, Administrator Danych Osobowych (simon1g) przetwarza Twoje informacje na następujących podstawach prawnych: Prawnie uzasadnione interesy (działanie Strony, bezpieczeństwo i ulepszenia) oraz Obowiązek prawny (zgodność z żądaniami organów ścigania). Zgoda nie jest wyraźnie żądana od odwiedzających, ponieważ żadne dane odwiedzających nie są przetwarzane na potrzeby funkcji opcjonalnych.",
+        "section13_1_items": [],
+        "section13_1_complaint": "Masz prawo wnieść skargę do lokalnego organu ochrony danych, jeśli uważasz, że naruszyliśmy Twoje prawa do prywatności.",
+        "section13_1_puodo": "Użytkownicy z Polski mogą skontaktować się z Prezesem Urzędu Ochrony Danych Osobowych (PUODO) pod adresem: https://uodo.gov.pl",
+        "section13_2": "Wielka Brytania (UK GDPR)",
+        "section13_2_text": "Użytkownicy z Wielkiej Brytanii mają podobne prawa zgodnie z UK GDPR. Podstawy prawne przetwarzania są takie same jak opisane powyżej dla użytkowników UE. Możesz skontaktować się z Information Commissioner's Office (ICO), jeśli masz wątpliwości.",
+        "section13_3": "Brazylia (LGPD)",
+        "section13_3_text": "Zgodnie z brazylijską ustawą LGPD, masz prawo do dostępu do swoich danych osobowych, poprawiania nieprawidłowych danych, żądania usunięcia swoich danych oraz uzyskania informacji o tym, jak Twoje dane są udostępniane.",
+        "section13_3_items": [],
+        "section14": "Definicje",
+        "section14_items": [
+        "Dane Osobowe: Informacje, które Cię identyfikują lub mogą być użyte do Twojej identyfikacji, w tym: imię i nazwisko, adres email, adres IP i informacje o urządzeniu.",
+        "Przetwarzanie: Każda czynność wykonana na danych osobowych, takie jak zbieranie, przechowywanie, modyfikacja, pobieranie lub usuwanie.",
+        "Administrator Danych Osobowych: Podmiot, który określa cele i sposoby przetwarzania danych osobowych (w tym przypadku: simon1g).",
+        "Procesor Danych Osobowych: Podmiot, który przetwarza dane osobowe w imieniu Administratora."
+        ],
+        "section15": "Potwierdzenie",
+        "section15_text": "Uzyskując dostęp do Strony i korzystając z niej, potwierdzasz, że przeczytałeś, zrozumiałeś i zgadzasz się przestrzegać postanowień niniejszej Polityki Prywatności.",
+        "footer_copyright": "© 2026 simon1g. Wszystkie prawa zastrzeżone.",
+        "table_data": [
+        {
+            "headers": ["Typ Danych", "Cel", "Lokalizacja Przechowywania"],
+            "rows": [
+            ["Preferencja Motywu", "Zapamiętanie, czy preferujesz tryb jasny czy ciemny", "Twoja Przeglądarka (Local Storage)"],
+            ["Ustawienia Dźwięku", "Zapamiętanie, czy masz włączone/wyłączone efekty dźwiękowe", "Twoja Przeglądarka (Local Storage)"],
+            ["Ustawienia Językowe", "Zapisywane przez i18next w celu zapamiętania preferowanego tłumaczenia językowego", "Twoja Przeglądarka (Local Storage)"]
+            ]
+        },
+        {
+            "headers": ["Typ Danych", "Okres Przechowywania"],
+            "rows": [
+            ["Logi serwera Cloudflare", "Przechowywane zgodnie ze standardową globalną polityką prywatności i bezpieczeństwa Cloudflare"],
+            ["Dane aktywności PreMiD", "15 minut (automatyczne wygasanie, tylko dane właściciela)"],
+            ["Preferencje w Local Storage", "Do momentu ręcznego wyczyszczenia pamięci podręcznej przeglądarki"],
+            ["Dane analityczne", "Niezbierane (brak wdrożonych usług analitycznych)"]
+            ]
+        }
         ]
-      },
-      {
-        "headers": ["Typ Danych", "Okres Przechowywania"],
-        "rows": [
-          ["Logi serwera Cloudflare", "Przechowywane zgodnie ze standardową globalną polityką prywatności i bezpieczeństwa Cloudflare"],
-          ["Dane aktywności PreMiD", "15 minut (automatyczne wygasanie, tylko dane właściciela)"],
-          ["Preferencje w Local Storage", "Do momentu ręcznego wyczyszczenia pamięci podręcznej przeglądarki"],
-          ["Dane analityczne", "Niezbierane (brak wdrożonych usług analitycznych)"]
-        ]
-      }
-    ]
-  },
+    },
     "footer": {
         "credits": "Zbudowane w React. i z użyciem miłości hehehehe ❤️",
         "messages": [
