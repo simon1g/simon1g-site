@@ -81,10 +81,10 @@
     },
     "privacy": {
         "title": "Polityka Prywatności",
-        "lastUpdated": "Ostatnia aktualizacja: Maj 2026",
+        "lastUpdated": "Ostatnia aktualizacja: 1 Czerwiec 2026",
         "section1": "Wprowadzenie",
         "section1_text1": "Witamy na stronie simon1g.xyz (zwanej dalej \"Witryną\"). Szanujemy Twoją prywatność i jesteśmy zobowiązani do przejrzystości w kwestii przetwarzania Twoich danych. Niniejsza Polityka Prywatności wyjaśnia, jakie informacje zbieramy, jak je wykorzystujemy oraz jakie masz prawa dotyczące Twoich danych.",
-        "section1_text2": "Witryna to osobisty portfel i blog hostowany na platformie Cloudflare Pages. Nie sprzedajemy Twoich danych osobom trzecim i utrzymujemy minimalne praktyki zbierania danych.",
+        "section1_text2": "Witryna to osobisty portfolio i blog hostowany na platformie Cloudflare Pages. Nie sprzedajemy Twoich danych osobom trzecim i utrzymujemy minimalne praktyki zbierania danych.",
         "dataController": "Administrator Danych Osobowych: simon1g (kontakt: szynka305@gmail.com)",
         "section2": "Zbierane Informacje",
         "section2_1": "Informacje Zbierane Automatycznie",
@@ -192,7 +192,7 @@
         "section8": "Przechowywanie Danych",
         "section8_text": "Przechowujemy informacje w następujący sposób:",
         "section9": "Prywatność Dzieci",
-        "section9_text": "Witryna nie jest przeznaczona dla dzieci poniżej 13 lat. Nie zbieramy świadomie informacji od dzieci poniżej 13 lat. Jeśli dowiemy się, że zebraliśmy informacje od dziecka poniżej 13 lat, niezwłocznie je usuniemy.",
+        "section9_text": "Witryna nie jest przeznaczona dla dzieci poniżej 16 lat. Nie zbieramy świadomie informacji od dzieci poniżej 16 lat. Jeśli dowiemy się, że zebraliśmy informacje od dziecka poniżej 16 lat, niezwłocznie je usuniemy.",
         "section10": "Międzynarodowe Transfery Danych",
         "section10_text": "Twoje informacje mogą być transferowane do, przechowywane w i przetwarzane w krajach innych niż kraj Twojego zamieszkania. Kraje te mogą mieć prawa do ochrony danych różniące się od prawa Twojego kraju. Korzystając z tej Witryny, wyrażasz zgodę na transfer Twoich informacji do krajów poza Twoim krajem zamieszkania.",
         "section11": "Zmiany w Polityce Prywatności",
@@ -237,7 +237,7 @@
             "rows": [
             ["Logi serwera Cloudflare", "Przechowywane zgodnie ze standardową globalną polityką prywatności i bezpieczeństwa Cloudflare"],
             ["Dane aktywności PreMiD", "15 minut (automatyczne wygasanie, tylko dane właściciela)"],
-            ["Preferencje w Local Storage", "Do momentu ręcznego wyczyszczenia pamięci podręcznej przeglądarki"],
+            ["Preferencje w Local Storage", "Do momentu ręcznego wyczyszczenia local storage przeglądarki"],
             ["Dane analityczne", "Niezbierane (brak wdrożonych usług analitycznych)"]
             ]
         }
