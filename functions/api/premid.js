@@ -34,7 +34,7 @@ export async function onRequest({ request, env }) {
                     const oldTimestamp = oldData.last_updated || 0;
 
                     // Create a copy for comparison without the timestamp
-                    const { last_updated, ...oldActivity } = oldData;
+                    const { last_updated: _last_updated, ...oldActivity } = oldData;
 
                     // JSON stringify is a simple way to compare objects
                     const isSameActivity = JSON.stringify(oldActivity) === JSON.stringify(body);
@@ -43,7 +43,7 @@ export async function onRequest({ request, env }) {
                     if (isSameActivity && isRecent) {
                         shouldUpdate = false;
                     }
-                } catch (e) {
+                } catch {
                     // If parsing fails, just update anyway
                     shouldUpdate = true;
                 }
@@ -176,7 +176,7 @@ export async function onRequest({ request, env }) {
         }
 
         return new Response("Method not allowed", { status: 405 });
-    } catch (err) {
+    } catch {
         // Absolute last-resort catch → prevents 1101
         return new Response("Worker error", { status: 500 });
     }

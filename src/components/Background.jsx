@@ -5,9 +5,21 @@ const PARABOLA_YMIN = 0.15;
 const PARABOLA_YSPREAD = 0.55;
 const PARABOLA_XRANGE = [0.06, 0.94];
 
+// Generate a random seed once per page load/refresh (outside render cycle)
+const moduleSeed = Math.random() * 10000;
+
+// Simple pure deterministic pseudo-random generator
+const createPrng = (seed) => {
+    let s = seed;
+    return () => {
+        const x = Math.sin(s++) * 10000;
+        return x - Math.floor(x);
+    };
+};
+
 /** Random point on a parabola (percent 0–1): vertex at center top, arc across width. */
-const randomPointOnParabola = (yOffset = 0) => {
-    const t = Math.random();
+const randomPointOnParabola = (prng, yOffset = 0) => {
+    const t = prng();
     const x = PARABOLA_XRANGE[0] + t * (PARABOLA_XRANGE[1] - PARABOLA_XRANGE[0]);
     const xNorm = x - 0.5;
     const y = PARABOLA_YMIN + PARABOLA_YSPREAD * (xNorm * xNorm) + yOffset;
@@ -15,15 +27,15 @@ const randomPointOnParabola = (yOffset = 0) => {
 };
 
 /** Random clouds on the same parabolic band as the sun (safe area %). */
-const randomCloudsOnParabola = (count = 10) =>
+const randomCloudsOnParabola = (prng, count = 10) =>
     Array.from({ length: count }, (_, i) => {
-        const { x, y } = randomPointOnParabola((Math.random() - 0.5) * 0.04);
+        const { x, y } = randomPointOnParabola(prng, (prng() - 0.5) * 0.04);
         return {
             id: i,
             left: x,
             top: y,
-            scale: 0.5 + Math.random() * 0.9,
-            opacity: 0.4 + Math.random() * 0.5,
+            scale: 0.5 + prng() * 0.9,
+            opacity: 0.4 + prng() * 0.5,
         };
     });
 
@@ -96,37 +108,41 @@ const Background = () => {
     }, []);
 
     const stars = useMemo(() => {
+        const prng = createPrng(moduleSeed + 1);
         return Array.from({ length: 150 }).map((_, i) => ({
             id: i,
-            top: `${Math.random() * 100}%`,
-            left: `${Math.random() * 100}%`,
-            size: Math.random() * 2 + 1,
-            duration: `${Math.random() * 3 + 2}s`,
-            delay: `${Math.random() * 5}s`,
-            parallax: Math.random() * 15 + 5,
+            top: `${prng() * 100}%`,
+            left: `${prng() * 100}%`,
+            size: prng() * 2 + 1,
+            duration: `${prng() * 3 + 2}s`,
+            delay: `${prng() * 5}s`,
+            parallax: prng() * 15 + 5,
         }));
     }, []);
 
     const shootingStars = useMemo(() => {
+        const prng = createPrng(moduleSeed + 2);
         return Array.from({ length: 3 }).map((_, i) => ({
             id: i,
-            top: `${Math.random() * 50}%`,
-            left: `${Math.random() * 80 + 20}%`,
-            delay: `${Math.random() * 20}s`,
-            duration: `${Math.random() * 2 + 3}s`,
+            top: `${prng() * 50}%`,
+            left: `${prng() * 80 + 20}%`,
+            delay: `${prng() * 20}s`,
+            duration: `${prng() * 2 + 3}s`,
         }));
     }, []);
 
     const sunPosition = useMemo(() => {
-        const pos = randomPointOnParabola();
+        const prng = createPrng(moduleSeed + 3);
+        const pos = randomPointOnParabola(prng);
         return { ...pos, parallax: 15 };
     }, []);
 
     const clouds = useMemo(() => {
-        const baseClouds = randomCloudsOnParabola(10);
+        const prng = createPrng(moduleSeed + 4);
+        const baseClouds = randomCloudsOnParabola(prng, 10);
         return baseClouds.map(c => ({
             ...c,
-            parallax: Math.random() * 20 + 10
+            parallax: prng() * 20 + 10
         }));
     }, []);
 

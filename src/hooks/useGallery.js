@@ -55,14 +55,21 @@ function loadGallery(category) {
 }
 
 export function useGallery(category) {
-    const [images, setImages] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [images, setImages] = useState(() => loadGallery(category));
+    const [loading, setLoading] = useState(false);
+    const [prevCategory, setPrevCategory] = useState(category);
+
+    if (category !== prevCategory) {
+        setPrevCategory(category);
+        setLoading(true);
+    }
 
     useEffect(() => {
-        setLoading(true);
-        const resolvedImages = loadGallery(category);
-        setImages(resolvedImages);
-        setLoading(false);
+        const timer = setTimeout(() => {
+            setImages(loadGallery(category));
+            setLoading(false);
+        }, 0);
+        return () => clearTimeout(timer);
     }, [category]);
 
     return {

@@ -28,18 +28,18 @@ export default function LazyImage({
   const wrapperRef = useRef(null);
   const imgRef = useRef(null);
 
+  if (fetchPriority === 'high' && !inView) {
+    setInView(true);
+  }
+
   // Determine optimal loading strategy
   const effectiveLoading = loading || (fetchPriority === 'high' ? 'eager' : 'lazy');
 
   useEffect(() => {
+    if (fetchPriority === 'high') return;
+
     const el = wrapperRef.current;
     if (!el) return;
-
-    // For high-priority images, skip IntersectionObserver and show immediately
-    if (fetchPriority === 'high') {
-      setInView(true);
-      return;
-    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {

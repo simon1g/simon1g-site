@@ -3,7 +3,7 @@ import { Sun, Moon } from 'lucide-react';
 import { useSound } from '../context/SoundContext';
 
 export default function ThemeToggle() {
-    const { playHover, playClick, playSuccess } = useSound();
+    const { playHover, playSuccess } = useSound();
     const [theme, setTheme] = useState(() => {
         if (typeof window !== 'undefined' && window.localStorage) {
             const stored = localStorage.getItem('theme');

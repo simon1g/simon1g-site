@@ -1,10 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 const FooterMessage = () => {
-    const { t, i18n } = useTranslation();
-    const messages = t('footer.messages', { returnObjects: true }) || [];
+    const { t } = useTranslation();
+
+    // Memoize messages to prevent infinite re-renders or effect triggers
+    const messages = useMemo(() => {
+        const msgs = t('footer.messages', { returnObjects: true });
+        return Array.isArray(msgs) ? msgs : [];
+    }, [t]);
 
     const [currentMessage, setCurrentMessage] = useState("");
     const [key, setKey] = useState(0);
@@ -20,7 +24,17 @@ const FooterMessage = () => {
         showNextMessage();
         const interval = setInterval(showNextMessage, 10000); // Change every 10s
         return () => clearInterval(interval);
-    }, [i18n.language]); // Re-run when language changes or on mount
+    }, [messages]);
+
+    return (
+        <div className="footer-message-container">
+            {currentMessage && (
+                <span key={key} className="footer-message-text">
+                    {currentMessage}
+                </span>
+            )}
+        </div>
+    );
 };
 
 export default FooterMessage;
