@@ -45,3 +45,4 @@ coverage/
 # Vite/Next.js
 .vite/
 .next/
+.venv/
