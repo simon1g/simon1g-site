@@ -104,12 +104,12 @@ export default function About() {
             </p>
 
             <div className="about-socials">
-                /*
+                {/*
                 <a href="https://twitter.com/simon_1g" target="_blank" rel="noopener noreferrer" className="about-social-link twitter" onMouseEnter={playHover} onClick={playClick}>
                     <Twitter size={24} />
                     <span>Twitter</span>
                 </a>
-                */
+                */}
                 <a href="https://www.youtube.com/@imon1G" target="_blank" rel="noopener noreferrer" className="about-social-link youtube" onMouseEnter={playHover} onClick={playClick}>
                     <Youtube size={24} />
                     <span>YouTube</span>
