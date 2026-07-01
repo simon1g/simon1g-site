@@ -1,18 +1,8 @@
 [
     {
-        "name": "Foxhole",
-        "icon": "/games/Foxhole.png",
-        "url": "https://store.steampowered.com/app/505460/Foxhole/"
-    },
-    {
         "name": "Minecraft",
         "icon": "/games/Minecraft.png",
         "url": "https://www.minecraft.net/"
-    },
-    {
-        "name": "Counter-Strike 2",
-        "icon": "/games/Counter-Strike 2.png",
-        "url": "https://store.steampowered.com/app/730/CounterStrike_2/"
     },
     {
         "name": "Terraria",
@@ -20,9 +10,9 @@
         "url": "https://store.steampowered.com/app/105600/Terraria/"
     },
     {
-        "name": "Deep Rock Galactic",
-        "icon": "/games/Deep Rock Galactic.png",
-        "url": "https://store.steampowered.com/app/548430/Deep_Rock_Galactic/"
+        "name": "Starbound",
+        "icon": "/games/Starbound.png",
+        "url": "https://store.steampowered.com/app/211820/Starbound/"
     },
     {
         "name": "Garry's Mod",
@@ -30,19 +20,14 @@
         "url": "https://store.steampowered.com/app/4000/Garrys_Mod/"
     },
     {
-        "name": "Barotrauma",
-        "icon": "/games/Barotrauma.png",
-        "url": "https://store.steampowered.com/app/602960/Barotrauma/"
+        "name": "Foxhole",
+        "icon": "/games/Foxhole.png",
+        "url": "https://store.steampowered.com/app/505460/Foxhole/"
     },
     {
-        "name": "Sid Meier’s Civilization VI",
-        "icon": "/games/Sid Meier’s Civilization VI.jpg",
-        "url": "https://store.steampowered.com/app/289070/Sid_Meiers_Civilization_VI/"
-    },
-    {
-        "name": "HELLDIVERS 2",
-        "icon": "/games/HELLDIVERS 2.jpg",
-        "url": "https://store.steampowered.com/app/553850/HELLDIVERS_2/"
+        "name": "Generation Zero",
+        "icon": "/games/Generation Zero.png",
+        "url": "https://store.steampowered.com/app/704270/Generation_Zero/"
     },
     {
         "name": "Project Zomboid",
@@ -50,9 +35,35 @@
         "url": "https://store.steampowered.com/app/108600/Project_Zomboid/"
     },
     {
-        "name": "Starbound",
-        "icon": "/games/Starbound.png",
-        "url": "https://store.steampowered.com/app/211820/Starbound/"
+        "name": "No more room in hell",
+        "icon": "/games/No more room in hell.png",
+        "url": "https://store.steampowered.com/app/224260/No_More_Room_in_Hell/"
+    },
+    {
+        "name": "Sea of Thieves",
+        "icon": "/games/Sea of Thieves.png",
+        "url": "https://store.steampowered.com/app/1172620/Sea_of_Thieves_2024_Edition/"
+    },
+    {
+        "name": "My Summer Car",
+        "icon": "/games/My Summer Car.png",
+        "url": "https://store.steampowered.com/app/516750/My_Summer_Car/"
+    },
+    {
+        "name": "The Long Drive",
+        "icon": "/games/The Long Drive.jpg",
+        "url": "https://store.steampowered.com/app/1017180/The_Long_Drive/"
+    },
+
+    {
+        "name": "Counter-Strike 2",
+        "icon": "/games/Counter-Strike 2.png",
+        "url": "https://store.steampowered.com/app/730/CounterStrike_2/"
+    },
+    {
+        "name": "Half-Life 2",
+        "icon": "/games/Half-Life-2.png",
+        "url": "https://store.steampowered.com/app/220/HalfLife_2/"
     },
     {
         "name": "Left 4 Dead 2",
@@ -60,9 +71,9 @@
         "url": "https://store.steampowered.com/app/550/Left_4_Dead_2/"
     },
     {
-        "name": "Deadlock",
-        "icon": "/games/Deadlock.png",
-        "url": "https://store.steampowered.com/app/1422450/Deadlock/"
+        "name": "Sniper Elite 4",
+        "icon": "/games/Sniper Elite 4.png",
+        "url": "https://store.steampowered.com/app/312660/Sniper_Elite_4/"
     },
     {
         "name": "Sniper Elite 5",
@@ -70,49 +81,50 @@
         "url": "https://store.steampowered.com/app/1029690/Sniper_Elite_5/"
     },
     {
-        "name": "Sniper Elite 4",
-        "icon": "/games/Sniper Elite 4.png",
-        "url": "https://store.steampowered.com/app/312660/Sniper_Elite_4/"
+        "name": "Deep Rock Galactic",
+        "icon": "/games/Deep Rock Galactic.png",
+        "url": "https://store.steampowered.com/app/548430/Deep_Rock_Galactic/"
     },
     {
-        "name": "WEBFISHING",
-        "icon": "/games/WEBFISHING.jpg",
-        "url": "https://store.steampowered.com/app/3146520/WEBFISHING/"
+        "name": "HELLDIVERS 2",
+        "icon": "/games/HELLDIVERS 2.jpg",
+        "url": "https://store.steampowered.com/app/553850/HELLDIVERS_2/"
     },
     {
-        "name": "Baba Is You",
-        "icon": "/games/Baba Is You.png",
-        "url": "https://store.steampowered.com/app/736260/Baba_Is_You/"
+        "name": "Barotrauma",
+        "icon": "/games/Barotrauma.png",
+        "url": "https://store.steampowered.com/app/602960/Barotrauma/"
     },
     {
-        "name": "The Long Drive",
-        "icon": "/games/The Long Drive.jpg",
-        "url": "https://store.steampowered.com/app/1017180/The_Long_Drive/"
+        "name": "Watch Dogs",
+        "icon": "/games/Watch dogs.png",
+        "url": "https://store.steampowered.com/app/243470/Watch_Dogs/"
     },
     {
-        "name": "The Talos Principle",
-        "icon": "/games/The Talos Principle.png",
-        "url": "https://store.steampowered.com/app/257510/The_Talos_Principle/"
+        "name": "Watch Dogs 2",
+        "icon": "/games/Watch dogs 2.png",
+        "url": "https://store.steampowered.com/app/447040/Watch_Dogs_2/"
     },
     {
-        "name": "Nuclear Nightmare",
-        "icon": "/games/Nuclear Nightmare.jpg",
-        "url": "https://store.steampowered.com/app/2909110/Nuclear_Nightmare/"
+        "name": "Deadlock",
+        "icon": "/games/Deadlock.png",
+        "url": "https://store.steampowered.com/app/1422450/Deadlock/"
     },
-    {
-        "name": "PEAK",
-        "icon": "/games/PEAK.png",
-        "url": "https://store.steampowered.com/app/3527290/PEAK/"
-    },
+
     {
         "name": "Slay the Spire",
         "icon": "/games/Slay the Spire.png",
         "url": "https://store.steampowered.com/app/646570/Slay_the_Spire/"
     },
     {
-        "name": "Honkai: Star Rail",
-        "icon": "/games/Honkai Star Rail.png",
-        "url": "https://hsr.hoyoverse.com/"
+        "name": "Slay the Spire 2",
+        "icon": "/games/Slay the spire 2.png",
+        "url": "https://store.steampowered.com/app/2868840/Slay_the_Spire_2"
+    },
+    {
+        "name": "The Binding of Isaac",
+        "icon": "/games/The Binding of Isaac.png",
+        "url": "https://store.steampowered.com/app/250900/The_Binding_of_Isaac_Rebirth/"
     },
     {
         "name": "Enter the Gungeon",
@@ -125,30 +137,58 @@
         "url": "https://store.steampowered.com/app/619820/Heroes_of_Hammerwatch_II/"
     },
     {
+        "name": "WEBFISHING",
+        "icon": "/games/WEBFISHING.jpg",
+        "url": "https://store.steampowered.com/app/3146520/WEBFISHING/"
+    },
+    {
+        "name": "Nuclear Nightmare",
+        "icon": "/games/Nuclear Nightmare.jpg",
+        "url": "https://store.steampowered.com/app/2909110/Nuclear_Nightmare/"
+    },
+    {
+        "name": "PEAK",
+        "icon": "/games/PEAK.png",
+        "url": "https://store.steampowered.com/app/3527290/PEAK/"
+    },
+
+    {
         "name": "Portal 2",
         "icon": "/games/Portal 2.png",
         "url": "https://store.steampowered.com/app/620/Portal_2/"
     },
     {
-        "name": "Sea of Thieves",
-        "icon": "/games/Sea of Thieves.png",
-        "url": "https://store.steampowered.com/app/1172620/Sea_of_Thieves_2024_Edition/"
+        "name": "The Talos Principle",
+        "icon": "/games/The Talos Principle.png",
+        "url": "https://store.steampowered.com/app/257510/The_Talos_Principle/"
     },
     {
-        "name": "The Binding of Isaac",
-        "icon": "/games/The Binding of Isaac.png",
-        "url": "https://store.steampowered.com/app/250900/The_Binding_of_Isaac_Rebirth/"
+        "name": "The Talos Principle 2",
+        "icon": "/games/The talos principle 2.jpg",
+        "url": "https://store.steampowered.com/app/835960/The_Talos_Principle_2/"
     },
     {
-        "name": "Half-Life 2",
-        "icon": "/games/Half-Life-2.png",
-        "url": "https://store.steampowered.com/app/220/HalfLife_2/"
+        "name": "Baba Is You",
+        "icon": "/games/Baba Is You.png",
+        "url": "https://store.steampowered.com/app/736260/Baba_Is_You/"
     },
     {
-        "name": "My Summer Car",
-        "icon": "/games/My Summer Car.png",
-        "url": "https://store.steampowered.com/app/516750/My_Summer_Car/"
+        "name": "Potion Craft",
+        "icon": "/games/Potion Craft.png",
+        "url": "https://store.steampowered.com/app/1210320/Potion_Craft_Alchemist_Simulator"
     },
+
+    {
+        "name": "Sid Meier’s Civilization VI",
+        "icon": "/games/Sid Meier’s Civilization VI.jpg",
+        "url": "https://store.steampowered.com/app/289070/Sid_Meiers_Civilization_VI/"
+    },
+    {
+        "name": "Honkai: Star Rail",
+        "icon": "/games/Honkai Star Rail.png",
+        "url": "https://hsr.hoyoverse.com/"
+    },
+
     {
         "name": "The Legend of Zelda: Breath of the Wild",
         "icon": "/games/The Legend of Zelda Breath of the Wild.png",
@@ -168,40 +208,5 @@
         "name": "The Legend of Zelda: Twilight Princess HD",
         "icon": "/games/The Legend of Zelda Twilight Princess HD.png",
         "url": "https://www.nintendo.com/en-gb/Games/Wii-U-games/The-Legend-of-Zelda-Twilight-Princess-HD-1082222.html"
-    },
-    {
-        "name": "Generation Zero",
-        "icon": "/games/Generation Zero.png",
-        "url": "https://store.steampowered.com/app/704270/Generation_Zero/"
-    },
-    {
-        "name": "No more room in hell",
-        "icon": "/games/No more room in hell.png",
-        "url": "https://store.steampowered.com/app/224260/No_More_Room_in_Hell/"
-    },
-    {
-        "name": "Potion Craft",
-        "icon": "/games/Potion Craft.png",
-        "url": "https://store.steampowered.com/app/1210320/Potion_Craft_Alchemist_Simulator"
-    },
-    {
-        "name": "Slay the Spire 2",
-        "icon": "/games/Slay the spire 2.png",
-        "url": "https://store.steampowered.com/app/2868840/Slay_the_Spire_2"
-    },
-    {
-        "name": "The Talos Principle 2",
-        "icon": "/games/The talos principle 2.jpg",
-        "url": "https://store.steampowered.com/app/835960/The_Talos_Principle_2/"
-    },
-    {
-        "name": "Watch Dogs",
-        "icon": "/games/Watch dogs.png",
-        "url": "https://store.steampowered.com/app/243470/Watch_Dogs/"
-    },
-    {
-        "name": "Watch Dogs 2",
-        "icon": "/games/Watch dogs 2.png",
-        "url": "https://store.steampowered.com/app/447040/Watch_Dogs_2/"
     }
 ]
