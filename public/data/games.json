@@ -168,5 +168,40 @@
         "name": "The Legend of Zelda: Twilight Princess HD",
         "icon": "/games/The Legend of Zelda Twilight Princess HD.png",
         "url": "https://www.nintendo.com/en-gb/Games/Wii-U-games/The-Legend-of-Zelda-Twilight-Princess-HD-1082222.html"
+    },
+    {
+        "name": "Generation Zero",
+        "icon": "/games/Generation Zero.png",
+        "url": "https://store.steampowered.com/app/704270/Generation_Zero/"
+    },
+    {
+        "name": "No more room in hell",
+        "icon": "/games/No more room in hell.png",
+        "url": "https://store.steampowered.com/app/224260/No_More_Room_in_Hell/"
+    },
+    {
+        "name": "Potion Craft",
+        "icon": "/games/Potion Craft.png",
+        "url": "https://store.steampowered.com/app/1210320/Potion_Craft_Alchemist_Simulator"
+    },
+    {
+        "name": "Slay the Spire 2",
+        "icon": "/games/Slay the spire 2.png",
+        "url": "https://store.steampowered.com/app/2868840/Slay_the_Spire_2"
+    },
+    {
+        "name": "The Talos Principle 2",
+        "icon": "/games/The talos principle 2.jpg",
+        "url": "https://store.steampowered.com/app/835960/The_Talos_Principle_2/"
+    },
+    {
+        "name": "Watch Dogs",
+        "icon": "/games/Watch dogs.png",
+        "url": "https://store.steampowered.com/app/243470/Watch_Dogs/"
+    },
+    {
+        "name": "Watch Dogs 2",
+        "icon": "/games/Watch dogs 2.png",
+        "url": "https://store.steampowered.com/app/447040/Watch_Dogs_2/"
     }
 ]
