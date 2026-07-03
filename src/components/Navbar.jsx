@@ -53,6 +53,7 @@ export default function Navbar() {
         { name: t('nav.astrophotography'), path: '/astropics' },
         { name: t('nav.about'), path: '/about' },
         { name: t('nav.games'), path: '/games' },
+        { name: t('nav.sendMessage'), path: '/send-message' },
     ];
 
     const navLinksContent = (

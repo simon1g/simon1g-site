@@ -13,6 +13,7 @@ import Games from './components/Games';
 import Background from './components/Background';
 import FooterMessage from './components/FooterMessage';
 import Privacy from './components/Privacy';
+import SendMessage from './components/SendMessage';
 
 function App() {
   const { t } = useTranslation();
@@ -30,6 +31,7 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/games" element={<Games />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/send-message" element={<SendMessage />} />
         </Routes>
       </main>
       <FooterMessage />

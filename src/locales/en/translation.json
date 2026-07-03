@@ -6,11 +6,16 @@
         "astrophotography": "Astrophotography",
         "about": "About",
         "games": "Games",
+        "sendMessage": "Send a Message",
         "mute": "Mute sounds",
         "unmute": "Unmute sounds",
         "online": "Online",
         "offline": "Offline",
         "privacy": "Privacy"
+    },
+    "sendMessage": {
+        "title": "Send a Message",
+        "description": "Have a question, feedback, or just want to say hi? Feel free to drop a message using the form below."
     },
     "home": {
         "title": "Hello, I'm",

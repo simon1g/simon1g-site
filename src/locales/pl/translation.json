@@ -6,11 +6,16 @@
         "astrophotography": "Astrofotografia",
         "about": "O mnie",
         "games": "Gry",
+        "sendMessage": "Wyślij wiadomość",
         "mute": "Wycisz dźwięki",
         "unmute": "Włącz dźwięki",
         "online": "Online",
         "offline": "Offline",
         "privacy": "Prywatność"
+    },
+    "sendMessage": {
+        "title": "Wyślij wiadomość",
+        "description": "Masz pytanie, uwagę lub po prostu chcesz się przywitać? Napisz do mnie za pomocą poniższego formularza."
     },
     "home": {
         "title": "Cześć, jestem",
