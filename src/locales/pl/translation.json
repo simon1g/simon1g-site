@@ -15,7 +15,9 @@
     },
     "sendMessage": {
         "title": "Wyślij wiadomość",
-        "description": "Masz pytanie, uwagę lub po prostu chcesz się przywitać? Napisz do mnie za pomocą poniższego formularza."
+        "description": "Masz pytanie, uwagę lub po prostu chcesz się przywitać? Możesz zostawić wiadomość przez Tellonym poniżej.",
+        "openPrompt": "Otwórz moją stronę Tellonym, aby zostawić wiadomość.",
+        "openTellonym": "Otwórz Tellonym"
     },
     "home": {
         "title": "Cześć, jestem",

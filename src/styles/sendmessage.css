@@ -4,77 +4,50 @@
     width: 100%;
 }
 
-.form-wrapper {
-    position: relative;
-    border-radius: 0;
-    overflow: hidden;
-    height: 700px; /* Increased height to show full form without scrolling */
-    width: 100%;
+.tellonym-card {
     margin-top: 1.5rem;
+    padding: 2rem;
+    border-radius: 0px;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    text-align: center;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-[data-theme='light'] .form-wrapper {
+[data-theme='light'] .tellonym-card {
     box-shadow: 0 8px 32px 0 rgba(128, 0, 0, 0.05);
 }
 
-.form-wrapper:hover {
+.tellonym-card:hover {
     transform: translateY(-2px);
     box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.3);
 }
 
-[data-theme='light'] .form-wrapper:hover {
+[data-theme='light'] .tellonym-card:hover {
     box-shadow: 0 12px 40px 0 rgba(128, 0, 0, 0.08);
 }
 
-.form-iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
-    background: transparent;
-}
-
-/* Loading skeleton or overlay for form */
-.form-loading-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: var(--card-bg);
-    z-index: 2;
-    transition: opacity 0.5s ease, visibility 0.5s ease;
-}
-
-.form-spinner {
-    width: 50px;
-    height: 50px;
-    border: 3px solid rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    border-top-color: var(--accent-color);
-    animation: spin 1s ease-in-out infinite;
-    margin-bottom: 1rem;
-}
-
-[data-theme='light'] .form-spinner {
-    border-color: rgba(128, 0, 0, 0.1);
-    border-top-color: var(--accent-color);
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-.form-loading-text {
+.tellonym-text {
+    margin: 0 0 1rem;
     color: var(--text-secondary);
     font-size: 1rem;
-    font-weight: 500;
+}
+
+.tellonym-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 1.4rem;
+    border-radius: 999px;
+    background: var(--accent-color);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.tellonym-button:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
 }
