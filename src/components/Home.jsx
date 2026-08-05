@@ -21,6 +21,7 @@ export default function Home() {
                 <Link to="/astropics" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.astrophotography')}</Link>
                 <Link to="/about" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.about')}</Link>
                 <Link to="/games" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.games')}</Link>
+                <Link to="/send-message" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.sendMessage')}</Link>
             </div>
 
            {/* <p style={{ marginTop: '3rem', color: 'var(--text-secondary)', fontSize: '1.2rem' }}>
