@@ -15,9 +15,9 @@
     },
     "sendMessage": {
         "title": "Wyślij wiadomość",
-        "description": "Masz pytanie, uwagę lub po prostu chcesz się przywitać? Możesz zostawić wiadomość przez Tellonym poniżej.",
-        "openPrompt": "Otwórz moją stronę Tellonym, aby zostawić wiadomość.",
-        "openTellonym": "Otwórz Tellonym"
+        "description": "Masz pytanie, uwagę lub po prostu chcesz się przywitać? Możesz zostawić wiadomość przez NGL poniżej.",
+        "openPrompt": "Otwórz moją stronę NGL, aby zostawić wiadomość.",
+        "openNgl": "Otwórz NGL"
     },
     "home": {
         "title": "Cześć, jestem",
