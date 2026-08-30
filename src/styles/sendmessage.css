@@ -39,7 +39,6 @@
     align-items: center;
     justify-content: center;
     padding: 0.9rem 1.4rem;
-    border-radius: 999px;
     background: var(--accent-color);
     color: white;
     text-decoration: none;
