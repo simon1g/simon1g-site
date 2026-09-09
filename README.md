@@ -1,83 +1,62 @@
 # simon1g Personal Website
 
-A modern, high-performance personal portfolio and activity dashboard built for **simon1g**. This site serves as a central hub for his creative work, interests, and real-time status.
+Personal portfolio and activity dashboard for simon1g — pixel art, photography, astrophotography, and real-time "now playing" status.
 
-## ✨ Key Features
+## Features
 
-- **Real-time Activity Integration**: Displays what simon1g is currently doing (listening to music, playing games) via **PreMiD** and **Cloudflare Workers KV**.
-- **Creative Galleries**: 
-    - **Pixel Art**: A showcase of custom pixel artwork.
-    - **Photography**: High-quality personal photographs.
-    - **Astrophotography**: Captures of the night sky taken via mobile.
-- **Dynamic Interests**: An interactive "About" section that adapts for Desktop (stable dashboard) and Mobile (inline expansion).
-- **Games Dashboard**: A curated list of games played, linked directly to external platforms.
-- **Deep Maroon Theme**: A premium dark-mode aesthetic by default, with an instant-loading theme engine that remembers user preferences.
-- **Optimized Performance**:
-    - **Zero-Reflow Layout**: Precision CSS with skeleton loaders to prevent layout shifts (CLS).
-    - **KV Usage Efficiency**: Smart backend logic to reduce Cloudflare KV writes by 95%.
-    - **SEO Ready**: Automated manifest generation for assets and `robots.txt` configuration.
+- Real-time activity (music/games) via PreMiD + Cloudflare Workers KV
+- Galleries: pixel art, photography, astrophotography
+- Games dashboard linking to external platforms
+- Dark "deep maroon" theme with saved preference
+- PL/EN language support (i18next)
+- Optimized for performance: no layout shift, low KV usage, SEO-ready
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-- **Frontend**: React, Vite, Lucide Icons
-- **Styling**: Vanilla CSS (Modern CSS variables)
-- **Backend**: Cloudflare Pages Functions (Serverless API)
-- **Storage**: Cloudflare Workers KV
-- **Deployment**: Cloudflare Pages
+- **Frontend:** React, Vite, Lucide Icons
+- **Styling:** Vanilla CSS
+- **Backend:** Cloudflare Pages Functions
+- **Storage:** Cloudflare Workers KV
+- **Hosting:** Cloudflare Pages
 
-## Project Structure
+## Structure
 
-- `src/components`: React components
-- `src/styles`: CSS files split by responsibility
-- `public/`: Static assets (pixel art, photography, games)
-- `public/data`: JSON data for games and image manifests
-- `scripts/`: Build scripts
+- `src/components` — React components
+- `src/styles` — CSS
+- `public/` — static assets (pixel art, photos, games)
+- `public/data` — JSON manifests/data
+- `scripts/` — build scripts
 
-## Setup & Development
+## Development
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+npm run dev
+```
 
-2. **Run locally:**
-   ```bash
-   npm run dev
-   ```
+To add new images (`public/pixelart`, `public/pics`, `public/astropics`), regenerate the manifest:
 
-3. **Generate Image Manifests:**
-   The site uses a JSON manifest to know which images exist in the public folders without a backend.
-   Run this script whenever you add new images to `public/pixelart`, `public/pics`, or `public/astropics`:
-   ```bash
-   node scripts/generate-manifest.cjs
-   ```
-   *Note: This runs automatically before `npm run build`.*
+```bash
+node scripts/generate-manifest.cjs
+```
 
-## Deployment to Cloudflare Pages
+(Runs automatically before `npm run build`.)
 
-1. **Push to GitHub/GitLab.**
-2. **Connect Cloudflare Pages:**
-   - Log in to Cloudflare Dashboard > Pages.
-   - Create a project > Connect to Git.
-   - Select the repository.
-3. **Build Settings:**
-   - **Framework Preset:** Vite
-   - **Build Command:** `npm run build` (or `npm run prebuild && npm run build` to be safe, though prebuild hook usually runs).
-   - **Output Directory:** `dist`
+## Deployment
 
-## PreMiD Activity
+Push to GitHub → connect repo in Cloudflare Pages → Framework: Vite, Build: `npm run build`, Output: `dist`.
 
-To enable the "Now Listening" feature:
-1. Deploy a Cloudflare Worker (or similar) to receive POST requests from PreMiD.
-2. Store the activity in KV or Durable Object.
-3. Expose a GET endpoint (e.g., `https://api.yourdomain.com/activity`).
-4. Update `src/components/PreMiD.jsx` with your API endpoint.
+## PreMiD "Now Listening"
+
+1. Deploy a Cloudflare Worker to receive PreMiD POSTs
+2. Store activity in KV
+3. Expose a GET endpoint (e.g. `/activity`)
+4. Point `src/components/PreMiD.jsx` at it
 
 ## Adding Content
 
-- **Games:** Edit `public/data/games.json`.
-- **Images:** Drop files into `public/pixelart`, `public/pics`, etc., and run the manifest script.
-
+- **Games:** edit `public/data/games.json`
+- **Images:** drop into the relevant `public/` folder, then run the manifest script
 
 ---
-Built with ❤️ by simon1g and Antigravity.
+Built by simon1g.
