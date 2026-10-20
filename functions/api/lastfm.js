@@ -2,6 +2,24 @@ const LASTFM_USER = "simon1g";
 const LASTFM_API_KEY = "5a8eb143fc9244b8a8bd54f3472e3119";
 const isPlaceholder = (url) => url && url.includes("2a96cbd8b46e442fc41c2b86b821562f");
 
+// Helper to fetch artwork from iTunes Music API without needing any API key
+async function fetchArtworkFallback(artist, track) {
+    try {
+        const query = encodeURIComponent(`${artist} ${track}`);
+        const res = await fetch(`https://itunes.apple.com/search?term=${query}&media=music&entity=song&limit=1`);
+        if (res.ok) {
+            const data = await res.json();
+            if (data.resultCount > 0 && data.results?.[0]?.artworkUrl100) {
+                // Get high quality 300x300 artwork
+                return data.results[0].artworkUrl100.replace("100x100bb", "300x300bb");
+            }
+        }
+    } catch {
+        // Ignore fallback errors
+    }
+    return null;
+}
+
 export async function onRequest({ request }) {
     try {
         if (request.method === "OPTIONS") {
@@ -27,15 +45,19 @@ export async function onRequest({ request }) {
                 const lastFmData = await lastFmRes.json();
                 const latestTrack = lastFmData.recenttracks?.track?.[0];
 
-                // Only return active activity if it is currently playing
                 if (latestTrack && latestTrack['@attr']?.nowplaying === "true") {
                     const artistName = latestTrack.artist?.['#text'] || "Unknown Artist";
                     const trackName = latestTrack.name;
 
-                    // 1. Try track image
+                    // 1. Try track image from Last.fm
                     let artwork = latestTrack.image?.[latestTrack.image.length - 1]?.['#text'];
 
-                    // 2. Fallback to artist info if no artwork
+                    // 2. If Last.fm doesn't have it (very common), query iTunes API
+                    if (!artwork || artwork === "" || isPlaceholder(artwork)) {
+                        artwork = await fetchArtworkFallback(artistName, trackName);
+                    }
+
+                    // 3. Fallback to artist info from Last.fm
                     if (!artwork || artwork === "" || isPlaceholder(artwork)) {
                         try {
                             const artistRes = await fetch(
