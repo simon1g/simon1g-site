@@ -2,16 +2,37 @@ const LASTFM_USER = "simon1g";
 const LASTFM_API_KEY = "5a8eb143fc9244b8a8bd54f3472e3119";
 const isPlaceholder = (url) => url && url.includes("2a96cbd8b46e442fc41c2b86b821562f");
 
-// Helper to fetch artwork from iTunes Music API without needing any API key
-async function fetchArtworkFallback(artist, track) {
+// 1. Fallback: Search iTunes/Apple Music for official high-res covers
+async function fetchArtworkITunes(artist, track) {
     try {
         const query = encodeURIComponent(`${artist} ${track}`);
         const res = await fetch(`https://itunes.apple.com/search?term=${query}&media=music&entity=song&limit=1`);
         if (res.ok) {
             const data = await res.json();
             if (data.resultCount > 0 && data.results?.[0]?.artworkUrl100) {
-                // Get high quality 300x300 artwork
                 return data.results[0].artworkUrl100.replace("100x100bb", "300x300bb");
+            }
+        }
+    } catch {
+        // Ignore fallback errors
+    }
+    return null;
+}
+
+// 2. Fallback: Search YouTube for mixes, SoundCloud reposts, and YouTube Music tracks
+async function fetchArtworkYouTube(artist, track) {
+    try {
+        const query = encodeURIComponent(`${artist} ${track}`);
+        const res = await fetch(`https://www.youtube.com/results?search_query=${query}`, {
+            headers: {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+            }
+        });
+        if (res.ok) {
+            const html = await res.text();
+            const match = html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
+            if (match && match[1]) {
+                return `https://i.ytimg.com/vi/${match[1]}/hqdefault.jpg`;
             }
         }
     } catch {
@@ -49,15 +70,20 @@ export async function onRequest({ request }) {
                     const artistName = latestTrack.artist?.['#text'] || "Unknown Artist";
                     const trackName = latestTrack.name;
 
-                    // 1. Try track image from Last.fm
+                    // Level 1: Last.fm image
                     let artwork = latestTrack.image?.[latestTrack.image.length - 1]?.['#text'];
 
-                    // 2. If Last.fm doesn't have it (very common), query iTunes API
+                    // Level 2: iTunes / Apple Music (Official releases)
                     if (!artwork || artwork === "" || isPlaceholder(artwork)) {
-                        artwork = await fetchArtworkFallback(artistName, trackName);
+                        artwork = await fetchArtworkITunes(artistName, trackName);
                     }
 
-                    // 3. Fallback to artist info from Last.fm
+                    // Level 3: YouTube / YouTube Music search (SoundCloud mixes, bootlegs, YT-exclusive tracks)
+                    if (!artwork || artwork === "" || isPlaceholder(artwork)) {
+                        artwork = await fetchArtworkYouTube(artistName, trackName);
+                    }
+
+                    // Level 4: Last.fm Artist Artwork
                     if (!artwork || artwork === "" || isPlaceholder(artwork)) {
                         try {
                             const artistRes = await fetch(
