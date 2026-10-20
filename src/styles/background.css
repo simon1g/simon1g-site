@@ -94,10 +94,10 @@
     will-change: transform;
 }
 
-/* Light mode: sun on a parabola + clouds, all below navbar and PreMiD bar */
+/* Light mode: sun on a parabola + clouds, all below navbar and LastFm bar */
 .light-sun-wrap {
     position: absolute;
-    top: calc(var(--navbar-height) + var(--premid-bar-height, 60px));
+    top: calc(var(--navbar-height) + var(--lastfm-bar-height, 60px));
     left: 0;
     right: 0;
     bottom: 0;

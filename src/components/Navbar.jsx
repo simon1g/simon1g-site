@@ -9,6 +9,9 @@ import { useTranslation } from 'react-i18next';
 import '../styles/navbar.css';
 
 const MOBILE_BREAKPOINT = 768;
+const LASTFM_USER = 'simon1g';
+const LASTFM_API_KEY = '5a8eb143fc9244b8a8bd54f3472e3119';
+const LASTFM_CHECK = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=1`;
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
@@ -26,21 +29,21 @@ export default function Navbar() {
     }, []);
 
     useEffect(() => {
-        const API_ENDPOINT = 'https://simon1g-site.pages.dev/api/premid';
         const fetchStatus = async () => {
             try {
-                const res = await fetch(API_ENDPOINT);
+                const res = await fetch(LASTFM_CHECK);
                 if (res.ok) {
                     const data = await res.json();
-                    setIsOnline(!!data?.active_activity);
+                    const track = data?.recenttracks?.track?.[0];
+                    setIsOnline(track?.['@attr']?.nowplaying === 'true');
                 }
             } catch (error) {
-                console.error("Status fetch error", error);
+                console.error("Last.fm status error", error);
             }
         };
 
         fetchStatus();
-        const interval = setInterval(fetchStatus, 50000);
+        const interval = setInterval(fetchStatus, 30000);
         return () => clearInterval(interval);
     }, []);
 
