@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Music, Activity } from 'lucide-react';
 import '../styles/lastfm.css';
 
@@ -26,6 +26,8 @@ const ActivityContent = ({ activity }) => (
 export default function LastFmBar() {
     const [activity, setActivity] = useState(null);
     const [loading, setLoading] = useState(true);
+    // Sticky cover ref: locks the artwork for the current song so it never flips mid-song
+    const currentTrackRef = useRef({ id: null, artwork: null });
 
     useEffect(() => {
         let interval;
@@ -36,7 +38,27 @@ export default function LastFmBar() {
                 let res = await fetch(API_ENDPOINT).catch(() => null);
                 if (res && res.ok) {
                     const data = await res.json();
-                    setActivity(data?.active_activity || null);
+                    const newAct = data?.active_activity || null;
+
+                    if (newAct) {
+                        const songId = `${newAct.details}-${newAct.state}`;
+                        // If it's the exact same song and we already have artwork, keep it pinned
+                        if (currentTrackRef.current.id === songId && currentTrackRef.current.artwork) {
+                            newAct.assets = {
+                                ...newAct.assets,
+                                large_image: currentTrackRef.current.artwork
+                            };
+                        } else {
+                            currentTrackRef.current = {
+                                id: songId,
+                                artwork: newAct.assets?.large_image || null
+                            };
+                        }
+                    } else {
+                        currentTrackRef.current = { id: null, artwork: null };
+                    }
+
+                    setActivity(newAct);
                     return;
                 }
 
@@ -46,21 +68,29 @@ export default function LastFmBar() {
                     const directData = await directRes.json();
                     const track = directData?.recenttracks?.track?.[0];
                     if (track && track['@attr']?.nowplaying === 'true') {
-                        let artwork = track.image?.[track.image.length - 1]?.['#text'] || null;
+                        const songId = `${track.name}-${track.artist?.['#text']}`;
 
-                        if (!artwork || artwork === '' || artwork.includes('2a96cbd8b46e442fc41c2b86b821562f')) {
-                            try {
-                                const term = encodeURIComponent(`${track.artist?.['#text']} ${track.name}`);
-                                const itunesRes = await fetch(`https://itunes.apple.com/search?term=${term}&media=music&entity=song&limit=1`);
-                                if (itunesRes.ok) {
-                                    const itunesData = await itunesRes.json();
-                                    if (itunesData.resultCount > 0 && itunesData.results?.[0]?.artworkUrl100) {
-                                        artwork = itunesData.results[0].artworkUrl100.replace('100x100bb', '300x300bb');
+                        let artwork = null;
+                        if (currentTrackRef.current.id === songId && currentTrackRef.current.artwork) {
+                            artwork = currentTrackRef.current.artwork;
+                        } else {
+                            artwork = track.image?.[track.image.length - 1]?.['#text'] || null;
+
+                            if (!artwork || artwork === '' || artwork.includes('2a96cbd8b46e442fc41c2b86b821562f')) {
+                                try {
+                                    const term = encodeURIComponent(`${track.artist?.['#text']} ${track.name}`);
+                                    const itunesRes = await fetch(`https://itunes.apple.com/search?term=${term}&media=music&entity=song&limit=1`);
+                                    if (itunesRes.ok) {
+                                        const itunesData = await itunesRes.json();
+                                        if (itunesData.resultCount > 0 && itunesData.results?.[0]?.artworkUrl100) {
+                                            artwork = itunesData.results[0].artworkUrl100.replace('100x100bb', '300x300bb');
+                                        }
                                     }
+                                } catch {
+                                    // fallback error ignored
                                 }
-                            } catch {
-                                // fallback error ignored
                             }
+                            currentTrackRef.current = { id: songId, artwork };
                         }
 
                         setActivity({
@@ -76,6 +106,7 @@ export default function LastFmBar() {
                         return;
                     }
                 }
+                currentTrackRef.current = { id: null, artwork: null };
                 setActivity(null);
             } catch (error) {
                 console.error("Last.fm fetch error", error);
