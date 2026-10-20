@@ -1,27 +1,39 @@
-import React, { useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
+import React, { useEffect, useRef, useCallback } from 'react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import '../styles/modal.css';
 
-export default function Lightbox({ isOpen, onClose, imageSrc, altText, isPixelArt }) {
+export default function Lightbox({
+    isOpen,
+    onClose,
+    imageSrc,
+    altText,
+    isPixelArt,
+    onPrev,
+    onNext
+}) {
     const modalRef = useRef(null);
 
-    useEffect(() => {
-        const handleKeyDown = (e) => {
-            if (e.key === 'Escape') {
-                onClose();
-            }
-        };
+    const handleKeyDown = useCallback((e) => {
+        if (e.key === 'Escape') {
+            onClose();
+        } else if (e.key === 'ArrowLeft' && onPrev) {
+            onPrev();
+        } else if (e.key === 'ArrowRight' && onNext) {
+            onNext();
+        }
+    }, [onClose, onPrev, onNext]);
 
+    useEffect(() => {
         if (isOpen) {
             document.addEventListener('keydown', handleKeyDown);
-            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            document.body.style.overflow = 'hidden';
         }
 
         return () => {
             document.removeEventListener('keydown', handleKeyDown);
             document.body.style.overflow = '';
         };
-    }, [isOpen, onClose]);
+    }, [isOpen, handleKeyDown]);
 
     const handleBackdropClick = (e) => {
         if (modalRef.current && !modalRef.current.contains(e.target)) {
@@ -36,6 +48,20 @@ export default function Lightbox({ isOpen, onClose, imageSrc, altText, isPixelAr
             <button className="modal-close" onClick={onClose} aria-label="Close image">
                 <X size={32} />
             </button>
+
+            {onPrev && (
+                <button
+                    className="modal-nav-btn modal-prev"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        onPrev();
+                    }}
+                    aria-label="Previous image"
+                >
+                    <ChevronLeft size={36} />
+                </button>
+            )}
+
             <div className="modal-content" ref={modalRef}>
                 <img
                     src={imageSrc}
@@ -43,6 +69,19 @@ export default function Lightbox({ isOpen, onClose, imageSrc, altText, isPixelAr
                     className={`modal-image ${isPixelArt ? 'pixelated' : ''}`}
                 />
             </div>
+
+            {onNext && (
+                <button
+                    className="modal-nav-btn modal-next"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        onNext();
+                    }}
+                    aria-label="Next image"
+                >
+                    <ChevronRight size={36} />
+                </button>
+            )}
         </div>
     );
 }

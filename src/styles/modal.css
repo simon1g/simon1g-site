@@ -32,25 +32,79 @@
     max-height: 85vh;
     object-fit: contain;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-    border-radius: 4px;
+    border-radius: 0px;
 }
 
 .modal-close {
     position: absolute;
-    top: -40px;
-    right: 0;
+    top: 20px;
+    right: 25px;
     color: white;
     font-size: 2rem;
-    background: none;
-    border: none;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0px;
     cursor: pointer;
     opacity: 0.8;
-    transition: opacity 0.2s;
-    padding: 10px;
+    transition: all 0.2s;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2010;
 }
 
 .modal-close:hover {
     opacity: 1;
+    background: rgba(0, 0, 0, 0.7);
+    transform: scale(1.05);
+}
+
+.modal-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 0px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 2010;
+    opacity: 0.75;
+}
+
+.modal-nav-btn:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.75);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.modal-prev {
+    left: 25px;
+}
+
+.modal-next {
+    right: 25px;
+}
+
+@media (max-width: 600px) {
+    .modal-nav-btn {
+        width: 40px;
+        height: 40px;
+    }
+    .modal-prev {
+        left: 10px;
+    }
+    .modal-next {
+        right: 10px;
+    }
 }
 
 /* Pixel art specific helper */

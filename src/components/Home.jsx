@@ -27,25 +27,6 @@ export default function Home() {
            {/* <p style={{ marginTop: '3rem', color: 'var(--text-secondary)', fontSize: '1.2rem' }}>
                {t('home.question')} <a href="https://ngl.link/simon1g" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-color)', textDecoration: 'none', fontWeight: '600' }} onMouseEnter={playHover} onClick={playClick}>ngl</a> {t('home.toMe')}
             </p>*/}
-
-            <style>{`
-        .home-btn {
-          padding: 0.75rem 1.5rem;
-          background: var(--glass-bg);
-          backdrop-filter: blur(var(--glass-blur));
-          -webkit-backdrop-filter: blur(var(--glass-blur));
-          border: 1px solid var(--glass-border);
-          color: var(--text-color);
-          font-weight: 600;
-          transition: all 0.2s;
-        }
-        .home-btn:hover {
-          transform: translateY(-2px);
-          background: var(--accent-color);
-          color: white;
-          border-color: var(--accent-color);
-        }
-      `}</style>
         </div>
     );
 }

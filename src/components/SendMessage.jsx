@@ -25,9 +25,6 @@ export default function SendMessage() {
                             className="ngl-iframe"
                             loading="lazy"
                             onError={() => setIframeError(true)}
-                            // Some browsers silently render a blank/blocked frame instead
-                            // of firing onError, so this is a best-effort check only —
-                            // visually confirm it actually loads on your real domain.
                         />
                     </div>
                 ) : (

@@ -6,7 +6,7 @@ import '../styles/astrophotography.css';
 
 export default function Astrophotography() {
     const { images, loading } = useGallery('astropics');
-    const [selectedImage, setSelectedImage] = useState(null);
+    const [selectedIndex, setSelectedIndex] = useState(null);
 
     // Common sizes attribute for the grid
     const sizes = "(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw";
@@ -45,6 +45,19 @@ export default function Astrophotography() {
         );
     }
 
+    const hasImages = images && images.length > 0;
+    const currentImage = selectedIndex !== null && hasImages ? images[selectedIndex] : null;
+
+    const handlePrev = () => {
+        if (!hasImages) return;
+        setSelectedIndex((prev) => (prev > 0 ? prev - 1 : images.length - 1));
+    };
+
+    const handleNext = () => {
+        if (!hasImages) return;
+        setSelectedIndex((prev) => (prev < images.length - 1 ? prev + 1 : 0));
+    };
+
     return (
         <div className="container section">
             <h2 className="section-title">Astrophotography</h2>
@@ -53,10 +66,11 @@ export default function Astrophotography() {
                     <div
                         key={img.src}
                         className="astro-item"
-                        onClick={() => setSelectedImage(img.src)}
+                        onClick={() => setSelectedIndex(index)}
                         role="button"
                         tabIndex={0}
-                        onKeyDown={(e) => e.key === 'Enter' && setSelectedImage(img.src)}
+                        aria-label={`Open astrophoto ${index + 1}`}
+                        onKeyDown={(e) => e.key === 'Enter' && setSelectedIndex(index)}
                     >
                         <LazyImage
                             src={img.src}
@@ -72,10 +86,13 @@ export default function Astrophotography() {
             </div>
 
             <Lightbox
-                isOpen={!!selectedImage}
-                onClose={() => setSelectedImage(null)}
-                imageSrc={selectedImage}
+                isOpen={selectedIndex !== null}
+                onClose={() => setSelectedIndex(null)}
+                imageSrc={currentImage?.src}
+                altText={selectedIndex !== null ? `Astrophoto ${selectedIndex + 1}` : ''}
                 isPixelArt={false}
+                onPrev={hasImages && images.length > 1 ? handlePrev : undefined}
+                onNext={hasImages && images.length > 1 ? handleNext : undefined}
             />
         </div>
     );
