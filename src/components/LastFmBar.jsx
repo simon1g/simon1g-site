@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Music, Activity } from 'lucide-react';
 import '../styles/lastfm.css';
 
-// Fallback to direct audioscrobbler in dev if pages.dev API is not local
 const LASTFM_USER = 'simon1g';
 const LASTFM_API_KEY = '5a8eb143fc9244b8a8bd54f3472e3119';
 const API_ENDPOINT = '/api/lastfm';
@@ -46,14 +45,13 @@ export default function LastFmBar() {
                 if (directRes.ok) {
                     const directData = await directRes.json();
                     const track = directData?.recenttracks?.track?.[0];
-                    if (track) {
-                        const isNowPlaying = track['@attr']?.nowplaying === 'true';
+                    if (track && track['@attr']?.nowplaying === 'true') {
                         const artwork = track.image?.[track.image.length - 1]?.['#text'] || null;
                         setActivity({
                             name: 'Last.fm',
                             details: track.name,
                             state: track.artist?.['#text'] || 'Unknown Artist',
-                            is_now_playing: isNowPlaying,
+                            is_now_playing: true,
                             assets: {
                                 large_image: artwork && !artwork.includes('2a96cbd8b46e442fc41c2b86b821562f') ? artwork : null
                             },
@@ -80,10 +78,9 @@ export default function LastFmBar() {
     if (!activity && !loading) return (
         <div className="lastfm-container">
             <div className="lastfm-content">
-                <span className="lastfm-label">LAST.FM</span>
+                <span className="lastfm-label">OFFLINE</span>
                 <div className="lastfm-offline">
                     <Activity size={16} />
-                    <span>No recent activity</span>
                 </div>
             </div>
         </div>
@@ -92,9 +89,9 @@ export default function LastFmBar() {
     if (loading) return (
         <div className="lastfm-container">
             <div className="lastfm-content">
-                <span className="lastfm-label">LAST.FM</span>
+                <span className="lastfm-label">OFFLINE</span>
                 <div className="lastfm-offline">
-                    <span>Checking music...</span>
+                    <span>Checking activity...</span>
                 </div>
             </div>
         </div>
@@ -103,9 +100,7 @@ export default function LastFmBar() {
     return (
         <div className="lastfm-container">
             <div className="lastfm-content">
-                <span className="lastfm-label">
-                    {activity.is_now_playing ? 'Now listening to' : 'Last played on'}
-                </span>
+                <span className="lastfm-label">Now listening to</span>
                 <div className="lastfm-activity-wrapper">
                     {activity.details_url ? (
                         <a

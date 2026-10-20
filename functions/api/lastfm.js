@@ -27,8 +27,8 @@ export async function onRequest({ request }) {
                 const lastFmData = await lastFmRes.json();
                 const latestTrack = lastFmData.recenttracks?.track?.[0];
 
-                if (latestTrack) {
-                    const isNowPlaying = latestTrack['@attr']?.nowplaying === "true";
+                // Only return active activity if it is currently playing
+                if (latestTrack && latestTrack['@attr']?.nowplaying === "true") {
                     const artistName = latestTrack.artist?.['#text'] || "Unknown Artist";
                     const trackName = latestTrack.name;
 
@@ -55,7 +55,7 @@ export async function onRequest({ request }) {
                             name: "Last.fm",
                             details: trackName,
                             state: artistName,
-                            is_now_playing: isNowPlaying,
+                            is_now_playing: true,
                             assets: {
                                 large_image: artwork && artwork !== "" && !isPlaceholder(artwork) ? artwork : null
                             },
