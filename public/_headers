@@ -23,6 +23,10 @@
 
 /
   Cache-Control: no-cache, must-revalidate
+  Link: </.well-known/api-catalog>; rel="api-catalog"
+  Link: </api/openapi.json>; rel="service-desc"
+  Link: </api/lastfm.md>; rel="service-doc"
+  Link: </api/openapi.json>; rel="describedby"
 
 /index.html
   Cache-Control: no-cache, must-revalidate
