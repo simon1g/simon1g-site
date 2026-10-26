@@ -1,20 +1,8 @@
-# Cloudflare Pages headers for optimal image delivery and caching
-
-# ============================================
-# VITE BUILD ASSETS (src/assets -> /assets/)
-# ============================================
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
-  Accept: image/webp,image/*,*/*;q=0.8
-  Vary: Accept
 
-# ============================================
-# PUBLIC FOLDER ASSETS
-# ============================================
 /games/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
-  Accept: image/webp,image/png,image/jpeg,image/*,*/*;q=0.8
-  Vary: Accept
 
 /data/*
   Cache-Control: public, max-age=300, stale-while-revalidate=300
@@ -23,12 +11,12 @@
 /favicon.ico
   Cache-Control: public, max-age=604800
 
-/*.txt
-  Cache-Control: public, max-age=3600
+/robots.txt
+  Cache-Control: public, max-age=300
 
-# ============================================
-# SPA ENTRY POINT - never cache
-# ============================================
+/sitemap.xml
+  Cache-Control: public, max-age=300
+
 /
   Cache-Control: no-cache, must-revalidate
 
