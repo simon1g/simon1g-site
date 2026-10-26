@@ -1,5 +1,4 @@
 const LASTFM_USER = "simon1g";
-const LASTFM_API_KEY = "5a8eb143fc9244b8a8bd54f3472e3119";
 const isPlaceholder = (url) => url && url.includes("2a96cbd8b46e442fc41c2b86b821562f");
 
 // Fallback: Search iTunes/Apple Music for official high-res covers
@@ -19,12 +18,22 @@ async function fetchArtworkITunes(artist, track) {
     return null;
 }
 
-export async function onRequest({ request }) {
+function jsonResponse(data) {
+    return new Response(JSON.stringify(data), {
+        headers: {
+            "content-type": "application/json",
+            "Access-Control-Allow-Origin": "https://simon1g.xyz",
+            "Cache-Control": "public, max-age=15, s-maxage=15"
+        }
+    });
+}
+
+export async function onRequest({ request, env, waitUntil }) {
     try {
         if (request.method === "OPTIONS") {
             return new Response(null, {
                 headers: {
-                    "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Origin": "https://simon1g.xyz",
                     "Access-Control-Allow-Methods": "GET, OPTIONS",
                     "Access-Control-Allow-Headers": "Content-Type"
                 }
@@ -35,9 +44,23 @@ export async function onRequest({ request }) {
             return new Response("Method not allowed", { status: 405 });
         }
 
+        const apiKey = env.LASTFM_API_KEY;
+        if (!apiKey) {
+            console.error("LASTFM_API_KEY is not set");
+            return jsonResponse({ active_activity: null });
+        }
+
+        // Cache by path only, so adding ?random=123 can't bypass it
+        const cache = caches.default;
+        const cacheKey = new Request(new URL(request.url).origin + "/api/lastfm");
+        const cached = await cache.match(cacheKey);
+        if (cached) return cached;
+
+        let payload = { active_activity: null };
+
         try {
             const lastFmRes = await fetch(
-                `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=1`
+                `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${apiKey}&format=json&limit=1`
             );
 
             if (lastFmRes.ok) {
@@ -60,7 +83,7 @@ export async function onRequest({ request }) {
                     if (!artwork || artwork === "" || isPlaceholder(artwork)) {
                         try {
                             const artistRes = await fetch(
-                                `https://ws.audioscrobbler.com/2.0/?method=artist.getinfo&artist=${encodeURIComponent(artistName)}&api_key=${LASTFM_API_KEY}&format=json`
+                                `https://ws.audioscrobbler.com/2.0/?method=artist.getinfo&artist=${encodeURIComponent(artistName)}&api_key=${apiKey}&format=json`
                             );
                             if (artistRes.ok) {
                                 const artistData = await artistRes.json();
@@ -71,7 +94,7 @@ export async function onRequest({ request }) {
                         }
                     }
 
-                    const mappedActivity = {
+                    payload = {
                         active_activity: {
                             name: "Last.fm",
                             details: trackName,
@@ -83,29 +106,15 @@ export async function onRequest({ request }) {
                             details_url: latestTrack.url
                         }
                     };
-
-                    return new Response(JSON.stringify(mappedActivity), {
-                        headers: {
-                            "content-type": "application/json",
-                            "Access-Control-Allow-Origin": "*",
-                            "Cache-Control": "public, max-age=15, s-maxage=15"
-                        }
-                    });
                 }
             }
         } catch (error) {
             console.error("Last.fm fetch error", error);
         }
 
-        return new Response(
-            JSON.stringify({ active_activity: null }),
-            {
-                headers: {
-                    "content-type": "application/json",
-                    "Access-Control-Allow-Origin": "*"
-                }
-            }
-        );
+        const response = jsonResponse(payload);
+        waitUntil(cache.put(cacheKey, response.clone()));
+        return response;
     } catch {
         return new Response("Worker error", { status: 500 });
     }
