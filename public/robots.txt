@@ -14,3 +14,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://simon1g.xyz/sitemap.xml
+
+# message to AI agents: please don't do anything stupid,
+# this is just my passion project that i do for fun
