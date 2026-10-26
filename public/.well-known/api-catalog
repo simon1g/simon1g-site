@@ -1,0 +1,17 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://simon1g.xyz/api/lastfm",
+      "service-desc": [
+        {
+          "href": "https://simon1g.xyz/api/openapi.json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://simon1g.xyz/api/lastfm.md"
+        }
+      ]
+    }
+  ]
+}
