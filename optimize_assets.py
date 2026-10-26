@@ -1,5 +1,6 @@
 from pathlib import Path
 from PIL import Image
+import subprocess
 try:
     from pillow_heif import register_heif_opener
     register_heif_opener()
@@ -13,8 +14,10 @@ QUALITY = 75
 SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".heic"}
 EXCLUDED_DIRS = {"pixelart"}
 
+
 def is_excluded(path: Path) -> bool:
     return any(part.lower() in EXCLUDED_DIRS for part in path.parts)
+
 
 def save_variant(img, output_path, width, quality):
     orig_w, orig_h = img.size
@@ -24,7 +27,7 @@ def save_variant(img, output_path, width, quality):
         img_resized = img.resize(new_size, Image.Resampling.LANCZOS)
     else:
         img_resized = img
-    
+
     img_resized.save(
         output_path,
         "WEBP",
@@ -34,11 +37,12 @@ def save_variant(img, output_path, width, quality):
     )
     return output_path.stat().st_size
 
+
 def optimize_image(path: Path):
     ext = path.suffix.lower()
     if ext not in SUPPORTED_EXTS:
         return
-    
+
     # Skip already generated variants to avoid infinite recursion/re-processing
     if any(path.name.endswith(f"-{s}w.webp") for s in SIZES):
         return
@@ -47,7 +51,8 @@ def optimize_image(path: Path):
     is_already_webp = (ext == ".webp")
 
     if is_already_webp:
-        if is_pixelart: return
+        if is_pixelart:
+            return
         # Check if all variants already exist to avoid opening the file
         if all(path.with_name(f"{path.stem}-{size}w.webp").exists() for size in SIZES):
             return
@@ -55,8 +60,7 @@ def optimize_image(path: Path):
     try:
         with Image.open(path) as img:
             orig_size = path.stat().st_size
-            width, height = img.size
-            
+
             if is_pixelart:
                 output_path = path.with_suffix(".webp")
                 print(f"Applying lossless optimization for pixelart: {path.name}")
@@ -76,7 +80,7 @@ def optimize_image(path: Path):
                         new_size = save_variant(img, variant_path, size, QUALITY)
                         print(f"  ✔ {variant_path.name} ({new_size//1024}KB)")
                         generated_any = True
-                
+
                 # Only optimize/convert the main file if it's not already webp
                 if not is_already_webp:
                     main_path = path.with_suffix(".webp")
@@ -89,11 +93,28 @@ def optimize_image(path: Path):
     except Exception as e:
         print(f"✖ Failed: {path} ({e})")
 
+
 def main():
-    # Process files. We collect them first to avoid issues with modifying dir during iteration
+    # Collect files first to avoid issues with modifying the dir during iteration
     files = [f for f in SOURCE_DIR.rglob("*") if f.is_file()]
     for file in files:
         optimize_image(file)
+
+    try:
+        subprocess.run([
+            "exiftool", "-overwrite_original", "-r",
+            "-ext", "jpg", "-ext", "jpeg", "-ext", "png", "-ext", "webp",
+            "-if", "not $Copyright",
+            "-Copyright=Copyright 2026 simon1g.xyz",
+            "-Artist=simon1g",
+            "-XMP-dc:Rights=Copyright 2026 simon1g.xyz",
+            "-XMP-xmpRights:Marked=True",
+            "-XMP-xmpRights:WebStatement=https://simon1g.xyz",
+            str(SOURCE_DIR),
+        ], check=False)
+    except FileNotFoundError:
+        print("exiftool not found - metadata not added")
+
 
 if __name__ == "__main__":
     main()
