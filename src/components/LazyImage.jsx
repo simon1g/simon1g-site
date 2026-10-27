@@ -1,15 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
-
-const ROOT_MARGIN = '600px'; // Load images 600px before they enter viewport
-const THRESHOLD = 0.01;
+import React, { useState } from 'react';
 
 /**
- * Optimized lazy loading image component for WebP images.
- * Features:
- * - IntersectionObserver for viewport detection
- * - Proper loading attribute handling
- * - Fade-in animation on load
- * - Responsive image support (optional)
+ * Uses native lazy loading so image URLs are present in server-rendered HTML.
  */
 export default function LazyImage({
   src,
@@ -22,58 +14,13 @@ export default function LazyImage({
   srcSet,
   ...props
 }) {
-  const [inView, setInView] = useState(fetchPriority === 'high');
   const [hasLoaded, setHasLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const wrapperRef = useRef(null);
-  const imgRef = useRef(null);
 
-  if (fetchPriority === 'high' && !inView) {
-    setInView(true);
-  }
-
-  // Determine optimal loading strategy
   const effectiveLoading = loading || (fetchPriority === 'high' ? 'eager' : 'lazy');
-
-  useEffect(() => {
-    if (fetchPriority === 'high') return;
-
-    const el = wrapperRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: ROOT_MARGIN, threshold: THRESHOLD }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [fetchPriority]);
-
-  if (!inView) {
-    return (
-      <div
-        ref={wrapperRef}
-        className={className}
-        style={{
-          width: '100%',
-          height: '100%',
-          minHeight: 1,
-          background: 'var(--card-bg)',
-        }}
-        aria-hidden="true"
-      />
-    );
-  }
 
   return (
     <img
-      ref={imgRef}
       src={src}
       alt={alt}
       className={className}

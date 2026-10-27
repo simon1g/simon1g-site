@@ -1,7 +1,7 @@
 import { jsxs, jsx } from "react/jsx-runtime";
 import { u as useSound } from "../entry-server.js";
 import { useTranslation } from "react-i18next";
-import { L as LazyImage } from "./LazyImage-BwrOLpGr.js";
+import { L as LazyImage } from "./LazyImage-IbdSqkti.js";
 import "react";
 import "node:stream";
 import "react-dom/server";
