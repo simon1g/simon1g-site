@@ -1,3 +1,2 @@
-https://simon1g-site.pages.dev/* https://simon1g.xyz/:splat 301!
-/assets/*  404
-/*  /index.html  200
+# Host redirects are handled by functions/_middleware.js.
+# Prerendered routes are served as static files; missing files use the normal 404.
