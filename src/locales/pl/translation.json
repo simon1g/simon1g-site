@@ -27,11 +27,11 @@
     },
     "about": {
         "title": "O mnie",
-        "intro": "Cześć, jestem Szymon! Mam 24 lata i uwielbiam odkrywać nowe rzeczy. Przewiń niżej, aby dowiedzieć się więcej o moich pasjach.",
+        "intro": "Cześć, jestem Szymon! Uwielbiam odkrywać nowe rzeczy. Przewiń niżej, aby dowiedzieć się więcej o moich pasjach.",
         "mobileHint": "kliknij, żeby rozwinąć zainteresowanie głuptasie",
         "detailPlaceholder": "kliknij zainteresowanie, żeby dowiedzieć się więcej głuptasie",
         "socialsLinks": "Linki do moich sociali:",
-        "bio": "Jestem z Polski. Lubię zarówno piesze wędrówki, jak i granie czy programowanie. Jestem wielkim fanem anime, kocham kolor bordowy i uwielbiam Monsterki.",
+        "bio": "Lubię zarówno wycieczki do lasu jak i granie czy programowanie. Jestem wielkim fanem anime i i kocham kolor bordowy dodatkowo uwielbiam monsterki troechę za bardzo.",
         "interests": {
             "astronomy": {
                 "name": "Astronomia",
