@@ -13,8 +13,10 @@ jspm_packages/
 
 # Build artifacts
 dist/
+dist-server/
 dist-ssr/
 *.local
+.wrangler/
 
 # Environment variables
 .env
