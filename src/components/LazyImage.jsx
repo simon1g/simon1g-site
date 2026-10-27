@@ -79,7 +79,7 @@ export default function LazyImage({
       className={className}
       loading={effectiveLoading}
       decoding={decoding}
-      fetchpriority={fetchPriority}
+      fetchPriority={fetchPriority}
       sizes={sizes}
       srcSet={srcSet}
       onLoad={() => setHasLoaded(true)}
