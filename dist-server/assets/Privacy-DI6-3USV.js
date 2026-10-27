@@ -46,12 +46,7 @@ const Privacy = () => {
       /* @__PURE__ */ jsx("h4", { children: privacy.section2_4_1 }),
       /* @__PURE__ */ jsx("p", { children: privacy.section2_4_1_intro }),
       /* @__PURE__ */ jsx("ul", { children: Array.isArray(privacy.section2_4_1_items) && privacy.section2_4_1_items.map((item, idx) => /* @__PURE__ */ jsx("li", { children: item }, idx)) }),
-      /* @__PURE__ */ jsx("p", { children: privacy.section2_4_1_privacy }),
-      /* @__PURE__ */ jsx("h4", { children: privacy.section2_4_2 }),
-      /* @__PURE__ */ jsx("p", { children: privacy.section2_4_2_intro }),
-      /* @__PURE__ */ jsx("ul", { children: Array.isArray(privacy.section2_4_2_items) && privacy.section2_4_2_items.map((item, idx) => /* @__PURE__ */ jsx("li", { children: item }, idx)) }),
-      /* @__PURE__ */ jsx("p", { children: privacy.section2_4_2_note }),
-      /* @__PURE__ */ jsx("p", { children: privacy.section2_4_2_privacy })
+      /* @__PURE__ */ jsx("p", { children: privacy.section2_4_1_privacy })
     ] }),
     renderSection(privacy.section3, privacy.section3_text, privacy.section3_items),
     /* @__PURE__ */ jsxs("div", { className: "privacy-section", children: [

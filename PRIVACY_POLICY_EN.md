@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last Updated:** May 2026
+**Last Updated:** October 2026
 
 ## Introduction
 
@@ -45,32 +45,11 @@ This data is stored only on your device and never transmitted to our servers. Yo
 
 **IMPORTANT: NO visitor data is collected for this feature.**
 
-The Site displays publicly available music activity belonging solely to the Site owner ("simon1g"). This feature:
-
-- Fetches publicly available information from the Last.fm API using a fixed Last.fm user ID belonging to the Site owner
-- Displays only the owner's aggregate music activity—**your listening activity is never sent to Last.fm**
-- Is entirely optional and can be disabled by disabling JavaScript or blocking the Last.fm API
-- Does not collect, process, or transmit any visitor data
+The Site displays the Site owner's publicly available Last.fm music status. The `/api/lastfm` endpoint retrieves the owner's current track and artist from Last.fm. If Last.fm does not provide usable cover artwork, the endpoint may query Apple/iTunes using the track and artist names. Cloudflare caches the response for up to 15 seconds. Visitor listening activity or personal information is not sent to Last.fm or Apple/iTunes.
 
 If you visit this Site, your activity is never tracked, recorded, or sent to Last.fm or any third-party service for this widget.
 
 For more information about Last.fm's data practices, please visit: https://www.last.fm/about/privacy
-
-#### 1.4.2 Discord Rich Presence (PreMiD)
-
-**IMPORTANT: NO visitor data is collected for this feature.**
-
-The Site integrates with PreMiD to display Discord rich presence belonging solely to the Site owner ("simon1g"). This feature:
-
-- Displays the owner's current activity on Discord only when the owner is actively using the Site
-- **Only transmits the owner's activity data to the Cloudflare Workers API endpoint—visitor data is never sent**
-- Stores the owner's activity temporarily on Cloudflare KV storage with a 15-minute timeout
-- Is entirely optional and controlled by the Site owner's PreMiD configuration
-- Does not collect, process, or transmit any visitor data
-
-**For site visitors:** Your activity, presence, or any personal information is never transmitted to PreMiD, Cloudflare Workers, or Discord through this feature. You remain completely anonymous.
-
-Data collected by PreMiD is governed by their privacy policy. For more information, visit: https://premid.app/privacy
 
 ## 2. How We Use Your Information
 
@@ -80,7 +59,7 @@ We use the collected information for the following purposes:
 - **Security:** To protect against fraud, abuse, and unauthorized access
 - **Site Maintenance:** To troubleshoot technical issues and maintain Site functionality
 - **Legitimate Interests:** To understand Site usage patterns and improve user experience
-- **Optional Features:** Last.fm and PreMiD widgets display only the Site owner's publicly available data and do not process visitor information
+- **Optional Feature:** The music status displays the Site owner's publicly available Last.fm activity; visitor listening activity is not sent to music services
 
 **Important:** We do NOT use your information for:
 
@@ -88,7 +67,7 @@ We use the collected information for the following purposes:
 - Third-party tracking
 - Selling or sharing your data
 - Profiling or behavioral analysis
-- Monitoring or tracking visitor activity through Last.fm or PreMiD
+- Monitoring or tracking visitor activity through Last.fm
 
 ## 3. Cookies and Tracking
 
@@ -113,16 +92,9 @@ The Site is hosted on Cloudflare Pages, which means:
 
 For details about Cloudflare's data practices, visit: https://www.cloudflare.com/privacypolicy/
 
-### 4.2 Cloudflare Workers
+### 4.2 Last.fm Activity API
 
-The PreMiD API endpoint runs on Cloudflare Workers, which:
-
-- Processes POST requests with activity data (only the Site owner's data)
-- Stores data temporarily on Cloudflare KV storage
-- Automatically expires data after 15 minutes of inactivity
-- Does not receive or process visitor data
-
-This service is subject to Cloudflare's terms and privacy policies.
+The `/api/lastfm` endpoint runs as a Cloudflare Function. It requests the Site owner's current track from Last.fm and may query Apple/iTunes for missing cover artwork. Cloudflare caches the response for up to 15 seconds. The endpoint does not send visitor listening activity or personal information to these services. Cloudflare's handling of request metadata is covered by its privacy policy.
 
 ### 4.3 Other Third Parties
 
@@ -159,7 +131,7 @@ To exercise any of these rights, please contact us using the information in Sect
 - **Clear Browser Storage:** You can clear your local storage data at any time through browser settings
 - **Disable Scripts:** You can disable JavaScript to prevent some features from functioning
 - **Do Not Track:** You can set your browser's 'Do Not Track' preference (though this Site doesn't track)
-- **Opt-Out of Optional Features:** You can disable PreMiD or prevent Last.fm integration by disabling JavaScript or blocking third-party requests
+- **Opt-Out of the Music Status:** You can disable JavaScript or block requests to `/api/lastfm`
 
 ## 6. Data Security
 
@@ -167,8 +139,7 @@ We implement industry-standard security measures to protect your information:
 
 - All communications are encrypted in transit using HTTPS/TLS
 - Cloudflare provides DDoS protection and security services
-- Cloudflare KV storage is encrypted at rest
-- We maintain minimal data retention (15 minutes for PreMiD data)
+- The Last.fm activity response is cached by Cloudflare for up to 15 seconds
 
 However, no method of transmission over the internet is 100% secure. While we strive to protect your information, we cannot guarantee absolute security.
 
@@ -179,7 +150,7 @@ We retain information as follows:
 | Data Type | Retention Period |
 |---|---|
 | Cloudflare Server Logs | As per Cloudflare's standard retention policy |
-| PreMiD Activity Data | 15 minutes (auto-expires) |
+| Last.fm activity response cache | Up to 15 seconds (Cloudflare cache) |
 | Local Storage Preferences | Until you clear browser storage |
 | Analytics Data | Not collected (no analytics service used) |
 
@@ -200,7 +171,6 @@ We will respond to your inquiries within 30 days or as required by applicable la
 Under GDPR, the Data Controller (simon1g) processes your information based on the following legal bases:
 
 - **Legitimate Interests:** Site operation, security, and improvement
-- **Consent:** For optional features like PreMiD (governed by your browser extension settings and configuration)
 - **Legal Obligation:** Compliance with law enforcement requests
 
 You have the right to lodge a complaint with your local data protection authority if you believe we have violated your privacy rights.

@@ -1,6 +1,6 @@
 # Polityka Prywatności
 
-**Ostatnia aktualizacja:** Maj 2026
+**Ostatnia aktualizacja:** Październik 2026
 
 ## Wstęp
 
@@ -45,32 +45,11 @@ Te dane są przechowywane wyłącznie na Twoim urządzeniu i nigdy nie są przes
 
 **WAŻNE: Dane odwiedzających NIGDY nie są zbierane dla tej funkcjonalności.**
 
-Strona wyświetla publicznie dostępną aktywność muzyczną należącą wyłącznie do właściciela Strony ("simon1g"). Ta funkcja:
-
-- Pobiera publicznie dostępne informacje z API Last.fm przy użyciu stałego identyfikatora użytkownika Last.fm należącego do właściciela Strony
-- Wyświetla wyłącznie zbiorczą aktywność muzyczną właściciela—**Twoja aktywność słuchania nigdy nie jest wysyłana do Last.fm**
-- Jest całkowicie opcjonalna i może być wyłączona poprzez wyłączenie JavaScript lub zablokowanie API Last.fm
-- Nie zbiera, nie przetwarza i nie przesyła żadnych danych odwiedzających
+Strona wyświetla publiczny status muzyczny właściciela konta Last.fm. Endpoint `/api/lastfm` pobiera aktualny utwór i wykonawcę właściciela z Last.fm. Jeśli Last.fm nie udostępnia odpowiedniej okładki, endpoint może wysłać do Apple/iTunes nazwę utworu i wykonawcy, aby znaleźć okładkę. Cloudflare buforuje odpowiedź do 15 sekund. Aktywność słuchania ani dane osobowe odwiedzających nie są wysyłane do Last.fm ani Apple/iTunes.
 
 Jeśli odwiedzisz tę Stronę, Twoja aktywność nigdy nie jest śledzona, rejestrowana ani wysyłana do Last.fm ani żadnej innej usługi trzeciej dla tego widgetu.
 
 Więcej informacji o praktykach Last.fm dotyczących danych można znaleźć na stronie: https://www.last.fm/about/privacy
-
-#### 1.4.2 Discord Rich Presence (PreMiD)
-
-**WAŻNE: Dane odwiedzających NIGDY nie są zbierane dla tej funkcjonalności.**
-
-Strona integruje się z PreMiD, aby wyświetlić Discord Rich Presence należący wyłącznie do właściciela Strony ("simon1g"). Ta funkcja:
-
-- Wyświetla bieżącą aktywność właściciela na Discord'zie tylko wtedy, gdy właściciel aktywnie korzysta ze Strony
-- **Przesyła wyłącznie dane aktywności właściciela do punktu końcowego API Cloudflare Workers—dane odwiedzających nigdy nie są wysyłane**
-- Przechowuje tymczasowo aktywność właściciela na Cloudflare KV storage z 15-minutowym czasem wygaśnięcia
-- Jest całkowicie opcjonalna i kontrolowana konfiguracją PreMiD właściciela Strony
-- Nie zbiera, nie przetwarza i nie przesyła żadnych danych odwiedzających
-
-**Dla odwiedzających Stronę:** Twoja aktywność, obecność lub jakiekolwiek informacje osobiste nigdy nie są przesyłane do PreMiD, Cloudflare Workers lub Discord'a przez tę funkcję. Pozostajesz całkowicie anonimowy.
-
-Dane zbierane przez PreMiD są regulowane ich polityką prywatności. Więcej informacji znajduje się na stronie: https://premid.app/privacy
 
 ## 2. Jak wykorzystujemy Twoje informacje
 
@@ -80,7 +59,7 @@ Wykorzystujemy zebrane informacje do następujących celów:
 - **Bezpieczeństwo:** Ochrona przed oszustwami, nadużyciami i nieautoryzowanym dostępem
 - **Utrzymanie Strony:** Rozwiązywanie problemów technicznych i utrzymanie funkcjonalności Strony
 - **Prawnie uzasadniony interes:** Zrozumienie wzorców użytkowania Strony i doskonalenie doświadczenia użytkownika
-- **Funkcjonalności opcjonalne:** Widgety Last.fm i PreMiD wyświetlają wyłącznie publicznie dostępne dane właściciela Strony i nie przetwarzają informacji odwiedzających
+- **Funkcja opcjonalna:** Status muzyczny wyświetla publicznie dostępną aktywność właściciela z Last.fm; aktywność słuchania odwiedzających nie jest wysyłana do usług muzycznych
 
 **Ważne:** Nie wykorzystujemy Twoich informacji do:
 
@@ -88,7 +67,7 @@ Wykorzystujemy zebrane informacje do następujących celów:
 - Śledzenia przez strony trzecie
 - Sprzedaży lub udostępniania Twoich danych
 - Profilowania lub analizy behawioralnej
-- Monitorowania lub śledzenia aktywności odwiedzających poprzez Last.fm lub PreMiD
+- Monitorowania lub śledzenia aktywności odwiedzających poprzez Last.fm
 
 ## 3. Pliki cookies i śledzenie
 
@@ -113,16 +92,9 @@ Strona jest hostowana na Cloudflare Pages, co oznacza:
 
 Szczegóły dotyczące praktyk Cloudflare w zakresie danych można znaleźć na stronie: https://www.cloudflare.com/privacypolicy/
 
-### 4.2 Cloudflare Workers
+### 4.2 API aktywności Last.fm
 
-Punkt końcowy API PreMiD działa na Cloudflare Workers, które:
-
-- Przetwarzają żądania POST z danymi aktywności (tylko dane właściciela Strony)
-- Przechowują dane tymczasowo na Cloudflare KV storage
-- Automatycznie wygaszają dane po 15 minutach bezczynności
-- Nie otrzymują i nie przetwarzają danych odwiedzających
-
-Ta usługa podlega warunkom i politykom prywatności Cloudflare.
+Endpoint `/api/lastfm` działa jako Cloudflare Function. Pobiera aktualny utwór właściciela Strony z Last.fm i może wysłać nazwę utworu oraz wykonawcy do Apple/iTunes, aby znaleźć brakującą okładkę. Cloudflare buforuje odpowiedź do 15 sekund. Endpoint nie wysyła aktywności słuchania ani danych osobowych odwiedzających do tych usług. Obsługa metadanych żądania przez Cloudflare została opisana w jego polityce prywatności.
 
 ### 4.3 Inne strony trzecie
 
@@ -159,7 +131,7 @@ Aby skorzystać z któregokolwiek z tych uprawnień, skontaktuj się z nami, kor
 - **Wyczyść pamięć przeglądarki:** Możesz wyczyścić dane local storage w dowolnym momencie za pośrednictwem ustawień przeglądarki
 - **Wyłącz skrypty:** Możesz wyłączyć JavaScript, aby zapobiec działaniu niektórych funkcji
 - **Nie śledzić:** Możesz ustawić preferencję przeglądarki "Nie śledzić" (chociaż ta Strona nie śledzi)
-- **Rezygnacja z funkcjonalności opcjonalnych:** Możesz wyłączyć PreMiD lub zapobiec integracji Last.fm, wyłączając JavaScript lub blokując żądania stron trzecich
+- **Rezygnacja ze statusu muzycznego:** Możesz wyłączyć JavaScript lub zablokować żądania do `/api/lastfm`
 
 ## 6. Bezpieczeństwo danych
 
@@ -167,8 +139,7 @@ Wdrażamy branżowe standardy bezpieczeństwa w celu ochrony Twoich informacji:
 
 - Wszystkie komunikaty są szyfrowane w tranzycie za pomocą HTTPS/TLS
 - Cloudflare zapewnia ochronę przed atakami DDoS i usługi bezpieczeństwa
-- Cloudflare KV storage jest szyfrowane w spoczynku
-- Utrzymujemy minimalne przechowywanie danych (15 minut dla danych PreMiD)
+- Odpowiedź o aktywności z Last.fm jest buforowana przez Cloudflare do 15 sekund
 
 Jednak żadna metoda transmisji przez internet nie jest w 100% bezpieczna. Chociaż dokładamy wszelkich starań, aby chronić Twoje informacje, nie możemy gwarantować absolutnego bezpieczeństwa.
 
@@ -179,7 +150,7 @@ Przechowujemy informacje w następujący sposób:
 | Typ danych | Okres przechowywania |
 |---|---|
 | Dzienniki serwerów Cloudflare | Zgodnie ze standardową polityką przechowywania Cloudflare |
-| Dane aktywności PreMiD | 15 minut (wygasa automatycznie) |
+| Bufor odpowiedzi z Last.fm | Do 15 sekund (bufor Cloudflare) |
 | Preferencje Local Storage | Do czasu wyczyszczenia pamięci przeglądarki |
 | Dane analityczne | Nie są zbierane (nie używana usługa analityki) |
 
@@ -200,7 +171,6 @@ Odpowiemy na Twoje pytania w ciągu 30 dni lub zgodnie z wymogami obowiązujące
 Zgodnie z RODO, Administrator Danych Osobowych (simon1g) przetwarza Twoje informacje na podstawie następujących podstaw prawnych:
 
 - **Prawnie uzasadniony interes:** Działalność Strony, bezpieczeństwo i doskonalenie
-- **Zgoda:** Do funkcjonalności opcjonalnych, takich jak PreMiD (regulowane ustawieniami i konfiguracją rozszerzenia przeglądarki)
 - **Obowiązek prawny:** Zgodność z żądaniami organów ścigania
 
 Masz prawo wnieść skargę do właściwego organu ochrony danych, jeśli uważasz, że naruszyliśmy Twoje prawa dotyczące prywatności.

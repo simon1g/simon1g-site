@@ -111,14 +111,9 @@
         "section2_3_note": "Dane te przechowywane są wyłącznie na Twoim urządzeniu i nigdy nie są przesyłane na nasze serwery. Możesz wyczyścić te dane w dowolnym momencie poprzez wyczyszczenie local storage w ustawieniach przeglądarki.",
         "section2_4": "Integracje Osób Trzecich",
         "section2_4_1": "Integracja z Last.fm",
-        "section2_4_1_intro": "WAŻNE: W ramach tej funkcji NIE są zbierane żadne dane odwiedzających. Strona wyświetla publicznie dostępną aktywność muzyczną należącą wyłącznie do właściciela Strony (\"simon1g\"). Ta funkcja pobiera publicznie dostępne informacje z API Last.fm przy użyciu stałego identyfikatora użytkownika Last.fm należącego do właściciela Strony. Wyświetla ona wyłącznie zbiorczą aktywność muzyczną właściciela — Twoja aktywność słuchania nie jest śledzona ani przesyłana do Last.fm. Funkcja ta jest całkowicie opcjonalna i może być wyłączona poprzez wyłączenie obsługi JavaScript lub zablokowanie API Last.fm. Nie zbiera, nie przetwarza ani nie przesyła żadnych danych odwiedzających.",
+        "section2_4_1_intro": "Status muzyczny pokazuje publicznie dostępną aktywność właściciela Strony (\"simon1g\"). Strona pobiera aktualny utwór i wykonawcę właściciela z Last.fm przez endpoint /api/lastfm. Jeśli Last.fm nie udostępnia odpowiedniej okładki, endpoint może wysłać do Apple/iTunes nazwę utworu i wykonawcy, aby znaleźć okładkę. Cloudflare buforuje odpowiedź do 15 sekund. Aktywność słuchania ani dane osobowe odwiedzających nie są wysyłane do Last.fm ani Apple/iTunes.",
         "section2_4_1_items": [],
         "section2_4_1_privacy": "Więcej informacji o praktykach przetwarzania danych przez Last.fm znajduje się w ich polityce prywatności: https://www.last.fm/about/privacy",
-        "section2_4_2": "Rich Presence na Discord (PreMiD)",
-        "section2_4_2_intro": "WAŻNE: W ramach tej funkcji NIE są zbierane żadne dane odwiedzających. Strona integruje się z systemem PreMiD w celu wyświetlania statusu Discord (rich presence) należącego wyłącznie do właściciela Strony (\"simon1g\"). Funkcja ta wyświetla aktualną aktywność właściciela na Discordzie tylko wtedy, gdy właściciel aktywnie korzysta ze Strony. Przesyła ona dane o aktywności wyłącznie do punktu końcowego Cloudflare Workers API należącego do właściciela — dane odwiedzających nie są wysyłane. Przechowuje aktywność właściciela tymczasowo w pamięci Cloudflare KV z 15-minutowym czasem wygaśnięcia. Nie zbiera, nie przetwarza ani nie przesyła żadnych danych odwiedzających.",
-        "section2_4_2_items": [],
-        "section2_4_2_note": "Dla odwiedzających stronę: Twoja aktywność, status ani żadne dane osobowe nigdy nie są przesyłane do PreMiD, Cloudflare Workers ani Discord'a za pośrednictwem tej funkcji. Pozostajesz całkowicie anonimowy. Dane zbierane przez PreMiD podlegają ich polityce prywatności: https://premid.app/privacy",
-        "section2_4_2_privacy": "",
         "section3": "Jak Wykorzystujemy Twoje Informacje",
         "section3_text": "Wykorzystujemy zbierane informacje w następujących celach:",
         "section3_items": [
@@ -126,9 +121,9 @@
         "Bezpieczeństwo: Aby chronić przed oszustwami, nadużyciami i nieautoryzowanym dostępem",
         "Utrzymanie Witryny: Aby rozwiązywać problemy techniczne i utrzymywać funkcjonalność Witryny",
         "Prawnie Uzasadniony Interes: Aby zrozumieć wzorce wykorzystania Witryny i poprawić doświadczenie użytkownika",
-        "Funkcjonalności opcjonalne: Widgety Last.fm i PreMiD wyświetlają wyłącznie publicznie dostępne dane właściciela Strony i nie przetwarzają informacji odwiedzających"
+        "Funkcja opcjonalna: Status muzyczny wyświetla publicznie dostępną aktywność właściciela z Last.fm; aktywność słuchania odwiedzających nie jest wysyłana do usług muzycznych"
         ],
-        "section3_important": "Ważne: NIE wykorzystujemy Twoich informacji do celów reklamowych, marketingowych, śledzenia przez podmioty trzecie, sprzedaży lub udostępniania danych, profilowania czy analizy behawioralnej. Nie monitorujemy ani nie śledzimy aktywności odwiedzających za pośrednictwem Last.fm lub PreMiD.",
+        "section3_important": "Ważne: NIE wykorzystujemy Twoich informacji do celów reklamowych, marketingowych, śledzenia przez podmioty trzecie, sprzedaży lub udostępniania danych, profilowania czy analizy behawioralnej. Nie monitorujemy ani nie śledzimy aktywności odwiedzających za pośrednictwem Last.fm.",
         "section3_not_items": [],
         "section4": "Ciasteczka i Śledzenie",
         "section4_intro": "Witryna nie wykorzystuje ciasteczek do celów śledzenia. Nie używamy:",
@@ -148,14 +143,9 @@
         "Twoje żądania przesyłane są przez infrastrukturę Cloudflare"
         ],
         "section5_1_link": "Szczegóły dotyczące praktyk przetwarzania danych przez Cloudflare: https://www.cloudflare.com/privacypolicy/",
-        "section5_2": "Cloudflare Workers",
-        "section5_2_text": "Punkt końcowy API PreMiD jest uruchamiany na Cloudflare Workers, który:",
-        "section5_2_items": [
-        "Przetwarza żądania POST z danymi aktywności (tylko dane właściciela Strony)",
-        "Przechowuje dane tymczasowo na Cloudflare KV storage",
-        "Automatycznie wygasza dane po 15 minutach bezczynności",
-        "Nie otrzymuje i nie przetwarza danych odwiedzających"
-        ],
+        "section5_2": "API aktywności Last.fm",
+        "section5_2_text": "Endpoint /api/lastfm działa jako Cloudflare Function. Pobiera aktualny utwór właściciela Strony z Last.fm i może wysłać nazwę utworu oraz wykonawcy do Apple/iTunes, aby znaleźć brakującą okładkę. Cloudflare buforuje odpowiedź do 15 sekund. Endpoint nie wysyła aktywności słuchania ani danych osobowych odwiedzających do tych usług.",
+        "section5_2_items": [],
         "section5_2_note": "Ta usługa podlega warunkom i politykom prywatności Cloudflare.",
         "section5_3": "Inne Osoby Trzecie",
         "section5_3_text": "Witryna może zawierać odnośniki do witryn osób trzecich. Nie jesteśmy odpowiedzialni za ich praktyki dotyczące prywatności. Zachęcamy Cię do zapoznania się z ich polityką prywatności przed udostępnieniem jakichkolwiek informacji.",
@@ -185,15 +175,14 @@
         "Czyszczenie pamięci przeglądarki: Możesz wyczyścić dane pamięci lokalnej w dowolnym momencie w ustawieniach przeglądarki",
         "Wyłączenie skryptów: Możesz wyłączyć obsługę JavaScript, aby zablokować działanie niektórych funkcji",
         "Do Not Track: Możesz ustawić w przeglądarce preferencję 'Do Not Track' (choć ta Witryna nie śledzi)",
-        "Rezygnacja z opcjonalnych funkcji: Możesz wyłączyć PreMiD lub zapobiec integracji z Last.fm poprzez wyłączenie JavaScript lub zablokowanie żądań stron trzecich"
+        "Rezygnacja ze statusu muzycznego: Możesz wyłączyć JavaScript lub zablokować żądania do /api/lastfm"
         ],
         "section7": "Bezpieczeństwo Danych",
         "section7_text": "Wdrażamy standardowe branżowe środki bezpieczeństwa w celu ochrony Twoich informacji:",
         "section7_items": [
         "Wszystkie komunikacje są szyfrowane w transicie przy użyciu HTTPS/TLS",
         "Cloudflare zapewnia ochronę DDoS i usługi bezpieczeństwa",
-        "Magazyn Cloudflare KV jest szyfrowany w stanie spoczynku",
-        "Utrzymujemy minimalne przechowywanie danych (15 minut dla danych PreMiD)"
+        "Cloudflare buforuje odpowiedź o aktywności z Last.fm do 15 sekund"
         ],
         "section7_note": "Jednak żadna metoda transmisji przez Internet nie jest w 100% bezpieczna. Dążymy do ochrony Twoich informacji, ale nie możemy gwarantować absolutnego bezpieczeństwa.",
         "section8": "Przechowywanie Danych",
@@ -211,7 +200,7 @@
         "section12_response": "Odpowiemy na Twoje zapytania w ciągu 30 dni lub zgodnie z wymaganiami prawa.",
         "section13": "Podstawa Prawna Przetwarzania",
         "section13_1": "Unia Europejska (RODO)",
-        "section13_1_text": "Zgodnie z RODO, Administrator Danych Osobowych (simon1g) przetwarza Twoje informacje na następujących podstawach prawnych: Prawnie uzasadnione interesy (działanie Strony, bezpieczeństwo i ulepszenia) oraz Obowiązek prawny (zgodność z żądaniami organów ścigania). Zgoda nie jest wyraźnie żądana od odwiedzających, ponieważ żadne dane odwiedzających nie są przetwarzane na potrzeby funkcji opcjonalnych.",
+        "section13_1_text": "Zgodnie z RODO, Administrator Danych Osobowych (simon1g) przetwarza Twoje informacje na następujących podstawach prawnych: Prawnie uzasadnione interesy (działanie Strony, bezpieczeństwo i ulepszenia) oraz Obowiązek prawny (zgodność z żądaniami organów ścigania).",
         "section13_1_items": [],
         "section13_1_complaint": "Masz prawo wnieść skargę do lokalnego organu ochrony danych, jeśli uważasz, że naruszyliśmy Twoje prawa do prywatności.",
         "section13_1_puodo": "Użytkownicy z Polski mogą skontaktować się z Prezesem Urzędu Ochrony Danych Osobowych (PUODO) pod adresem: https://uodo.gov.pl",
@@ -243,7 +232,7 @@
             "headers": ["Typ Danych", "Okres Przechowywania"],
             "rows": [
             ["Logi serwera Cloudflare", "Przechowywane zgodnie ze standardową globalną polityką prywatności i bezpieczeństwa Cloudflare"],
-            ["Dane aktywności PreMiD", "15 minut (automatyczne wygasanie, tylko dane właściciela)"],
+            ["Bufor odpowiedzi z Last.fm", "Do 15 sekund (bufor Cloudflare)"],
             ["Preferencje w Local Storage", "Do momentu ręcznego wyczyszczenia local storage przeglądarki"],
             ["Dane analityczne", "Niezbierane (brak wdrożonych usług analitycznych)"]
             ]

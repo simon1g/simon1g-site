@@ -110,16 +110,6 @@ const Privacy = () => {
                     </ul>
                     <p>{privacy.section2_4_1_privacy}</p>
 
-                    <h4>{privacy.section2_4_2}</h4>
-                    <p>{privacy.section2_4_2_intro}</p>
-                    <ul>
-                        {Array.isArray(privacy.section2_4_2_items) &&
-                            privacy.section2_4_2_items.map((item, idx) => (
-                                <li key={idx}>{item}</li>
-                            ))}
-                    </ul>
-                    <p>{privacy.section2_4_2_note}</p>
-                    <p>{privacy.section2_4_2_privacy}</p>
                 </div>
 
                 {/* Section 3 */}
