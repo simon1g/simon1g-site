@@ -654,7 +654,7 @@ const Astrophotography = lazy(() => import("./assets/Astrophotography-B1ERlNET.j
 const About = lazy(() => import("./assets/About-DLWzfERm.js"));
 const Games = lazy(() => import("./assets/Games-DGLCmnig.js"));
 const Privacy = lazy(() => import("./assets/Privacy-DI6-3USV.js"));
-const SendMessage = lazy(() => import("./assets/SendMessage-DO6d9-r7.js"));
+const SendMessage = lazy(() => import("./assets/SendMessage-D_-i20Ob.js"));
 function PageLoader() {
   return /* @__PURE__ */ jsx("div", { className: "container section", style: { display: "flex", justifyContent: "center", alignItems: "center", minHeight: "50vh" }, children: /* @__PURE__ */ jsx("div", { style: { color: "var(--text-secondary)", fontSize: "1.1rem" }, children: "Loading..." }) });
 }
