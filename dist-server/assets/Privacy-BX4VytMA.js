@@ -2,8 +2,9 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import "react";
 import { useTranslation } from "react-i18next";
 const Privacy = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const privacy = t("privacy", { returnObjects: true });
+  const privacyDate = i18n.resolvedLanguage?.startsWith("pl") ? "27 października 2026" : "27 October 2026";
   const renderSection = (title, content, items = null, table = null) => /* @__PURE__ */ jsxs("div", { className: "privacy-section", children: [
     /* @__PURE__ */ jsx("h2", { children: title }),
     content && /* @__PURE__ */ jsx("p", { children: content }),
@@ -15,7 +16,11 @@ const Privacy = () => {
   ] });
   return /* @__PURE__ */ jsx("div", { className: "privacy-container", children: /* @__PURE__ */ jsxs("div", { className: "privacy-content", children: [
     /* @__PURE__ */ jsx("h1", { children: privacy.title }),
-    /* @__PURE__ */ jsx("p", { className: "privacy-last-updated", children: privacy.lastUpdated }),
+    /* @__PURE__ */ jsxs("p", { className: "privacy-last-updated", children: [
+      privacy.lastUpdated,
+      ": ",
+      privacyDate
+    ] }),
     /* @__PURE__ */ jsxs("div", { className: "privacy-section", children: [
       /* @__PURE__ */ jsx("h2", { children: privacy.section1 }),
       /* @__PURE__ */ jsx("p", { children: privacy.section1_text1 }),

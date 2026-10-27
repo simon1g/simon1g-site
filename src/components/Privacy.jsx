@@ -3,8 +3,11 @@ import { useTranslation } from 'react-i18next';
 import '../styles/privacy.css';
 
 const Privacy = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const privacy = t('privacy', { returnObjects: true });
+    const privacyDate = i18n.resolvedLanguage?.startsWith('pl')
+        ? __PRIVACY_LAST_UPDATED_PL__
+        : __PRIVACY_LAST_UPDATED_EN__;
 
     const renderSection = (title, content, items = null, table = null) => (
         <div className="privacy-section">
@@ -44,7 +47,7 @@ const Privacy = () => {
         <div className="privacy-container">
             <div className="privacy-content">
                 <h1>{privacy.title}</h1>
-                <p className="privacy-last-updated">{privacy.lastUpdated}</p>
+                <p className="privacy-last-updated">{privacy.lastUpdated}: {privacyDate}</p>
 
                 {/* Section 1 */}
                 <div className="privacy-section">
