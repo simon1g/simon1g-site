@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
 
@@ -36,7 +37,34 @@ const pages = {
   '/send-message': { title: 'Send a message | simon1g', description: 'Contact simon1g.', noindex: true },
 };
 
+const sitemapSources = {
+  '/': ['src/components/Home.jsx', 'src/locales/en/translation.json', 'src/locales/pl/translation.json'],
+  '/pixelart': ['src/components/PixelArt.jsx', 'src/assets/pixelart', 'src/hooks/useGallery.js'],
+  '/photography': ['src/components/Photography.jsx', 'src/assets/pics', 'src/hooks/useGallery.js'],
+  '/astropics': ['src/components/Astrophotography.jsx', 'src/assets/astropics', 'src/hooks/useGallery.js'],
+  '/about': ['src/components/About.jsx', 'src/locales/en/translation.json', 'src/locales/pl/translation.json'],
+  '/games': ['src/components/Games.jsx', 'src/games.json', 'src/locales/en/translation.json', 'src/locales/pl/translation.json'],
+  '/privacy': ['src/components/Privacy.jsx', 'PRIVACY_POLICY_EN.md', 'POLITYKA_PRYWATNOSCI_PL.md'],
+};
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+function getLastmod(paths, previousLastmod) {
+  const today = new Date().toISOString().slice(0, 10);
+  let lastmod = today;
+  try {
+    const changes = execFileSync('git', ['status', '--porcelain', '--', ...paths], { encoding: 'utf8' }).trim();
+    if (!changes) {
+      const committedDate = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...paths], { encoding: 'utf8' }).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(committedDate)) lastmod = committedDate;
+    }
+  } catch {}
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(previousLastmod) && previousLastmod > lastmod) {
+    return previousLastmod;
+  }
+  return lastmod;
+}
 
 const dist = path.resolve('dist');
 const serverDir = path.resolve('dist-server');
@@ -80,3 +108,18 @@ const gamesData = fs.readFileSync(path.resolve('src/games.json'));
 const gamesOutput = path.join(dist, 'data', 'games.json');
 fs.mkdirSync(path.dirname(gamesOutput), { recursive: true });
 fs.writeFileSync(gamesOutput, gamesData);
+
+const sitemapPath = path.join(dist, 'sitemap.xml');
+const sitemap = fs.readFileSync(sitemapPath, 'utf8').replace(/<url>[\s\S]*?<\/url>/g, (entry) => {
+  const location = entry.match(/<loc>(.*?)<\/loc>/)?.[1];
+  if (!location) return entry;
+
+  const route = new URL(location).pathname.replace(/\/$/, '') || '/';
+  const sources = sitemapSources[route];
+  if (!sources) return entry;
+
+  const previousLastmod = entry.match(/<lastmod>(.*?)<\/lastmod>/)?.[1];
+  const lastmod = getLastmod(sources, previousLastmod);
+  return entry.replace(/<lastmod>.*?<\/lastmod>/, `<lastmod>${lastmod}</lastmod>`);
+});
+fs.writeFileSync(sitemapPath, sitemap);
