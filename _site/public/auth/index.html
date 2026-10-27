@@ -1,0 +1,18 @@
+<h1>simon1g auth.md</h1>
+<h2>Audience</h2>
+<p>This document is for AI agents and automated clients interacting with simon1g, a personal portfolio and creative project. Public pages and galleries are for browsing; the API exposes only read-only Last.fm activity.</p>
+<h2>Available capabilities</h2>
+<ul>
+<li>Browse the public website and its pages listed in the <a href="https://simon1g.xyz/sitemap.xml">sitemap</a>.</li>
+<li>Read the public Last.fm activity endpoint: <code>GET https://simon1g.xyz/api/lastfm</code>.</li>
+<li>Consult the <a href="https://simon1g.xyz/api/lastfm.md">Last.fm API documentation</a> and <a href="https://simon1g.xyz/api/openapi.json">OpenAPI document</a>.</li>
+</ul>
+<p>There are no agent tool endpoints or API operations for changing site data or submitting messages.</p>
+<h2>Registration and provisioning</h2>
+<p>Agent registration and credential provisioning are not supported. There is no registration or provisioning endpoint, and the service does not issue agent credentials. No OAuth authorization server or protected-resource metadata is published because the documented API is public and does not require authentication.</p>
+<h2>Supported access</h2>
+<p>The Last.fm endpoint returns the account's currently playing track, or <code>null</code> when no activity is available. It is read-only and requires no authentication or request parameters.</p>
+<p>Supported API method: <code>GET</code> on <code>/api/lastfm</code>.</p>
+<p>Registration methods: none.</p>
+<h2>Credential use</h2>
+<p>Do not send bearer tokens, identity assertions, or other credentials to this API. No credentials are required, accepted, or issued for the documented endpoint. Follow the content signals in <a href="https://simon1g.xyz/robots.txt">robots.txt</a>, including <code>ai-input=no</code> and <code>ai-train=no</code>.</p>
