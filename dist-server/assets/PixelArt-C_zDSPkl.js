@@ -1,7 +1,7 @@
 import { jsxs, jsx } from "react/jsx-runtime";
 import { useState, useEffect } from "react";
 import { u as useGallery, L as Lightbox } from "./Lightbox-B-ij-nJ_.js";
-import { L as LazyImage } from "./LazyImage-CZSRFhXd.js";
+import { L as LazyImage } from "./LazyImage-BwrOLpGr.js";
 import "lucide-react";
 function PixelArt() {
   const { images, loading } = useGallery("pixelart");

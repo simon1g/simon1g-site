@@ -648,11 +648,11 @@ const FooterMessage = () => {
   return /* @__PURE__ */ jsx("div", { className: "footer-message-container", children: currentMessage && /* @__PURE__ */ jsx("span", { className: "footer-message-text", children: currentMessage }, key) });
 };
 const Home = lazy(() => import("./assets/Home-B8bLYvxR.js"));
-const PixelArt = lazy(() => import("./assets/PixelArt-XLvRTXHk.js"));
-const Photography = lazy(() => import("./assets/Photography-kWIUh0kB.js"));
-const Astrophotography = lazy(() => import("./assets/Astrophotography-CTD9ANUO.js"));
+const PixelArt = lazy(() => import("./assets/PixelArt-C_zDSPkl.js"));
+const Photography = lazy(() => import("./assets/Photography-CYTx3uqI.js"));
+const Astrophotography = lazy(() => import("./assets/Astrophotography--mTKz4Bb.js"));
 const About = lazy(() => import("./assets/About-DLWzfERm.js"));
-const Games = lazy(() => import("./assets/Games-E048zcH1.js"));
+const Games = lazy(() => import("./assets/Games-CbQ_8Qe_.js"));
 const Privacy = lazy(() => import("./assets/Privacy-vFTpT-hu.js"));
 const SendMessage = lazy(() => import("./assets/SendMessage-LN9IS54p.js"));
 function PageLoader() {

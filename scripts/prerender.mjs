@@ -48,7 +48,7 @@ let failed = 0;
 for (const [route, meta] of Object.entries(pages)) {
   try {
     const appHtml = await render(route);
-    const url = SITE + (route === '/' ? '/' : route);
+    const url = SITE + (route === '/' ? '/' : `${route}/`);
     const head = [
       `<link rel="canonical" href="${url}" />`,
       `<meta property="og:type" content="website" />`,
@@ -75,3 +75,8 @@ for (const [route, meta] of Object.entries(pages)) {
   }
 }
 if (failed) console.warn(`${failed} route(s) were skipped and still serve the normal SPA shell.`);
+
+const gamesData = fs.readFileSync(path.resolve('src/games.json'));
+const gamesOutput = path.join(dist, 'data', 'games.json');
+fs.mkdirSync(path.dirname(gamesOutput), { recursive: true });
+fs.writeFileSync(gamesOutput, gamesData);

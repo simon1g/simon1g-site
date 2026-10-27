@@ -7,45 +7,39 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://simon1g.xyz/pixelart</loc>
+    <loc>https://simon1g.xyz/pixelart/</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://simon1g.xyz/photography</loc>
+    <loc>https://simon1g.xyz/photography/</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://simon1g.xyz/astropics</loc>
+    <loc>https://simon1g.xyz/astropics/</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://simon1g.xyz/about</loc>
+    <loc>https://simon1g.xyz/about/</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://simon1g.xyz/games</loc>
+    <loc>https://simon1g.xyz/games/</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://simon1g.xyz/privacy</loc>
+    <loc>https://simon1g.xyz/privacy/</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://simon1g.xyz/send-message</loc>
-    <lastmod>2026-10-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
 </urlset>

@@ -54,7 +54,6 @@
         "icon": "/games/The Long Drive.jpg",
         "url": "https://store.steampowered.com/app/1017180/The_Long_Drive/"
     },
-
     {
         "name": "Counter-Strike 2",
         "icon": "/games/Counter-Strike 2.png",
@@ -110,7 +109,6 @@
         "icon": "/games/Deadlock.png",
         "url": "https://store.steampowered.com/app/1422450/Deadlock/"
     },
-
     {
         "name": "Slay the Spire",
         "icon": "/games/Slay the Spire.png",
@@ -151,7 +149,6 @@
         "icon": "/games/PEAK.png",
         "url": "https://store.steampowered.com/app/3527290/PEAK/"
     },
-
     {
         "name": "Portal 2",
         "icon": "/games/Portal 2.png",
@@ -177,7 +174,6 @@
         "icon": "/games/Potion Craft.png",
         "url": "https://store.steampowered.com/app/1210320/Potion_Craft_Alchemist_Simulator"
     },
-
     {
         "name": "Sid Meier’s Civilization VI",
         "icon": "/games/Sid Meier’s Civilization VI.jpg",
@@ -188,7 +184,6 @@
         "icon": "/games/Honkai Star Rail.png",
         "url": "https://hsr.hoyoverse.com/"
     },
-
     {
         "name": "The Legend of Zelda: Breath of the Wild",
         "icon": "/games/The Legend of Zelda Breath of the Wild.png",

@@ -64,7 +64,7 @@ function LazyImage({
       className,
       loading: effectiveLoading,
       decoding,
-      fetchpriority: fetchPriority,
+      fetchPriority,
       sizes,
       srcSet,
       onLoad: () => setHasLoaded(true),
