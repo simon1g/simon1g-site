@@ -110,6 +110,13 @@ const Privacy = () => {
                     </ul>
                     <p>{privacy.section2_4_1_privacy}</p>
 
+                    <h4>{privacy.section2_4_2}</h4>
+                    <p>{privacy.section2_4_2_text}</p>
+                    <p><a href={privacy.section2_4_2_url} target="_blank" rel="noopener noreferrer">{privacy.section2_4_2_link}</a></p>
+
+                    <h4>{privacy.section2_4_3}</h4>
+                    <p>{privacy.section2_4_3_text}</p>
+
                 </div>
 
                 {/* Section 3 */}
@@ -150,7 +157,7 @@ const Privacy = () => {
                                 <li key={idx}>{item}</li>
                             ))}
                     </ul>
-                    <p>{privacy.section5_1_link}</p>
+                    <p><a href={privacy.section5_1_url} target="_blank" rel="noopener noreferrer">{privacy.section5_1_link}</a></p>
 
                     <h3>{privacy.section5_2}</h3>
                     <p>{privacy.section5_2_text}</p>
@@ -164,6 +171,15 @@ const Privacy = () => {
 
                     <h3>{privacy.section5_3}</h3>
                     <p>{privacy.section5_3_text}</p>
+
+                    <h3>{privacy.section5_4}</h3>
+                    <p>{privacy.section5_4_text}</p>
+                    <ul>
+                        {Array.isArray(privacy.section5_4_items) &&
+                            privacy.section5_4_items.map((item, idx) => (
+                                <li key={idx}>{item}</li>
+                            ))}
+                    </ul>
                 </div>
 
                 {/* Section 6 */}
@@ -229,7 +245,11 @@ const Privacy = () => {
                                 {privacy.table_data[1].rows.map((row, rowIdx) => (
                                     <tr key={rowIdx}>
                                         {row.map((cell, cellIdx) => (
-                                            <td key={cellIdx}>{cell}</td>
+                                            <td key={cellIdx}>
+                                                {rowIdx === 0 && cellIdx === 1
+                                                    ? <a href={privacy.section5_1_url} target="_blank" rel="noopener noreferrer">{cell}</a>
+                                                    : cell}
+                                            </td>
                                         ))}
                                     </tr>
                                 ))}
