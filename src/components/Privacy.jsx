@@ -71,9 +71,6 @@ const Privacy = () => {
                     </ul>
                     <p>{privacy.section2_1_note}</p>
 
-                    <h3>{privacy.section2_2}</h3>
-                    <p>{privacy.section2_2_text}</p>
-
                     <h3>{privacy.section2_3}</h3>
                     <p>{privacy.section2_3_text}</p>
                     {privacy.table_data && privacy.table_data[0] && (
@@ -195,6 +192,8 @@ const Privacy = () => {
                             ))}
                     </ul>
                     <p>{privacy.section6_1_contact}</p>
+                    <p>{privacy.section6_1_complaint}</p>
+                    <p>{privacy.section6_1_puodo}</p>
 
                     <h3>{privacy.section6_2}</h3>
                     <p>{privacy.section6_2_text}</p>
@@ -258,7 +257,7 @@ const Privacy = () => {
                     )}
                 </div>
 
-                {/* Sections 9-15 */}
+                {/* Sections 9-13 */}
                 {renderSection(privacy.section9, privacy.section9_text)}
                 {renderSection(privacy.section10, privacy.section10_text)}
                 {renderSection(privacy.section11, privacy.section11_text)}
@@ -282,9 +281,6 @@ const Privacy = () => {
                                 <li key={idx}>{item}</li>
                             ))}
                     </ul>
-                    <p>{privacy.section13_1_complaint}</p>
-                    <p>{privacy.section13_1_puodo}</p>
-
                     <h3>{privacy.section13_2}</h3>
                     <p>{privacy.section13_2_text}</p>
 
@@ -296,21 +292,6 @@ const Privacy = () => {
                                 <li key={idx}>{item}</li>
                             ))}
                     </ul>
-                </div>
-
-                <div className="privacy-section">
-                    <h2>{privacy.section14}</h2>
-                    <ul>
-                        {Array.isArray(privacy.section14_items) &&
-                            privacy.section14_items.map((item, idx) => (
-                                <li key={idx}>{item}</li>
-                            ))}
-                    </ul>
-                </div>
-
-                <div className="privacy-section">
-                    <h2>{privacy.section15}</h2>
-                    <p>{privacy.section15_text}</p>
                 </div>
 
                 <footer className="privacy-footer">
