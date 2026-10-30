@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useGallery } from '../hooks/useGallery';
 import Lightbox from './Lightbox';
 import LazyImage from './LazyImage';
 import '../styles/astrophotography.css';
 
 export default function Astrophotography() {
+    const { t } = useTranslation();
     const { images, loading } = useGallery('astropics');
     const [selectedIndex, setSelectedIndex] = useState(null);
 
@@ -35,7 +37,7 @@ export default function Astrophotography() {
     if (loading) {
         return (
             <div className="container section">
-                <h2 className="section-title">Astrophotography</h2>
+                <h2 className="section-title">{t('nav.astrophotography')}</h2>
                 <div className="astro-grid">
                     {[...Array(6)].map((_, i) => (
                         <div key={i} className="astro-item skeleton-card" style={{ background: 'var(--card-bg)' }}></div>
@@ -60,7 +62,7 @@ export default function Astrophotography() {
 
     return (
         <div className="container section">
-            <h2 className="section-title">Astrophotography</h2>
+            <h2 className="section-title">{t('nav.astrophotography')}</h2>
             <div className="astro-grid">
                 {images.map((img, index) => (
                     <div

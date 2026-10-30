@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useGallery } from '../hooks/useGallery';
 import Lightbox from './Lightbox';
 import LazyImage from './LazyImage';
 import '../styles/photography.css';
 
 export default function Photography() {
+    const { t } = useTranslation();
     const { images, loading } = useGallery('pics');
     const [selectedIndex, setSelectedIndex] = useState(null);
 
@@ -36,7 +38,7 @@ export default function Photography() {
     if (loading) {
         return (
             <div className="container section">
-                <h2 className="section-title">Photography</h2>
+                <h2 className="section-title">{t('nav.photography')}</h2>
                 <div className="photo-grid">
                     {[...Array(6)].map((_, i) => (
                         <div key={i} className="photo-item skeleton-card" style={{ background: 'var(--card-bg)' }}></div>
@@ -61,7 +63,7 @@ export default function Photography() {
 
     return (
         <div className="container section">
-            <h2 className="section-title">Photography</h2>
+            <h2 className="section-title">{t('nav.photography')}</h2>
             <div className="photo-grid">
                 {images.map((img, index) => (
                     <div
