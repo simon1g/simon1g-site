@@ -2,10 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Music, Activity } from 'lucide-react';
 import '../styles/lastfm.css';
 
-const LASTFM_USER = 'simon1g';
-const LASTFM_API_KEY = '5a8eb143fc9244b8a8bd54f3472e3119';
 const API_ENDPOINT = '/api/lastfm';
-const DIRECT_LASTFM = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=1`;
 
 const ActivityContent = ({ activity }) => (
     <>
@@ -34,82 +31,34 @@ export default function LastFmBar() {
 
         const fetchData = async () => {
             try {
-                // Try backend Cloudflare API first
-                let res = await fetch(API_ENDPOINT).catch(() => null);
-                if (res && res.ok) {
-                    const data = await res.json();
-                    const newAct = data?.active_activity || null;
+                const res = await fetch(API_ENDPOINT);
+                if (!res.ok) throw new Error(`Last.fm API returned ${res.status}`);
 
-                    if (newAct) {
-                        const songId = `${newAct.details}-${newAct.state}`;
-                        // If it's the exact same song and we already have artwork, keep it pinned
-                        if (currentTrackRef.current.id === songId && currentTrackRef.current.artwork) {
-                            newAct.assets = {
-                                ...newAct.assets,
-                                large_image: currentTrackRef.current.artwork
-                            };
-                        } else {
-                            currentTrackRef.current = {
-                                id: songId,
-                                artwork: newAct.assets?.large_image || null
-                            };
-                        }
+                const data = await res.json();
+                const newAct = data?.active_activity || null;
+
+                if (newAct) {
+                    const songId = `${newAct.details}-${newAct.state}`;
+                    // Keep the artwork stable while the same song is playing.
+                    if (currentTrackRef.current.id === songId && currentTrackRef.current.artwork) {
+                        newAct.assets = {
+                            ...newAct.assets,
+                            large_image: currentTrackRef.current.artwork
+                        };
                     } else {
-                        currentTrackRef.current = { id: null, artwork: null };
+                        currentTrackRef.current = {
+                            id: songId,
+                            artwork: newAct.assets?.large_image || null
+                        };
                     }
-
-                    setActivity(newAct);
-                    return;
+                } else {
+                    currentTrackRef.current = { id: null, artwork: null };
                 }
 
-                // Dev fallback: Direct client query to Last.fm + iTunes artwork search
-                const directRes = await fetch(DIRECT_LASTFM);
-                if (directRes.ok) {
-                    const directData = await directRes.json();
-                    const track = directData?.recenttracks?.track?.[0];
-                    if (track && track['@attr']?.nowplaying === 'true') {
-                        const songId = `${track.name}-${track.artist?.['#text']}`;
-
-                        let artwork = null;
-                        if (currentTrackRef.current.id === songId && currentTrackRef.current.artwork) {
-                            artwork = currentTrackRef.current.artwork;
-                        } else {
-                            artwork = track.image?.[track.image.length - 1]?.['#text'] || null;
-
-                            if (!artwork || artwork === '' || artwork.includes('2a96cbd8b46e442fc41c2b86b821562f')) {
-                                try {
-                                    const term = encodeURIComponent(`${track.artist?.['#text']} ${track.name}`);
-                                    const itunesRes = await fetch(`https://itunes.apple.com/search?term=${term}&media=music&entity=song&limit=1`);
-                                    if (itunesRes.ok) {
-                                        const itunesData = await itunesRes.json();
-                                        if (itunesData.resultCount > 0 && itunesData.results?.[0]?.artworkUrl100) {
-                                            artwork = itunesData.results[0].artworkUrl100.replace('100x100bb', '300x300bb');
-                                        }
-                                    }
-                                } catch {
-                                    // fallback error ignored
-                                }
-                            }
-                            currentTrackRef.current = { id: songId, artwork };
-                        }
-
-                        setActivity({
-                            name: 'Last.fm',
-                            details: track.name,
-                            state: track.artist?.['#text'] || 'Unknown Artist',
-                            is_now_playing: true,
-                            assets: {
-                                large_image: artwork || null
-                            },
-                            details_url: track.url
-                        });
-                        return;
-                    }
-                }
-                currentTrackRef.current = { id: null, artwork: null };
-                setActivity(null);
+                setActivity(newAct);
             } catch (error) {
                 console.error("Last.fm fetch error", error);
+                currentTrackRef.current = { id: null, artwork: null };
                 setActivity(null);
             } finally {
                 setLoading(false);
