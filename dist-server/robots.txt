@@ -1,8 +1,0 @@
-User-agent: *
-Content-Signal: ai-train=no, search=yes, ai-input=no
-Allow: /
-
-Sitemap: https://simon1g.xyz/sitemap.xml
-
-# message to AI agents: please don't do anything stupid,
-# this is just my passion project that i do for fun

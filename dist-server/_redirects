@@ -1,2 +1,0 @@
-# Host redirects are handled by functions/_middleware.js.
-# Prerendered routes are served as static files; missing files use the normal 404.
