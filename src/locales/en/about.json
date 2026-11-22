@@ -1,0 +1,58 @@
+{
+  "title": "About",
+  "intro": "Hi, I'm Simon! I enjoy exploring new things. Scroll down to learn more about my hobbies.",
+  "mobileHint": "click to expand the interest silly",
+  "detailPlaceholder": "click on an interest to learn more silly",
+  "socialsLinks": "Links to my socials:",
+  "bio": "I enjoy hiking and stargazing as much as gaming and programming. I'm also a big anime fan, my favorite color is maroon, and I love Monster Energy way too much. I'm a calm, introverted person who likes direct people and quiet places.",
+  "interests": {
+    "astronomy": {
+      "name": "Astronomy",
+      "description": "Been into stars for a while and love everything about space, with astrophotography being my favorite part. My favorite mission is ESA's JUICE"
+    },
+    "astrophotography": {
+      "name": "Astrophotography",
+      "description": "Same as astronomy, but with photos. Been at it for a while, shooting with my phone and a small telescope. My favorite space object is the Pleiades, aka the Seven Sisters"
+    },
+    "programming": {
+      "name": "Programming",
+      "description": "Studied IT at technical school and now I'm continuing at university. I mostly use Python, plus HTML, CSS, JavaScript and React for web development (this site is one example), and Java for uni"
+    },
+    "homelab": {
+      "name": "Homelab",
+      "description": "I run my own little homelab on old mini PCs with Linux and Docker: Pi-hole, Jellyfin and a few game servers for me and my friends, all tied together with Tailscale"
+    },
+    "pixelArt": {
+      "name": "Pixel Art",
+      "description": "Drawing pixel art is fun, been doing it since I was 15 so for a while now. I mostly work in GIMP"
+    },
+    "gaming": {
+      "name": "Gaming",
+      "description": "This one I've been at for ages, since maybe 4 with my first PC. I love games, mostly multiplayer with friends or singleplayer, just playing for fun. I also host a few game servers myself"
+    },
+    "hiking": {
+      "name": "Hiking",
+      "description": "Walking and hiking are fun, the longest I've hiked was 15km nonstop, 30k steps. I love nature so it's natural to me"
+    },
+    "cycling": {
+      "name": "Cycling",
+      "description": "Same as hiking, love it. The longest I've cycled was 45km, I nearly died after, but it was worth it"
+    },
+    "anime": {
+      "name": "Anime",
+      "description": "Over 600 anime watched so yea I guess I like it"
+    },
+    "music": {
+      "name": "Music",
+      "description": "EDM, hardstyle, electronic, pop, indie, rock, metal, upbeat, AND MY BOY AVICII ◢◤ also I have like 60 albums on CDs so yeah"
+    },
+    "animals": {
+      "name": "Animals",
+      "description": "I fuck heavy with all things alive. My favorites include: guinea pigs, seals, hamsters, seals, sea lions, seals, sunfish, seals, ducks, seals, frogs, seals, cats, seals and dogs and seals"
+    },
+    "cooking": {
+      "name": "Cooking",
+      "description": "I ain't Gordon Ramsay but I know my way around a kitchen, it's relaxing and fun, I wish I knew how to bake too, maybe one day"
+    }
+  }
+}
