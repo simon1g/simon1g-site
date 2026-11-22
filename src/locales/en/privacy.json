@@ -1,0 +1,174 @@
+{
+  "title": "Privacy Policy",
+  "lastUpdated": "Last Updated",
+  "section1": "1. Introduction",
+  "section1_text1": "This policy explains how Simon, who is responsible for this Site, and third-party services process personal data when you visit simon1g.xyz.",
+  "section1_text2": "The Site is a personal portfolio and blog hosted on Cloudflare Pages. Cloudflare Web Analytics provides me with aggregate visit statistics, and I do not operate other analytics tools. Cloudflare also processes visitor data as the hosting provider. Direct third-party requests described below may disclose connection data to those providers.",
+  "dataController": "Data Controller: Simon (contact: simon@simon1g.xyz)",
+  "section2": "2. Information We Collect",
+  "section2_1": "Automatically Processed Information",
+  "section2_1_text": "Cloudflare, as the hosting provider, processes information associated with requests to the Site, including:",
+  "section2_1_items": [
+    "Your IP address",
+    "Technical and request information, such as requested pages and standard browser request headers",
+    "Request timing and, where provided, referrer information"
+  ],
+  "section2_1_note": "Cloudflare processes this information to provide and protect the Site. See Section 5 for information about Cloudflare and its retention practices.",
+  "section2_3": "Local Storage Data",
+  "section2_3_text": "The Site stores the following preferences in your browser's local storage:",
+  "section2_3_note": "These preferences are stored in your browser's local storage. You can remove them by clearing local storage in your browser settings.",
+  "section2_4": "Third-Party Integrations",
+  "section2_4_1": "Last.fm Integration",
+  "section2_4_1_intro": "The music status shows public activity for the account simon1g. The browser requests this data from the Site's /api/lastfm endpoint. The Cloudflare Function requests the account's activity from Last.fm and may query Apple/iTunes for missing artwork. I do not send visitor listening activity or message content to these services. Cloudflare caches the API response for up to 15 seconds.",
+  "section2_4_1_items": [],
+  "section2_4_1_privacy": "For more information about Last.fm's data practices, please visit their privacy policy: https://www.last.fm/about/privacy",
+  "section2_4_2": "NGL Contact Form",
+  "section2_4_2_text": "The /send-message page embeds NGL at ngl.link in an iframe that loads automatically. The connection to NGL happens as soon as /send-message loads, before any interaction. Visitors who do not want NGL to receive their data should not open that page. Messages are submitted to NGL, not to my server. NGL receives the message and, directly from your browser, your IP address and browser/device data. NGL Labs LLC is part of the Mode Mobile, Inc. family. NGL processes this data under its own privacy policy and legal bases; I do not control that processing, retention, or storage location. NGL says it does not store the sender's name or social media handle, but may reveal approximate location and device details to NGL Pro subscribers. I do not have NGL Pro and cannot see those details. I receive the message text and an indicator in NGL's own app showing whether someone is currently viewing the send form; that built-in indicator does not identify the person. NGL says it uses Hive Moderation's AI to moderate messages. I keep a message only as long as needed to read and reply; NGL's retention is governed by its policy. The form is not intended for people under 18. Do not include sensitive personal data. NGL's privacy contact is legal@modemobile.com.",
+  "section2_4_2_url": "https://ngl.link/files/ngl-privacy-policy.pdf",
+  "section2_4_2_link": "Read NGL's privacy policy (PDF).",
+  "section2_4_3": "Direct Email",
+  "section2_4_3_text": "If you email simon@simon1g.xyz, I use your email address and message only to read and reply. I keep the email until the issue is resolved, then delete it. I do not share it.",
+  "section3": "3. How We Use Your Information",
+  "section3_text": "I use information processed in connection with the Site for these purposes:",
+  "section3_items": [
+    "Hosting and delivery of the Site and its content",
+    "Security and troubleshooting of the Site",
+    "Reading and replying to messages sent through NGL or direct email",
+    "Displaying the Site owner's public Last.fm activity; visitor listening activity is not sent to music services",
+    "Obtaining aggregate visit statistics and page-load performance measurements through Cloudflare Web Analytics"
+  ],
+  "section3_important": "I use Cloudflare Web Analytics for aggregate visit statistics and do not operate other analytics tools. The NGL iframe automatically loads third-party tracking and advertising-related resources, described in Sections 4 and 5.",
+  "section3_not_items": [],
+  "section4": "4. Cookies and Tracking",
+  "section4_intro": "The Site's own code stores preferences in local storage and does not set application cookies. Cloudflare Web Analytics is described in Section 5.",
+  "section4_items": [
+    "Cloudflare Bot Fight Mode is enabled. Cloudflare documents that Bot Fight Mode sets the __cf_bm cookie.",
+    "Cloudflare AI Labyrinth and custom WAF/bot rules are also enabled. A Cloudflare challenge may set cf_clearance and related challenge cookies; whether that happens depends on the request and security rules. A browser test on 30 October 2026 did not show script-readable cookies.",
+    "The NGL iframe stores a deviceId value in ngl.link local storage and requests NGL's /api/fingerprint/web endpoint. NGL's policy describes cookies, local storage, pixels, device fingerprinting, Smart Recognition, and Rokt advertising. A browser test on 30 October 2026 recorded requests to tracking- and advertising-related resources; see Section 5 for the domains."
+  ],
+  "section4_note": "A browser test on 30 October 2026 did not show script-readable cookies in the NGL frame. This does not rule out HTTP-only or conditionally set cookies. The NGL iframe loads automatically, so its requests occur when /send-message loads.",
+  "section5": "5. Third-Party Service Providers",
+  "section5_1": "Cloudflare Pages",
+  "section5_1_text": "Cloudflare Pages hosts the Site and processes IP addresses, request information, and security-related data. The Site also loads Cloudflare's Web Analytics beacon from static.cloudflareinsights.com. Cloudflare documents that Web Analytics collects page-load performance measurements and reports dimensions including country, page path, referring site, device type, browser, and operating system. These reports provide me with aggregate visit statistics.",
+  "section5_1_items": [],
+  "section5_1_link": "Cloudflare privacy and data retention information",
+  "section5_1_url": "https://www.cloudflare.com/privacypolicy/#11-data-retention",
+  "section5_2": "Last.fm Activity API",
+  "section5_2_text": "The browser requests the same-origin /api/lastfm endpoint, which runs as a Cloudflare Function and requests the Site owner's current track from ws.audioscrobbler.com; it may query itunes.apple.com for missing artwork. The browser does not request Last.fm or iTunes directly. The endpoint response is cached for up to 15 seconds.",
+  "section5_2_items": [],
+  "section5_2_note": "This service is subject to Cloudflare's terms and privacy policies.",
+  "section5_3": "Other Third Parties",
+  "section5_3_text": "The /games page is a static list and stores nothing. Its links and the Site's social links open external websites only when clicked. Destinations include minecraft.net, store.steampowered.com, hsr.hoyoverse.com, nintendo.com, twitter.com, youtube.com, instagram.com, soundcloud.com, reddit.com, steamcommunity.com, last.fm, and tenor.com. Those sites may receive connection data when you follow a link; their own privacy policies apply.",
+  "section5_4": "NGL Embedded Resources",
+  "section5_4_text": "The NGL iframe connects to NGL as soon as /send-message loads, before any interaction. A browser test on 30 October 2026 identified its Smart Recognition script, a Google tag/analytics script, Mixpanel, a fingerprint endpoint, and Rokt advertising resources. During that test, the frame requested resources from the following domains. Some requests did not complete in the browser environment. NGL may change its behavior at any time. NGL processes data under its own privacy policy and legal bases; that policy governs its processing, which I do not control:",
+  "section5_4_items": [
+    "ngl.link, including its pageview, ads-config, and fingerprint endpoints",
+    "ajax.googleapis.com, www.gstatic.com, and firebase.googleapis.com",
+    "firebasestorage.googleapis.com",
+    "cdn.simplelocalize.io and js.sentry-cdn.com",
+    "cdn.mxpnl.com and www.googletagmanager.com",
+    "apps.rokt-api.com",
+    "nglshare.sng.link (an outbound referral link displayed inside the NGL frame, followed only if clicked)"
+  ],
+  "section6": "6. Your Privacy Rights",
+  "section6_1": "European Union (GDPR)",
+  "section6_1_text": "If the GDPR applies to the processing of your personal data, you have the following rights regardless of where you live:",
+  "section6_1_items": [
+    "Right of Access: You can request what personal data we hold about you",
+    "Right to Rectification: You can request corrections to inaccurate data",
+    "Right to Erasure: You can request deletion of your data (within legal limits)",
+    "Right to Restrict Processing: You can request limitations on how we use your data",
+    "Right to Data Portability: You can request your data in a portable format",
+    "Right to Object: You can object to certain types of processing"
+  ],
+  "section6_1_contact": "To exercise these rights, contact me using the information in Section 12.",
+  "section6_1_complaint": "You may lodge a complaint with the data protection authority in your country if you believe your rights have been infringed.",
+  "section6_1_puodo": "In Poland, you may contact the President of the Personal Data Protection Office (UODO) at https://uodo.gov.pl.",
+  "section6_2": "United Kingdom (UK GDPR)",
+  "section6_2_text": "If you are in the United Kingdom, you have similar rights under the UK GDPR and Data Protection Act 2018.",
+  "section6_2_items": [],
+  "section6_2_contact": "To exercise these rights, contact me using the information in Section 12 or contact the Information Commissioner's Office (ICO).",
+  "section6_3": "All Users",
+  "section6_3_items": [
+    "Clear local storage in your browser to remove the Site's saved preferences.",
+    "NGL's local storage is separate and controlled by ngl.link.",
+    "Third-party services have their own privacy choices and policies."
+  ],
+  "section7": "7. Data Security",
+  "section7_text": "Connections to the Site use HTTPS/TLS, and Cloudflare provides hosting and security services. No method of internet transmission is completely secure.",
+  "section7_items": [],
+  "section7_note": "Cloudflare's and NGL's security practices are described in their own policies.",
+  "section8": "8. Data Retention",
+  "section8_text": "Retention depends on the data and the service processing it:",
+  "section9": "9. Children's Privacy",
+  "section9_text": "The Site, other than the contact form, is intended for people aged 16 and over. The NGL contact form is intended for people aged 18 and over. I do not knowingly collect information from children under 16 through the Site.",
+  "section10": "10. International Data Transfers",
+  "section10_text": "For hosting, Cloudflare transfers rely on safeguards including its Standard Contractual Clauses and the EU-U.S. Data Privacy Framework, not on visitor consent. NGL states that its servers are in the United States and its policy describes adequacy decisions, standard contractual clauses, or consent as transfer mechanisms. This does not mean that you have consented to NGL's processing. I make no additional claim about NGL's transfer safeguards. See Section 5 for the providers' own policies.",
+  "section11": "11. Changes to This Privacy Policy",
+  "section11_text": "This policy may be updated to reflect changes in the Site, services, or legal requirements. The date at the top shows when it was last updated. It describes processing on the Site and by the third-party services identified above; it does not require your agreement.",
+  "section12": "12. Contact Us",
+  "section12_text": "For questions about this policy or to exercise your rights regarding processing for which I am responsible, contact:",
+  "section12_controller": "Data Controller: Simon",
+  "section12_email": "Email: simon@simon1g.xyz",
+  "section12_response": "For NGL's processing, contact NGL at legal@modemobile.com.",
+  "section13": "13. Legal Basis for Processing",
+  "section13_1": "European Union (GDPR)",
+  "section13_1_text": "Under GDPR, Simon processes data for Site operation and security on the basis of legitimate interests. When you contact me, I process your message to respond to your request, based on steps taken at your request. NGL processes data under its own privacy policy and legal bases; I do not control that processing. See Section 6 for information about complaints and the UODO.",
+  "section13_1_items": [],
+  "section13_2": "United Kingdom (UK GDPR)",
+  "section13_2_text": "For people in the United Kingdom, the processing purposes and bases are as described above, subject to the UK GDPR. You may contact the Information Commissioner's Office (ICO).",
+  "section13_3": "Messages and Email",
+  "section13_3_text": "For messages and direct email, the legal basis is legitimate interest in reading and replying, and steps taken at your request where applicable. This retention statement applies only to direct email: it is deleted once the issue is resolved. NGL's retention of messages is governed by NGL's policy.",
+  "section13_3_items": [],
+  "footer_copyright": "© 2026 simon1g. All rights reserved.",
+  "table_data": [
+    {
+      "headers": [
+        "Data Type",
+        "Purpose",
+        "Storage Location"
+      ],
+      "rows": [
+        [
+          "Theme Preference",
+          "Remember if you prefer dark or light mode",
+          "Your Browser (Local Storage)"
+        ],
+        [
+          "Sound Settings",
+          "Remember if you have audio effects enabled/disabled",
+          "Your Browser (Local Storage)"
+        ],
+        [
+          "Language Setting",
+          "Saved by i18next to remember your preferred language translation",
+          "Your Browser (Local Storage)"
+        ]
+      ]
+    },
+    {
+      "headers": [
+        "Data Type",
+        "Retention Period"
+      ],
+      "rows": [
+        [
+          "Cloudflare request and security logs",
+          "See Cloudflare's privacy policy, Data retention section"
+        ],
+        [
+          "Last.fm activity response cache",
+          "Up to 15 seconds (Cloudflare cache)"
+        ],
+        [
+          "Local Storage Preferences",
+          "Until you clear browser storage manually"
+        ],
+        [
+          "Direct email",
+          "Until the issue is resolved, then deleted"
+        ]
+      ]
+    }
+  ]
+}
