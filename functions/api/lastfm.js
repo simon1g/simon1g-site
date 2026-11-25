@@ -1,5 +1,12 @@
-const LASTFM_USER = "simon1g";
-const isPlaceholder = (url) => url && url.includes("2a96cbd8b46e442fc41c2b86b821562f");
+// "Now listening" endpoint, backed by ListenBrainz (public API, no key needed).
+// Filename kept as lastfm.js so the frontend still calls /api/lastfm unchanged.
+const LB_USER = "simon1g"; // <-- your ListenBrainz username (change if it differs)
+
+// Cover art: Cover Art Archive if the listen carries a release MBID, otherwise iTunes
+function artworkFromCAA(info) {
+    const mbid = info?.release_mbid;
+    return mbid ? `https://coverartarchive.org/release/${mbid}/front-500` : null;
+}
 
 // Fallback: Search iTunes/Apple Music for official high-res covers
 async function fetchArtworkITunes(artist, track) {
@@ -28,7 +35,7 @@ function jsonResponse(data) {
     });
 }
 
-export async function onRequest({ request, env, waitUntil }) {
+export async function onRequest({ request, waitUntil }) {
     try {
         if (request.method === "OPTIONS") {
             return new Response(null, {
@@ -44,12 +51,6 @@ export async function onRequest({ request, env, waitUntil }) {
             return new Response("Method not allowed", { status: 405 });
         }
 
-        const apiKey = env.LASTFM_API_KEY;
-        if (!apiKey) {
-            console.error("LASTFM_API_KEY is not set");
-            return jsonResponse({ active_activity: null });
-        }
-
         // Cache by path only, so adding ?random=123 can't bypass it
         const cache = caches.default;
         const cacheKey = new Request(new URL(request.url).origin + "/api/lastfm");
@@ -59,57 +60,48 @@ export async function onRequest({ request, env, waitUntil }) {
         let payload = { active_activity: null };
 
         try {
-            const lastFmRes = await fetch(
-                `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${apiKey}&format=json&limit=1`
+            const lbRes = await fetch(
+                `https://api.listenbrainz.org/1/user/${encodeURIComponent(LB_USER)}/playing-now`
             );
 
-            if (lastFmRes.ok) {
-                const lastFmData = await lastFmRes.json();
-                const latestTrack = lastFmData.recenttracks?.track?.[0];
+            if (lbRes.ok) {
+                const lbData = await lbRes.json();
+                const listen = lbData.payload?.listens?.[0];
+                const meta = listen?.track_metadata;
 
-                if (latestTrack && latestTrack['@attr']?.nowplaying === "true") {
-                    const artistName = latestTrack.artist?.['#text'] || "Unknown Artist";
-                    const trackName = latestTrack.name;
+                if (listen && meta?.track_name) {
+                    const artistName = meta.artist_name || "Unknown Artist";
+                    const trackName = meta.track_name;
+                    const info = meta.additional_info;
 
-                    // 1. Last.fm track image
-                    let artwork = latestTrack.image?.[latestTrack.image.length - 1]?.['#text'];
+                    // 1. Cover Art Archive (if the listen has a release MBID)
+                    let artwork = artworkFromCAA(info);
 
-                    // 2. iTunes / Apple Music (Official releases)
-                    if (!artwork || artwork === "" || isPlaceholder(artwork)) {
+                    // 2. iTunes / Apple Music
+                    if (!artwork) {
                         artwork = await fetchArtworkITunes(artistName, trackName);
                     }
 
-                    // 3. Fallback to Last.fm Artist Artwork
-                    if (!artwork || artwork === "" || isPlaceholder(artwork)) {
-                        try {
-                            const artistRes = await fetch(
-                                `https://ws.audioscrobbler.com/2.0/?method=artist.getinfo&artist=${encodeURIComponent(artistName)}&api_key=${apiKey}&format=json`
-                            );
-                            if (artistRes.ok) {
-                                const artistData = await artistRes.json();
-                                artwork = artistData.artist?.image?.[artistData.artist.image.length - 1]?.['#text'];
-                            }
-                        } catch {
-                            // ignore fallback error
-                        }
-                    }
+                    const detailsUrl = info?.recording_mbid
+                        ? `https://musicbrainz.org/recording/${info.recording_mbid}`
+                        : `https://listenbrainz.org/user/${encodeURIComponent(LB_USER)}/`;
 
                     payload = {
                         active_activity: {
-                            name: "Last.fm",
+                            name: "ListenBrainz",
                             details: trackName,
                             state: artistName,
                             is_now_playing: true,
                             assets: {
-                                large_image: artwork && artwork !== "" && !isPlaceholder(artwork) ? artwork : null
+                                large_image: artwork || null
                             },
-                            details_url: latestTrack.url
+                            details_url: detailsUrl
                         }
                     };
                 }
             }
         } catch (error) {
-            console.error("Last.fm fetch error", error);
+            console.error("ListenBrainz fetch error", error);
         }
 
         const response = jsonResponse(payload);
