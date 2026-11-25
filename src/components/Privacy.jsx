@@ -105,7 +105,12 @@ const Privacy = () => {
                                 <li key={idx}>{item}</li>
                             ))}
                     </ul>
-                    <p>{privacy.section2_4_1_privacy}</p>
+                    <p>
+                        {privacy.section2_4_1_privacy}{' '}
+                        <a href={privacy.section2_4_1_privacy_url} target="_blank" rel="noopener noreferrer">
+                            {privacy.section2_4_1_privacy_link}
+                        </a>
+                    </p>
 
                     <h4>{privacy.section2_4_2}</h4>
                     <p>{privacy.section2_4_2_text}</p>
