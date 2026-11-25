@@ -134,9 +134,9 @@ export default function About() {
                     <SteamIcon size={24} />
                     <span>Steam</span>
                 </a>
-                <a href="https://www.last.fm/user/simon1g" target="_blank" rel="noopener noreferrer" className="about-social-link lastfm" onMouseEnter={playHover} onClick={playClick}>
+                <a href="https://listenbrainz.org/user/simon1g/" target="_blank" rel="noopener noreferrer" className="about-social-link listenbrainz" onMouseEnter={playHover} onClick={playClick}>
                     <AudioWaveform size={24} />
-                    <span>Last.fm</span>
+                    <span>ListenBrainz</span>
                 </a>
             </div>
             <div className="glass-card about-card bio">

@@ -41,15 +41,15 @@ Te dane są przechowywane wyłącznie na Twoim urządzeniu i nigdy nie są przes
 
 ### 1.4 Integracje stron trzecich
 
-#### 1.4.1 Integracja Last.fm
+#### 1.4.1 Integracja ListenBrainz
 
 **WAŻNE: Dane odwiedzających NIGDY nie są zbierane dla tej funkcjonalności.**
 
-Strona wyświetla publiczny status muzyczny właściciela konta Last.fm. Endpoint `/api/lastfm` pobiera aktualny utwór i wykonawcę właściciela z Last.fm. Jeśli Last.fm nie udostępnia odpowiedniej okładki, endpoint może wysłać do Apple/iTunes nazwę utworu i wykonawcy, aby znaleźć okładkę. Cloudflare buforuje odpowiedź do 15 sekund. Aktywność słuchania ani dane osobowe odwiedzających nie są wysyłane do Last.fm ani Apple/iTunes.
+Strona wyświetla publiczny status muzyczny właściciela konta ListenBrainz. Endpoint `/api/listenbrainz` pobiera aktualny utwór i wykonawcę właściciela z ListenBrainz. Endpoint wyszukuje okładkę w Apple/iTunes i Cover Art Archive. Cloudflare buforuje odpowiedź do 15 sekund. Aktywność słuchania ani dane osobowe odwiedzających nie są wysyłane do ListenBrainz, Apple/iTunes ani Cover Art Archive.
 
-Jeśli odwiedzisz tę Stronę, Twoja aktywność nigdy nie jest śledzona, rejestrowana ani wysyłana do Last.fm ani żadnej innej usługi trzeciej dla tego widgetu.
+Jeśli odwiedzisz tę Stronę, Twoja aktywność nigdy nie jest śledzona, rejestrowana ani wysyłana do ListenBrainz ani żadnej innej usługi trzeciej dla tego widgetu.
 
-Więcej informacji o praktykach Last.fm dotyczących danych można znaleźć na stronie: https://www.last.fm/about/privacy
+Więcej informacji o praktykach ListenBrainz dotyczących danych można znaleźć na stronie: https://listenbrainz.org/privacy/
 
 ## 2. Jak wykorzystujemy Twoje informacje
 
@@ -59,7 +59,7 @@ Wykorzystujemy zebrane informacje do następujących celów:
 - **Bezpieczeństwo:** Ochrona przed oszustwami, nadużyciami i nieautoryzowanym dostępem
 - **Utrzymanie Strony:** Rozwiązywanie problemów technicznych i utrzymanie funkcjonalności Strony
 - **Prawnie uzasadniony interes:** Zrozumienie wzorców użytkowania Strony i doskonalenie doświadczenia użytkownika
-- **Funkcja opcjonalna:** Status muzyczny wyświetla publicznie dostępną aktywność właściciela z Last.fm; aktywność słuchania odwiedzających nie jest wysyłana do usług muzycznych
+- **Funkcja opcjonalna:** Status muzyczny wyświetla publicznie dostępną aktywność właściciela z ListenBrainz; aktywność słuchania odwiedzających nie jest wysyłana do usług muzycznych
 
 **Ważne:** Nie wykorzystujemy Twoich informacji do:
 
@@ -67,7 +67,7 @@ Wykorzystujemy zebrane informacje do następujących celów:
 - Śledzenia przez strony trzecie
 - Sprzedaży lub udostępniania Twoich danych
 - Profilowania lub analizy behawioralnej
-- Monitorowania lub śledzenia aktywności odwiedzających poprzez Last.fm
+- Monitorowania lub śledzenia aktywności odwiedzających poprzez ListenBrainz
 
 ## 3. Pliki cookies i śledzenie
 
@@ -92,9 +92,9 @@ Strona jest hostowana na Cloudflare Pages, co oznacza:
 
 Szczegóły dotyczące praktyk Cloudflare w zakresie danych można znaleźć na stronie: https://www.cloudflare.com/privacypolicy/
 
-### 4.2 API aktywności Last.fm
+### 4.2 API aktywności ListenBrainz
 
-Endpoint `/api/lastfm` działa jako Cloudflare Function. Pobiera aktualny utwór właściciela Strony z Last.fm i może wysłać nazwę utworu oraz wykonawcy do Apple/iTunes, aby znaleźć brakującą okładkę. Cloudflare buforuje odpowiedź do 15 sekund. Endpoint nie wysyła aktywności słuchania ani danych osobowych odwiedzających do tych usług. Obsługa metadanych żądania przez Cloudflare została opisana w jego polityce prywatności.
+Endpoint `/api/listenbrainz` działa jako Cloudflare Function. Pobiera aktualny utwór właściciela Strony z ListenBrainz i wyszukuje okładkę w Apple/iTunes oraz Cover Art Archive. Cloudflare buforuje odpowiedź do 15 sekund. Endpoint nie wysyła aktywności słuchania ani danych osobowych odwiedzających do tych usług. Obsługa metadanych żądania przez Cloudflare została opisana w jego polityce prywatności.
 
 ### 4.3 Inne strony trzecie
 
@@ -131,7 +131,7 @@ Aby skorzystać z któregokolwiek z tych uprawnień, skontaktuj się z nami, kor
 - **Wyczyść pamięć przeglądarki:** Możesz wyczyścić dane local storage w dowolnym momencie za pośrednictwem ustawień przeglądarki
 - **Wyłącz skrypty:** Możesz wyłączyć JavaScript, aby zapobiec działaniu niektórych funkcji
 - **Nie śledzić:** Możesz ustawić preferencję przeglądarki "Nie śledzić" (chociaż ta Strona nie śledzi)
-- **Rezygnacja ze statusu muzycznego:** Możesz wyłączyć JavaScript lub zablokować żądania do `/api/lastfm`
+- **Rezygnacja ze statusu muzycznego:** Możesz wyłączyć JavaScript lub zablokować żądania do `/api/listenbrainz`
 
 ## 6. Bezpieczeństwo danych
 
@@ -139,7 +139,7 @@ Wdrażamy branżowe standardy bezpieczeństwa w celu ochrony Twoich informacji:
 
 - Wszystkie komunikaty są szyfrowane w tranzycie za pomocą HTTPS/TLS
 - Cloudflare zapewnia ochronę przed atakami DDoS i usługi bezpieczeństwa
-- Odpowiedź o aktywności z Last.fm jest buforowana przez Cloudflare do 15 sekund
+- Odpowiedź o aktywności ListenBrainz jest buforowana przez Cloudflare do 15 sekund
 
 Jednak żadna metoda transmisji przez internet nie jest w 100% bezpieczna. Chociaż dokładamy wszelkich starań, aby chronić Twoje informacje, nie możemy gwarantować absolutnego bezpieczeństwa.
 
@@ -150,7 +150,7 @@ Przechowujemy informacje w następujący sposób:
 | Typ danych | Okres przechowywania |
 |---|---|
 | Dzienniki serwerów Cloudflare | Zgodnie ze standardową polityką przechowywania Cloudflare |
-| Bufor odpowiedzi z Last.fm | Do 15 sekund (bufor Cloudflare) |
+| Bufor odpowiedzi ListenBrainz | Do 15 sekund (bufor Cloudflare) |
 | Preferencje Local Storage | Do czasu wyczyszczenia pamięci przeglądarki |
 | Dane analityczne | Nie są zbierane (nie używana usługa analityki) |
 

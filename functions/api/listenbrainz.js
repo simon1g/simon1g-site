@@ -1,8 +1,7 @@
 // "Now listening" endpoint, backed by ListenBrainz (public API, no key needed).
-// Filename kept as lastfm.js so the frontend still calls /api/lastfm unchanged.
 const LB_USER = "simon1g"; // <-- your ListenBrainz username (change if it differs)
 
-// Cover art: Cover Art Archive if the listen carries a release MBID, otherwise iTunes
+// Cover Art Archive fallback for listens without a matching iTunes result
 function artworkFromCAA(info) {
     const mbid = info?.release_mbid;
     return mbid ? `https://coverartarchive.org/release/${mbid}/front-500` : null;
@@ -53,7 +52,7 @@ export async function onRequest({ request, waitUntil }) {
 
         // Cache by path only, so adding ?random=123 can't bypass it
         const cache = caches.default;
-        const cacheKey = new Request(new URL(request.url).origin + "/api/lastfm");
+        const cacheKey = new Request(new URL(request.url).origin + "/api/listenbrainz");
         const cached = await cache.match(cacheKey);
         if (cached) return cached;
 
@@ -74,13 +73,9 @@ export async function onRequest({ request, waitUntil }) {
                     const trackName = meta.track_name;
                     const info = meta.additional_info;
 
-                    // 1. Cover Art Archive (if the listen has a release MBID)
-                    let artwork = artworkFromCAA(info);
-
-                    // 2. iTunes / Apple Music
-                    if (!artwork) {
-                        artwork = await fetchArtworkITunes(artistName, trackName);
-                    }
+                    // Prefer a directly hosted thumbnail; some CAA release pages have no front cover.
+                    const artwork = await fetchArtworkITunes(artistName, trackName)
+                        || artworkFromCAA(info);
 
                     const detailsUrl = info?.recording_mbid
                         ? `https://musicbrainz.org/recording/${info.recording_mbid}`

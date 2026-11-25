@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import '../styles/navbar.css';
 
 const MOBILE_BREAKPOINT = 768;
-const LASTFM_CHECK = '/api/lastfm';
+const LISTENBRAINZ_CHECK = '/api/listenbrainz';
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
@@ -29,13 +29,13 @@ export default function Navbar() {
     useEffect(() => {
         const fetchStatus = async () => {
             try {
-                const res = await fetch(LASTFM_CHECK);
+                const res = await fetch(LISTENBRAINZ_CHECK);
                 if (res.ok) {
                     const data = await res.json();
                     setIsOnline(data?.active_activity?.is_now_playing === true);
                 }
             } catch (error) {
-                console.error("Last.fm status error", error);
+                console.error("ListenBrainz status error", error);
             }
         };
 

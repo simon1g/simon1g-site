@@ -1,4 +1,4 @@
-.lastfm-container {
+.listenbrainz-container {
     background: var(--glass-bg);
     backdrop-filter: blur(var(--glass-blur));
     -webkit-backdrop-filter: blur(var(--glass-blur));
@@ -13,7 +13,7 @@
     transition: background 0.5s ease, border-color 0.5s ease, backdrop-filter 0.5s ease;
 }
 
-.lastfm-content {
+.listenbrainz-content {
     display: flex;
     align-items: center;
     gap: var(--spacing-md);
@@ -23,7 +23,7 @@
     min-height: 52px;
 }
 
-.lastfm-label {
+.listenbrainz-label {
     font-weight: 600;
     text-transform: uppercase;
     font-size: 0.75rem;
@@ -32,7 +32,7 @@
     flex-shrink: 0;
 }
 
-.lastfm-activity-wrapper {
+.listenbrainz-activity-wrapper {
     display: flex;
     align-items: center;
     gap: calc(var(--spacing-md) - 5px);
@@ -40,7 +40,7 @@
     min-width: 0;
 }
 
-.lastfm-activity {
+.listenbrainz-activity {
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
@@ -49,7 +49,7 @@
     min-width: 0;
 }
 
-.lastfm-activity.is-clickable {
+.listenbrainz-activity.is-clickable {
     text-decoration: none;
     cursor: pointer;
     transition: background-color 0.2s;
@@ -58,11 +58,11 @@
     padding-left: 0;
 }
 
-.lastfm-activity.is-clickable:hover {
+.listenbrainz-activity.is-clickable:hover {
     background-color: rgba(255, 255, 255, 0.05);
 }
 
-.lastfm-icon {
+.listenbrainz-icon {
     height: 52px;
     width: 52px;
     border-radius: 0;
@@ -70,7 +70,7 @@
     flex-shrink: 0;
 }
 
-.lastfm-icon-placeholder-wrapper {
+.listenbrainz-icon-placeholder-wrapper {
     height: 52px;
     width: 52px;
     display: flex;
@@ -79,12 +79,12 @@
     flex-shrink: 0;
 }
 
-.lastfm-icon-placeholder {
+.listenbrainz-icon-placeholder {
     color: var(--text-secondary);
     opacity: 0.8;
 }
 
-.lastfm-details {
+.listenbrainz-details {
     display: flex;
     flex-direction: column;
     line-height: 1.2;
@@ -93,7 +93,7 @@
     flex: 1;
 }
 
-.lastfm-name {
+.listenbrainz-name {
     font-weight: 600;
     color: var(--text-color);
     white-space: nowrap;
@@ -101,7 +101,7 @@
     text-overflow: ellipsis;
 }
 
-.lastfm-state {
+.listenbrainz-state {
     font-size: 0.8rem;
     color: var(--text-secondary);
     white-space: nowrap;
@@ -109,7 +109,7 @@
     text-overflow: ellipsis;
 }
 
-.lastfm-platform {
+.listenbrainz-platform {
     font-weight: 600;
     text-transform: uppercase;
     font-size: 0.75rem;
@@ -119,7 +119,7 @@
     white-space: nowrap;
 }
 
-.lastfm-offline {
+.listenbrainz-offline {
     font-style: italic;
     color: var(--text-secondary);
     display: flex;
@@ -129,29 +129,29 @@
 
 /* Mobile layout - stack vertically and hide platform */
 @media (max-width: 640px) {
-    .lastfm-content {
+    .listenbrainz-content {
         flex-direction: column;
         align-items: flex-start;
         gap: var(--spacing-sm);
         padding-top: 5px;
     }
 
-    .lastfm-label {
+    .listenbrainz-label {
         order: -1;
     }
 
-    .lastfm-activity-wrapper {
+    .listenbrainz-activity-wrapper {
         width: 100%;
     }
 
-    .lastfm-platform {
+    .listenbrainz-platform {
         display: none;
     }
 }
 
 /* Extra small screens - reduce padding */
 @media (max-width: 480px) {
-    .lastfm-content {
+    .listenbrainz-content {
         padding-top: 5px;
     }
 }

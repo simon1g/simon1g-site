@@ -18,10 +18,10 @@
   "section2_3_text": "The Site stores the following preferences in your browser's local storage:",
   "section2_3_note": "These preferences are stored in your browser's local storage. You can remove them by clearing local storage in your browser settings.",
   "section2_4": "Third-Party Integrations",
-  "section2_4_1": "Last.fm Integration",
-  "section2_4_1_intro": "The music status shows public activity for the account simon1g. The browser requests this data from the Site's /api/lastfm endpoint. The Cloudflare Function requests the account's activity from Last.fm and may query Apple/iTunes for missing artwork. I do not send visitor listening activity or message content to these services. Cloudflare caches the API response for up to 15 seconds.",
+  "section2_4_1": "ListenBrainz Integration",
+  "section2_4_1_intro": "The music status shows public activity for the account simon1g. The browser requests this data from the Site's /api/listenbrainz endpoint. The Cloudflare Function requests the account's activity from ListenBrainz and looks up artwork using Apple/iTunes or the Cover Art Archive. I do not send visitor listening activity or message content to these services. Cloudflare caches the API response for up to 15 seconds.",
   "section2_4_1_items": [],
-  "section2_4_1_privacy": "For more information about Last.fm's data practices, please visit their privacy policy: https://www.last.fm/about/privacy",
+  "section2_4_1_privacy": "For more information about ListenBrainz's data practices, please visit: https://listenbrainz.org/terms-of-service/",
   "section2_4_2": "NGL Contact Form",
   "section2_4_2_text": "The /send-message page embeds NGL at ngl.link in an iframe that loads automatically. The connection to NGL happens as soon as /send-message loads, before any interaction. Visitors who do not want NGL to receive their data should not open that page. Messages are submitted to NGL, not to my server. NGL receives the message and, directly from your browser, your IP address and browser/device data. NGL Labs LLC is part of the Mode Mobile, Inc. family. NGL processes this data under its own privacy policy and legal bases; I do not control that processing, retention, or storage location. NGL says it does not store the sender's name or social media handle, but may reveal approximate location and device details to NGL Pro subscribers. I do not have NGL Pro and cannot see those details. I receive the message text and an indicator in NGL's own app showing whether someone is currently viewing the send form; that built-in indicator does not identify the person. NGL says it uses Hive Moderation's AI to moderate messages. I keep a message only as long as needed to read and reply; NGL's retention is governed by its policy. The form is not intended for people under 18. Do not include sensitive personal data. NGL's privacy contact is legal@modemobile.com.",
   "section2_4_2_url": "https://ngl.link/files/ngl-privacy-policy.pdf",
@@ -34,7 +34,7 @@
     "Hosting and delivery of the Site and its content",
     "Security and troubleshooting of the Site",
     "Reading and replying to messages sent through NGL or direct email",
-    "Displaying the Site owner's public Last.fm activity; visitor listening activity is not sent to music services",
+    "Displaying the Site owner's public ListenBrainz activity; visitor listening activity is not sent to music services",
     "Obtaining aggregate visit statistics and page-load performance measurements through Cloudflare Web Analytics"
   ],
   "section3_important": "I use Cloudflare Web Analytics for aggregate visit statistics and do not operate other analytics tools. The NGL iframe automatically loads third-party tracking and advertising-related resources, described in Sections 4 and 5.",
@@ -53,12 +53,12 @@
   "section5_1_items": [],
   "section5_1_link": "Cloudflare privacy and data retention information",
   "section5_1_url": "https://www.cloudflare.com/privacypolicy/#11-data-retention",
-  "section5_2": "Last.fm Activity API",
-  "section5_2_text": "The browser requests the same-origin /api/lastfm endpoint, which runs as a Cloudflare Function and requests the Site owner's current track from ws.audioscrobbler.com; it may query itunes.apple.com for missing artwork. The browser does not request Last.fm or iTunes directly. The endpoint response is cached for up to 15 seconds.",
+  "section5_2": "ListenBrainz Activity API",
+  "section5_2_text": "The browser requests the same-origin /api/listenbrainz endpoint, which runs as a Cloudflare Function and requests the Site owner's current track from api.listenbrainz.org; it looks up artwork using itunes.apple.com or coverartarchive.org. The browser does not request these services directly. The endpoint response is cached for up to 15 seconds.",
   "section5_2_items": [],
   "section5_2_note": "This service is subject to Cloudflare's terms and privacy policies.",
   "section5_3": "Other Third Parties",
-  "section5_3_text": "The /games page is a static list and stores nothing. Its links and the Site's social links open external websites only when clicked. Destinations include minecraft.net, store.steampowered.com, hsr.hoyoverse.com, nintendo.com, twitter.com, youtube.com, instagram.com, soundcloud.com, reddit.com, steamcommunity.com, last.fm, and tenor.com. Those sites may receive connection data when you follow a link; their own privacy policies apply.",
+  "section5_3_text": "The /games page is a static list and stores nothing. Its links and the Site's social links open external websites only when clicked. Destinations include minecraft.net, store.steampowered.com, hsr.hoyoverse.com, nintendo.com, twitter.com, youtube.com, instagram.com, soundcloud.com, reddit.com, steamcommunity.com, listenbrainz.org, and tenor.com. Those sites may receive connection data when you follow a link; their own privacy policies apply.",
   "section5_4": "NGL Embedded Resources",
   "section5_4_text": "The NGL iframe connects to NGL as soon as /send-message loads, before any interaction. A browser test on 30 October 2026 identified its Smart Recognition script, a Google tag/analytics script, Mixpanel, a fingerprint endpoint, and Rokt advertising resources. During that test, the frame requested resources from the following domains. Some requests did not complete in the browser environment. NGL may change its behavior at any time. NGL processes data under its own privacy policy and legal bases; that policy governs its processing, which I do not control:",
   "section5_4_items": [
@@ -157,7 +157,7 @@
           "See Cloudflare's privacy policy, Data retention section"
         ],
         [
-          "Last.fm activity response cache",
+          "ListenBrainz activity response cache",
           "Up to 15 seconds (Cloudflare cache)"
         ],
         [

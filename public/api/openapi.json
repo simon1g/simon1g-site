@@ -11,14 +11,14 @@
     }
   ],
   "paths": {
-    "/api/lastfm": {
+    "/api/listenbrainz": {
       "get": {
-        "operationId": "getLastFmActivity",
-        "summary": "Get current Last.fm activity",
+        "operationId": "getListenBrainzActivity",
+        "summary": "Get current ListenBrainz activity",
         "description": "Returns the user's currently playing track, or null when no track is playing or activity is unavailable.",
         "responses": {
           "200": {
-            "description": "Current Last.fm activity (or no active activity).",
+            "description": "Current ListenBrainz activity (or no active activity).",
             "content": {
               "application/json": {
                 "schema": {
@@ -32,7 +32,7 @@
                           "type": "object",
                           "required": ["name", "details", "state", "is_now_playing", "assets", "details_url"],
                           "properties": {
-                            "name": { "type": "string", "example": "Last.fm" },
+                            "name": { "type": "string", "example": "ListenBrainz" },
                             "details": { "type": "string", "description": "Track title." },
                             "state": { "type": "string", "description": "Artist name." },
                             "is_now_playing": { "type": "boolean", "const": true },

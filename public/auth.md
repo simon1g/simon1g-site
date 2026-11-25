@@ -10,7 +10,7 @@ Agent registration and credential provisioning are not supported. There is no re
 
 ## Supported access
 
-`GET https://simon1g.xyz/api/lastfm` returns the account's currently playing Last.fm track, or `null` when no activity is available. The endpoint is read-only and requires no authentication.
+`GET https://simon1g.xyz/api/listenbrainz` returns the account's currently playing ListenBrainz track, or `null` when no activity is available. The endpoint is read-only and requires no authentication.
 
 Supported API method: `GET`.
 

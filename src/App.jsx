@@ -2,7 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Navbar from './components/Navbar';
-import LastFmBar from './components/LastFmBar';
+import ListenBrainzBar from './components/ListenBrainzBar';
 import Background from './components/Background';
 import FooterMessage from './components/FooterMessage';
 
@@ -30,7 +30,7 @@ function App() {
     <>
       <Background />
       <Navbar />
-      <LastFmBar />
+      <ListenBrainzBar />
       <main style={{ minHeight: 'calc(100vh - 70px - 60px)' }}>
         <Suspense fallback={<PageLoader />}>
           <Routes>

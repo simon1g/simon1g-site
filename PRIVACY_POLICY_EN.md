@@ -41,15 +41,15 @@ This data is stored only on your device and never transmitted to our servers. Yo
 
 ### 1.4 Third-Party Integrations
 
-#### 1.4.1 Last.fm Integration
+#### 1.4.1 ListenBrainz Integration
 
 **IMPORTANT: NO visitor data is collected for this feature.**
 
-The Site displays the Site owner's publicly available Last.fm music status. The `/api/lastfm` endpoint retrieves the owner's current track and artist from Last.fm. If Last.fm does not provide usable cover artwork, the endpoint may query Apple/iTunes using the track and artist names. Cloudflare caches the response for up to 15 seconds. Visitor listening activity or personal information is not sent to Last.fm or Apple/iTunes.
+The Site displays the Site owner's publicly available ListenBrainz music status. The `/api/listenbrainz` endpoint retrieves the owner's current track and artist from ListenBrainz. The endpoint looks up cover artwork using Apple/iTunes and the Cover Art Archive. Cloudflare caches the response for up to 15 seconds. Visitor listening activity or personal information is not sent to ListenBrainz, Apple/iTunes, or the Cover Art Archive.
 
-If you visit this Site, your activity is never tracked, recorded, or sent to Last.fm or any third-party service for this widget.
+If you visit this Site, your activity is never tracked, recorded, or sent to ListenBrainz or any third-party service for this widget.
 
-For more information about Last.fm's data practices, please visit: https://www.last.fm/about/privacy
+For more information about ListenBrainz's data practices, please visit: https://listenbrainz.org/privacy/
 
 ## 2. How We Use Your Information
 
@@ -59,7 +59,7 @@ We use the collected information for the following purposes:
 - **Security:** To protect against fraud, abuse, and unauthorized access
 - **Site Maintenance:** To troubleshoot technical issues and maintain Site functionality
 - **Legitimate Interests:** To understand Site usage patterns and improve user experience
-- **Optional Feature:** The music status displays the Site owner's publicly available Last.fm activity; visitor listening activity is not sent to music services
+- **Optional Feature:** The music status displays the Site owner's publicly available ListenBrainz activity; visitor listening activity is not sent to music services
 
 **Important:** We do NOT use your information for:
 
@@ -67,7 +67,7 @@ We use the collected information for the following purposes:
 - Third-party tracking
 - Selling or sharing your data
 - Profiling or behavioral analysis
-- Monitoring or tracking visitor activity through Last.fm
+- Monitoring or tracking visitor activity through ListenBrainz
 
 ## 3. Cookies and Tracking
 
@@ -92,9 +92,9 @@ The Site is hosted on Cloudflare Pages, which means:
 
 For details about Cloudflare's data practices, visit: https://www.cloudflare.com/privacypolicy/
 
-### 4.2 Last.fm Activity API
+### 4.2 ListenBrainz Activity API
 
-The `/api/lastfm` endpoint runs as a Cloudflare Function. It requests the Site owner's current track from Last.fm and may query Apple/iTunes for missing cover artwork. Cloudflare caches the response for up to 15 seconds. The endpoint does not send visitor listening activity or personal information to these services. Cloudflare's handling of request metadata is covered by its privacy policy.
+The `/api/listenbrainz` endpoint runs as a Cloudflare Function. It requests the Site owner's current track from ListenBrainz and looks up cover artwork using Apple/iTunes and the Cover Art Archive. Cloudflare caches the response for up to 15 seconds. The endpoint does not send visitor listening activity or personal information to these services. Cloudflare's handling of request metadata is covered by its privacy policy.
 
 ### 4.3 Other Third Parties
 
@@ -131,7 +131,7 @@ To exercise any of these rights, please contact us using the information in Sect
 - **Clear Browser Storage:** You can clear your local storage data at any time through browser settings
 - **Disable Scripts:** You can disable JavaScript to prevent some features from functioning
 - **Do Not Track:** You can set your browser's 'Do Not Track' preference (though this Site doesn't track)
-- **Opt-Out of the Music Status:** You can disable JavaScript or block requests to `/api/lastfm`
+- **Opt-Out of the Music Status:** You can disable JavaScript or block requests to `/api/listenbrainz`
 
 ## 6. Data Security
 
@@ -139,7 +139,7 @@ We implement industry-standard security measures to protect your information:
 
 - All communications are encrypted in transit using HTTPS/TLS
 - Cloudflare provides DDoS protection and security services
-- The Last.fm activity response is cached by Cloudflare for up to 15 seconds
+- The ListenBrainz activity response is cached by Cloudflare for up to 15 seconds
 
 However, no method of transmission over the internet is 100% secure. While we strive to protect your information, we cannot guarantee absolute security.
 
@@ -150,7 +150,7 @@ We retain information as follows:
 | Data Type | Retention Period |
 |---|---|
 | Cloudflare Server Logs | As per Cloudflare's standard retention policy |
-| Last.fm activity response cache | Up to 15 seconds (Cloudflare cache) |
+| ListenBrainz activity response cache | Up to 15 seconds (Cloudflare cache) |
 | Local Storage Preferences | Until you clear browser storage |
 | Analytics Data | Not collected (no analytics service used) |
 

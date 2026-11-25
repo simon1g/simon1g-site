@@ -1,26 +1,36 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Music, Activity } from 'lucide-react';
-import '../styles/lastfm.css';
+import '../styles/listenbrainz.css';
 
-const API_ENDPOINT = '/api/lastfm';
+const API_ENDPOINT = '/api/listenbrainz';
 
-const ActivityContent = ({ activity }) => (
-    <>
-        {activity.assets?.large_image ? (
-            <img src={activity.assets.large_image} alt={activity.name} className="lastfm-icon" />
-        ) : (
-            <div className="lastfm-icon-placeholder-wrapper">
-                <Music size={20} className="lastfm-icon-placeholder" />
+const ActivityContent = ({ activity }) => {
+    const artwork = activity.assets?.large_image;
+    const [failedArtwork, setFailedArtwork] = useState(null);
+
+    return (
+        <>
+            {artwork && failedArtwork !== artwork ? (
+                <img
+                    src={artwork}
+                    alt={`${activity.details || 'Track'} cover art`}
+                    className="listenbrainz-icon"
+                    onError={() => setFailedArtwork(artwork)}
+                />
+            ) : (
+                <div className="listenbrainz-icon-placeholder-wrapper">
+                    <Music size={20} className="listenbrainz-icon-placeholder" />
+                </div>
+            )}
+            <div className="listenbrainz-details">
+                {activity.details && <span className="listenbrainz-name">{activity.details}</span>}
+                {activity.state && <span className="listenbrainz-state">{activity.state}</span>}
             </div>
-        )}
-        <div className="lastfm-details">
-            {activity.details && <span className="lastfm-name">{activity.details}</span>}
-            {activity.state && <span className="lastfm-state">{activity.state}</span>}
-        </div>
-    </>
-);
+        </>
+    );
+};
 
-export default function LastFmBar() {
+export default function ListenBrainzBar() {
     const [activity, setActivity] = useState(null);
     const [loading, setLoading] = useState(true);
     // Sticky cover ref: locks the artwork for the current song so it never flips mid-song
@@ -32,7 +42,7 @@ export default function LastFmBar() {
         const fetchData = async () => {
             try {
                 const res = await fetch(API_ENDPOINT);
-                if (!res.ok) throw new Error(`Last.fm API returned ${res.status}`);
+                if (!res.ok) throw new Error(`ListenBrainz API returned ${res.status}`);
 
                 const data = await res.json();
                 const newAct = data?.active_activity || null;
@@ -57,7 +67,7 @@ export default function LastFmBar() {
 
                 setActivity(newAct);
             } catch (error) {
-                console.error("Last.fm fetch error", error);
+                console.error("ListenBrainz fetch error", error);
                 currentTrackRef.current = { id: null, artwork: null };
                 setActivity(null);
             } finally {
@@ -72,10 +82,10 @@ export default function LastFmBar() {
     }, []);
 
     if (!activity && !loading) return (
-        <div className="lastfm-container">
-            <div className="lastfm-content">
-                <span className="lastfm-label">OFFLINE</span>
-                <div className="lastfm-offline">
+        <div className="listenbrainz-container">
+            <div className="listenbrainz-content">
+                <span className="listenbrainz-label">OFFLINE</span>
+                <div className="listenbrainz-offline">
                     <Activity size={16} />
                 </div>
             </div>
@@ -83,10 +93,10 @@ export default function LastFmBar() {
     );
 
     if (loading) return (
-        <div className="lastfm-container">
-            <div className="lastfm-content">
-                <span className="lastfm-label">OFFLINE</span>
-                <div className="lastfm-offline">
+        <div className="listenbrainz-container">
+            <div className="listenbrainz-content">
+                <span className="listenbrainz-label">OFFLINE</span>
+                <div className="listenbrainz-offline">
                     <span>Checking activity...</span>
                 </div>
             </div>
@@ -94,26 +104,26 @@ export default function LastFmBar() {
     );
 
     return (
-        <div className="lastfm-container">
-            <div className="lastfm-content">
-                <span className="lastfm-label">Now listening to</span>
-                <div className="lastfm-activity-wrapper">
+        <div className="listenbrainz-container">
+            <div className="listenbrainz-content">
+                <span className="listenbrainz-label">Now listening to</span>
+                <div className="listenbrainz-activity-wrapper">
                     {activity.details_url ? (
                         <a
                             href={activity.details_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="lastfm-activity is-clickable"
+                            className="listenbrainz-activity is-clickable"
                         >
                             <ActivityContent activity={activity} />
                         </a>
                     ) : (
-                        <div className="lastfm-activity">
+                        <div className="listenbrainz-activity">
                             <ActivityContent activity={activity} />
                         </div>
                     )}
-                    <div className="lastfm-platform">
-                        <span>on Last.fm</span>
+                    <div className="listenbrainz-platform">
+                        <span>on ListenBrainz</span>
                     </div>
                 </div>
             </div>

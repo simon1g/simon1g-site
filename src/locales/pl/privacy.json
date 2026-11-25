@@ -18,10 +18,10 @@
   "section2_3_text": "Witryna przechowuje następujące preferencje w local storage Twojej przeglądarki:",
   "section2_3_note": "Te preferencje są zapisane w pamięci local storage przeglądarki. Możesz je usunąć, czyszcząc tę pamięć w ustawieniach przeglądarki.",
   "section2_4": "Integracje Osób Trzecich",
-  "section2_4_1": "Integracja z Last.fm",
-  "section2_4_1_intro": "Pasek muzyczny pokazuje publiczną aktywność konta simon1g. Przeglądarka pobiera te dane z endpointu /api/lastfm Witryny. Funkcja Cloudflare pobiera aktywność konta z Last.fm i może wysłać zapytanie do Apple/iTunes w celu znalezienia brakującej okładki. Nie wysyłam tym usługom informacji o tym, czego słuchają odwiedzający, ani treści wiadomości. Cloudflare buforuje odpowiedź API do 15 sekund.",
+  "section2_4_1": "Integracja z ListenBrainz",
+  "section2_4_1_intro": "Pasek muzyczny pokazuje publiczną aktywność konta simon1g. Przeglądarka pobiera te dane z endpointu /api/listenbrainz Witryny. Funkcja Cloudflare pobiera aktywność konta z ListenBrainz i wyszukuje okładkę w Apple/iTunes lub Cover Art Archive. Nie wysyłam tym usługom informacji o tym, czego słuchają odwiedzający, ani treści wiadomości. Cloudflare buforuje odpowiedź API do 15 sekund.",
   "section2_4_1_items": [],
-  "section2_4_1_privacy": "Więcej informacji o praktykach przetwarzania danych przez Last.fm znajduje się w ich polityce prywatności: https://www.last.fm/about/privacy",
+  "section2_4_1_privacy": "Więcej informacji o praktykach przetwarzania danych przez ListenBrainz: https://listenbrainz.org/terms-of-service/",
   "section2_4_2": "Formularz NGL",
   "section2_4_2_text": "Na stronie /send-message znajduje się osadzony formularz NGL pod adresem ngl.link. Ramka iframe ładuje się automatycznie, a połączenie z NGL następuje natychmiast po załadowaniu strony /send-message, jeszcze przed jakąkolwiek interakcją. Osoby, które nie chcą przekazywać danych NGL, nie powinny otwierać tej strony. Wiadomości trafiają do NGL, a nie na mój serwer. NGL otrzymuje treść wiadomości oraz bezpośrednio z Twojej przeglądarki adres IP i dane o przeglądarce/urządzeniu. NGL Labs LLC należy do grupy Mode Mobile, Inc. NGL przetwarza te dane na zasadach opisanych we własnej polityce prywatności i na podstawach prawnych; nie kontroluję tego przetwarzania, okresu przechowywania ani miejsca przechowywania danych. NGL informuje, że nie zapisuje imienia ani nazwy użytkownika nadawcy w mediach społecznościowych, ale może ujawniać przybliżoną lokalizację i szczegóły urządzenia osobom z NGL Pro. Nie mam NGL Pro i nie widzę tych informacji. Otrzymuję treść wiadomości oraz wskaźnik w aplikacji NGL informujący, czy ktoś aktualnie przegląda formularz; jest to wbudowana funkcja, która nie identyfikuje tej osoby. NGL informuje, że używa sztucznej inteligencji Hive Moderation do moderowania wiadomości. Wiadomość przechowuję tylko tak długo, jak jest to potrzebne do jej odczytania i odpowiedzi. Okres przechowywania przez NGL określa polityka NGL. Formularz nie jest przeznaczony dla osób poniżej 18 lat. Nie podawaj w nim danych wrażliwych. Kontakt w sprawach prywatności NGL: legal@modemobile.com.",
   "section2_4_2_url": "https://ngl.link/files/ngl-privacy-policy.pdf",
@@ -34,7 +34,7 @@
     "Dostarczanie Witryny i jej treści",
     "Bezpieczeństwo Witryny i diagnozowanie problemów technicznych",
     "Odczytanie i udzielenie odpowiedzi na wiadomości przesłane przez NGL lub bezpośrednio e-mailem",
-    "Wyświetlanie publicznej aktywności muzycznej właściciela Witryny w Last.fm; aktywność słuchania odwiedzających nie jest przekazywana serwisom muzycznym",
+    "Wyświetlanie publicznej aktywności muzycznej właściciela Witryny w ListenBrainz; aktywność słuchania odwiedzających nie jest przekazywana serwisom muzycznym",
     "Uzyskiwanie zagregowanych statystyk odwiedzin i pomiarów wydajności ładowania stron za pomocą Cloudflare Web Analytics"
   ],
   "section3_important": "Korzystam z Cloudflare Web Analytics, aby uzyskiwać zagregowane statystyki odwiedzin; nie prowadzę innych narzędzi analitycznych. Ramka NGL automatycznie ładuje zewnętrzne zasoby związane ze śledzeniem i reklamami, opisane w Sekcjach 4 i 5.",
@@ -53,12 +53,12 @@
   "section5_1_items": [],
   "section5_1_link": "Polityka prywatności Cloudflare, w tym informacje o przechowywaniu danych",
   "section5_1_url": "https://www.cloudflare.com/privacypolicy/#11-data-retention",
-  "section5_2": "API aktywności Last.fm",
-  "section5_2_text": "Przeglądarka wysyła żądanie do endpointu /api/lastfm w tej samej domenie. Endpoint działa jako Cloudflare Function i pobiera aktualny utwór właściciela Witryny z ws.audioscrobbler.com; może też wysłać zapytanie do itunes.apple.com w celu znalezienia brakującej okładki. Przeglądarka nie łączy się bezpośrednio z Last.fm ani iTunes. Odpowiedź endpointu jest buforowana do 15 sekund.",
+  "section5_2": "API aktywności ListenBrainz",
+  "section5_2_text": "Przeglądarka wysyła żądanie do endpointu /api/listenbrainz w tej samej domenie. Endpoint działa jako Cloudflare Function i pobiera aktualny utwór właściciela Witryny z api.listenbrainz.org; wyszukuje okładkę w itunes.apple.com lub coverartarchive.org. Przeglądarka nie łączy się bezpośrednio z tymi usługami. Odpowiedź endpointu jest buforowana do 15 sekund.",
   "section5_2_items": [],
   "section5_2_note": "Ta usługa podlega warunkom i politykom prywatności Cloudflare.",
   "section5_3": "Inne Osoby Trzecie",
-  "section5_3_text": "Strona /games zawiera statyczną listę i niczego nie zapisuje. Odnośniki do gier i profili społecznościowych prowadzą do zewnętrznych stron dopiero po kliknięciu. Są to między innymi minecraft.net, store.steampowered.com, hsr.hoyoverse.com, nintendo.com, twitter.com, youtube.com, instagram.com, soundcloud.com, reddit.com, steamcommunity.com, last.fm i tenor.com. Po przejściu do tych stron mogą one otrzymać dane o połączeniu; obowiązują na nich własne polityki prywatności.",
+  "section5_3_text": "Strona /games zawiera statyczną listę i niczego nie zapisuje. Odnośniki do gier i profili społecznościowych prowadzą do zewnętrznych stron dopiero po kliknięciu. Są to między innymi minecraft.net, store.steampowered.com, hsr.hoyoverse.com, nintendo.com, twitter.com, youtube.com, instagram.com, soundcloud.com, reddit.com, steamcommunity.com, listenbrainz.org i tenor.com. Po przejściu do tych stron mogą one otrzymać dane o połączeniu; obowiązują na nich własne polityki prywatności.",
   "section5_4": "Zasoby Osadzonego NGL",
   "section5_4_text": "Ramka NGL łączy się z NGL natychmiast po załadowaniu strony /send-message, jeszcze przed jakąkolwiek interakcją. Test przeglądarki z 30 października 2026 r. wykazał skrypt Smart Recognition, skrypt Google tag/analityczny, Mixpanel, endpoint fingerprintingowy oraz zasoby reklamowe Rokt. Podczas testu ramka wysyłała żądania do poniższych domen. Część żądań nie zakończyła się powodzeniem w użytym środowisku przeglądarkowym. NGL może w każdej chwili zmienić sposób działania. NGL przetwarza dane na zasadach opisanych we własnej polityce prywatności i na podstawach prawnych; ta polityka reguluje przetwarzanie NGL, którego nie kontroluję:",
   "section5_4_items": [
@@ -157,7 +157,7 @@
           "Zobacz sekcję o przechowywaniu danych w polityce prywatności Cloudflare"
         ],
         [
-          "Bufor odpowiedzi z Last.fm",
+          "Bufor odpowiedzi ListenBrainz",
           "Do 15 sekund (bufor Cloudflare)"
         ],
         [
