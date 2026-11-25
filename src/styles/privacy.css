@@ -56,6 +56,23 @@
     color: var(--text-color);
 }
 
+.privacy-content a {
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.privacy-content a:hover {
+    color: var(--text-color);
+}
+
+.privacy-content a:focus-visible {
+    outline: 2px solid var(--text-secondary);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
 .privacy-section ul,
 .privacy-section ol {
     margin-left: 2rem;
