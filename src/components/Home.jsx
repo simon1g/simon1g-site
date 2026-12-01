@@ -9,7 +9,7 @@ export default function Home() {
     return (
         <div className="container section" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '80vh', textAlign: 'center' }}>
             <h1 style={{ fontSize: '3rem', fontWeight: '800', marginBottom: '1rem' }}>
-                {t('home.title')} <span style={{ color: 'var(--accent-color)' }}>simon1g</span>
+                {t('home.title')} <span>simon1g</span>
             </h1>
             <p style={{ fontSize: '1.3rem', color: 'var(--text-secondary)', maxWidth: '600px', marginBottom: '2rem' }}>
                 {t('home.description')}
