@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import ListenBrainzBar from './components/ListenBrainzBar';
 import Background from './components/Background';
 import FooterMessage from './components/FooterMessage';
+import Holidays from './components/Holidays';
 
 // Route-level code splitting
 const Home = lazy(() => import('./components/Home'));
@@ -29,6 +30,7 @@ function App() {
   return (
     <>
       <Background />
+      <Holidays />
       <Navbar />
       <ListenBrainzBar />
       <main style={{ minHeight: 'calc(100vh - 70px - 60px)' }}>

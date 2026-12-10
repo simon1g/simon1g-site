@@ -1,0 +1,324 @@
+.holiday-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+}
+
+.snowfall {
+    --snow-color: rgba(255, 255, 255, 0.9);
+    --snow-shadow: rgba(255, 255, 255, 0.25);
+}
+
+[data-theme='light'] .snowfall {
+    --snow-color: rgba(67, 116, 153, 0.72);
+    --snow-shadow: rgba(67, 116, 153, 0.18);
+}
+
+.snowflake {
+    position: absolute;
+    top: -10vh;
+    left: var(--left);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--snow-color);
+    box-shadow: 0 0 calc(var(--size) * 1.5) var(--snow-shadow);
+    opacity: var(--opacity);
+    animation: snowfall var(--duration) linear var(--delay) infinite;
+    will-change: transform;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+    }
+
+    to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(360deg);
+    }
+}
+
+.firework {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    transform: scale(var(--scale));
+    animation: firework-burst var(--duration) ease-out var(--delay) infinite;
+}
+
+.firework-particle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--particle-size);
+    height: var(--particle-size);
+    border-radius: 50%;
+    background: var(--firework-color);
+    box-shadow: 0 0 8px var(--firework-color);
+    opacity: 0;
+    animation: particle-burst var(--duration) ease-out var(--delay) infinite;
+}
+
+.confetti {
+    position: absolute;
+    top: -12vh;
+    left: var(--x);
+    width: 8px;
+    height: 14px;
+    background: var(--color);
+    animation: confetti-fall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes firework-burst {
+    0%,
+    8% {
+        opacity: 0;
+    }
+
+    12%,
+    62% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes particle-burst {
+    0%,
+    8% {
+        opacity: 0;
+        transform: rotate(var(--angle)) translateY(0) scale(0);
+    }
+
+    13% {
+        opacity: var(--particle-opacity);
+        transform: rotate(var(--angle)) translateY(0) scale(1);
+    }
+
+    58% {
+        opacity: var(--particle-opacity);
+        transform: rotate(var(--angle)) translateY(var(--distance-negative)) translateX(var(--sway)) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: rotate(var(--angle)) translateY(var(--distance-far)) translateX(var(--sway-far)) scale(0.25);
+    }
+}
+
+@keyframes confetti-fall {
+    from {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+    }
+
+    to {
+        transform: translate3d(45px, 115vh, 0) rotate(720deg);
+    }
+}
+
+.easter-crossing {
+    position: absolute;
+    right: -12vw;
+    bottom: var(--bottom);
+    animation: easter-cross var(--duration) ease-in-out var(--delay) infinite;
+    will-change: transform;
+}
+
+.easter-emote {
+    display: block;
+    font-size: var(--size);
+    line-height: 1;
+    transform-origin: bottom center;
+}
+
+.easter-bunny {
+    animation: bunny-hop var(--hop-duration) ease-in-out infinite;
+}
+
+@keyframes easter-cross {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    25% {
+        transform: translate3d(-31vw, var(--curve), 0);
+    }
+
+    50% {
+        transform: translate3d(-62vw, var(--curve-two), 0);
+    }
+
+    75% {
+        transform: translate3d(-93vw, var(--curve-three), 0);
+    }
+
+    100% {
+        transform: translate3d(-125vw, 0, 0);
+    }
+}
+
+@keyframes bunny-hop {
+    0%,
+    100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+
+    50% {
+        transform: translateY(var(--hop-negative)) rotate(var(--tilt));
+    }
+}
+
+.halloween-bat {
+    position: absolute;
+    top: var(--top);
+    left: -12vw;
+    font-size: var(--size);
+    line-height: 1;
+    animation: bat-fly var(--duration) linear var(--delay) infinite;
+    will-change: transform;
+}
+
+.pumpkin-patch {
+    position: absolute;
+    bottom: 0;
+    width: clamp(11rem, 23vw, 18rem);
+    height: 8rem;
+}
+
+.pumpkin-patch-left {
+    left: 0;
+}
+
+.pumpkin-patch-right {
+    right: 0;
+}
+
+.pumpkin {
+    position: absolute;
+    left: var(--x);
+    bottom: var(--bottom);
+    font-size: var(--size);
+    line-height: 1;
+    transform: rotate(var(--rotation));
+}
+
+@keyframes bat-fly {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    25% {
+        transform: translate3d(31vw, var(--path), 0);
+    }
+
+    50% {
+        transform: translate3d(62vw, var(--path-two), 0);
+    }
+
+    75% {
+        transform: translate3d(93vw, var(--path-three), 0);
+    }
+
+    100% {
+        transform: translate3d(125vw, 0, 0);
+    }
+}
+
+.christmas {
+    z-index: -1;
+}
+
+.christmas-scene {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-50%);
+}
+
+.christmas-tree {
+    font-size: clamp(8rem, 17vw, 14rem);
+    line-height: 1.5;
+}
+
+.christmas-gifts {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: clamp(15rem, 34vw, 25rem);
+    height: 7rem;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.christmas-gift {
+    position: absolute;
+    left: var(--gift-left);
+    bottom: var(--gift-bottom);
+    font-size: var(--gift-size);
+    line-height: 1;
+    transform: translateX(-50%) rotate(var(--gift-rotation));
+}
+
+.birthday-name {
+    position: relative;
+    display: inline-block;
+}
+
+.party-hat {
+    position: absolute;
+    top: -0.78em;
+    right: 0.12em;
+    width: 0;
+    height: 0;
+    border-left: 0.46em solid transparent;
+    border-right: 0.46em solid transparent;
+    border-bottom: 1.18em solid #ff4d6d;
+    transform: rotate(14deg);
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+}
+
+.party-hat::before {
+    content: '';
+    position: absolute;
+    top: -0.17em;
+    left: -0.17em;
+    width: 0.34em;
+    height: 0.34em;
+    border-radius: 50%;
+    background: #ffd166;
+}
+
+.party-hat::after {
+    content: '';
+    position: absolute;
+    top: 0.49em;
+    left: -0.34em;
+    width: 0.68em;
+    height: 0.14em;
+    background: #ffd166;
+}
+
+.party-popper {
+    display: inline-block;
+    margin-left: 0.15em;
+    font-size: 0.65em;
+    vertical-align: top;
+    transform: rotate(-12deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .holiday-overlay {
+        display: none;
+    }
+}
