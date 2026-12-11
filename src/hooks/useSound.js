@@ -2,14 +2,19 @@ import { useRef, useEffect, useState } from 'react';
 
 const useSound = () => {
     const [isEnabled, setIsEnabled] = useState(() => {
-        const stored = localStorage.getItem('sound_enabled');
-        return stored === null ? false : stored === 'true';
+        if (typeof window !== 'undefined' && window.localStorage) {
+            const stored = localStorage.getItem('sound_enabled');
+            return stored === null ? false : stored === 'true';
+        }
+        return false;
     });
 
     const audioContext = useRef(null);
 
     useEffect(() => {
-        localStorage.setItem('sound_enabled', isEnabled);
+        if (typeof window !== 'undefined' && window.localStorage) {
+            localStorage.setItem('sound_enabled', isEnabled);
+        }
     }, [isEnabled]);
 
     const initAudio = () => {

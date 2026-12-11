@@ -24,7 +24,10 @@
     backdrop-filter: blur(var(--glass-blur));
     -webkit-backdrop-filter: blur(var(--glass-blur));
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    width: 140px;
+    width: 100%;
+    max-width: 340px;
+    color: inherit;
+    font: inherit;
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     border: 1px solid var(--glass-border);
     cursor: pointer;
@@ -46,6 +49,11 @@
 
 /* DESKTOP ONLY: Description Area */
 @media (min-width: 769px) {
+    .interest-item {
+        width: 140px;
+        max-width: none;
+    }
+
     .interest-item.active {
         transform: scale(1.05);
     }
@@ -83,12 +91,6 @@
     .interest-detail-view {
         display: none;
         /* Hide bottom area on mobile */
-    }
-
-    .interest-item {
-        width: 340px;
-        /* Fixed width to prevent layout shift */
-        max-width: 340px;
     }
 
 

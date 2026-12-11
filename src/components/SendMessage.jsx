@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import '../styles/sendmessage.css';
 
 export default function SendMessage() {
     const { t } = useTranslation();
-    const [iframeError, setIframeError] = useState(false);
 
     return (
         <div className="container section">
@@ -17,29 +16,26 @@ export default function SendMessage() {
                     </p>
                 </div>
 
-                {!iframeError ? (
-                    <div className="ngl-embed-wrapper">
-                        <iframe
-                            src="https://ngl.link/simon_1g"
-                            title="NGL anonymous messages"
-                            className="ngl-iframe"
-                            loading="lazy"
-                            onError={() => setIframeError(true)}
-                        />
-                    </div>
-                ) : (
-                    <div className="ngl-card">
-                        <p className="ngl-text">{t('sendMessage.openPrompt')}</p>
-                        <a
-                            href="https://ngl.link/simon_1g"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="ngl-button"
-                        >
-                            {t('sendMessage.openNgl')}
-                        </a>
-                    </div>
-                )}
+                <div className="ngl-embed-wrapper">
+                    <iframe
+                        src="https://ngl.link/simon_1g"
+                        title="NGL anonymous messages"
+                        className="ngl-iframe"
+                        loading="lazy"
+                    />
+                </div>
+
+                <div className="ngl-card">
+                    <p className="ngl-text">{t('sendMessage.openPrompt')}</p>
+                    <a
+                        href="https://ngl.link/simon_1g"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ngl-button"
+                    >
+                        {t('sendMessage.openNgl')}
+                    </a>
+                </div>
             </div>
         </div>
     );

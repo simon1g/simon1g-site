@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Music, Activity } from 'lucide-react';
+import { useListenBrainz } from '../context/ListenBrainzContext';
 import '../styles/listenbrainz.css';
-
-const API_ENDPOINT = '/api/listenbrainz';
 
 const ActivityContent = ({ activity }) => {
     const artwork = activity.assets?.large_image;
@@ -77,55 +76,7 @@ const ActivityContent = ({ activity }) => {
 };
 
 export default function ListenBrainzBar() {
-    const [activity, setActivity] = useState(null);
-    const [loading, setLoading] = useState(true);
-    // Sticky cover ref: locks the artwork for the current song so it never flips mid-song
-    const currentTrackRef = useRef({ id: null, artwork: null });
-
-    useEffect(() => {
-        let interval;
-
-        const fetchData = async () => {
-            try {
-                const res = await fetch(API_ENDPOINT);
-                if (!res.ok) throw new Error(`ListenBrainz API returned ${res.status}`);
-
-                const data = await res.json();
-                const newAct = data?.active_activity || null;
-
-                if (newAct) {
-                    const songId = `${newAct.details}-${newAct.state}`;
-                    // Keep the artwork stable while the same song is playing.
-                    if (currentTrackRef.current.id === songId && currentTrackRef.current.artwork) {
-                        newAct.assets = {
-                            ...newAct.assets,
-                            large_image: currentTrackRef.current.artwork
-                        };
-                    } else {
-                        currentTrackRef.current = {
-                            id: songId,
-                            artwork: newAct.assets?.large_image || null
-                        };
-                    }
-                } else {
-                    currentTrackRef.current = { id: null, artwork: null };
-                }
-
-                setActivity(newAct);
-            } catch (error) {
-                console.error("ListenBrainz fetch error", error);
-                currentTrackRef.current = { id: null, artwork: null };
-                setActivity(null);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchData();
-        interval = setInterval(fetchData, 20000); // Check every 20s
-
-        return () => clearInterval(interval);
-    }, []);
+    const { activity, loading } = useListenBrainz();
 
     if (!activity && !loading) return (
         <div className="listenbrainz-container">

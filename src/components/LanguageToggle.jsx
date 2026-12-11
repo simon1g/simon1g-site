@@ -5,9 +5,11 @@ import { useSound } from '../context/SoundContext';
 export default function LanguageToggle() {
     const { i18n } = useTranslation();
     const { playClick, playHover } = useSound();
+    const currentLang = (i18n.resolvedLanguage || i18n.language || 'en').toLowerCase();
+    const isEnglish = currentLang.startsWith('en');
 
     const toggleLanguage = () => {
-        const newLang = i18n.language === 'en' ? 'pl' : 'en';
+        const newLang = isEnglish ? 'pl' : 'en';
         i18n.changeLanguage(newLang);
         playClick();
     };
@@ -17,7 +19,7 @@ export default function LanguageToggle() {
             className="theme-toggle language-toggle"
             onClick={toggleLanguage}
             onMouseEnter={playHover}
-            title={i18n.language === 'en' ? 'Przełącz na polski' : 'Switch to English'}
+            title={isEnglish ? 'Przełącz na polski' : 'Switch to English'}
             aria-label="Toggle language"
             style={{
                 fontSize: '0.8rem',
@@ -28,7 +30,7 @@ export default function LanguageToggle() {
                 minWidth: '32px'
             }}
         >
-            {i18n.language.toUpperCase().substring(0, 2)}
+            {currentLang.toUpperCase().substring(0, 2)}
         </button>
     );
 }

@@ -5,8 +5,8 @@ import { execFileSync } from 'node:child_process'
 const privacySources = [
   'PRIVACY_POLICY_EN.md',
   'POLITYKA_PRYWATNOSCI_PL.md',
-  'src/locales/en/translation.json',
-  'src/locales/pl/translation.json',
+  'src/locales/en/privacy.json',
+  'src/locales/pl/privacy.json',
 ];
 
 function getPrivacyLastUpdated() {

@@ -5,16 +5,16 @@ import { Menu, X, Volume2, VolumeX } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import LanguageToggle from './LanguageToggle';
 import { useSound } from '../context/SoundContext';
+import { useListenBrainz } from '../context/ListenBrainzContext';
 import { useTranslation } from 'react-i18next';
 import '../styles/navbar.css';
 
 const MOBILE_BREAKPOINT = 768;
-const LISTENBRAINZ_CHECK = '/api/listenbrainz';
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
-    const [isOnline, setIsOnline] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
+    const { isOnline } = useListenBrainz();
     const { playHover, playClick, isEnabled, toggleSound } = useSound();
     const { t } = useTranslation();
 
@@ -27,22 +27,13 @@ export default function Navbar() {
     }, []);
 
     useEffect(() => {
-        const fetchStatus = async () => {
-            try {
-                const res = await fetch(LISTENBRAINZ_CHECK);
-                if (res.ok) {
-                    const data = await res.json();
-                    setIsOnline(data?.active_activity?.is_now_playing === true);
-                }
-            } catch (error) {
-                console.error("ListenBrainz status error", error);
-            }
+        if (!isOpen) return;
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') setIsOpen(false);
         };
-
-        fetchStatus();
-        const interval = setInterval(fetchStatus, 30000);
-        return () => clearInterval(interval);
-    }, []);
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, [isOpen]);
 
     const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -60,7 +51,7 @@ export default function Navbar() {
         <>
             {navItems.map((item) => (
                 <NavLink
-                    key={item.name}
+                    key={item.path}
                     to={item.path}
                     className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
                     onClick={() => {
@@ -98,7 +89,7 @@ export default function Navbar() {
                             <span
                                 className={`status-indicator ${isOnline ? 'status-online' : ''}`}
                                 title={isOnline ? t('nav.online') : t('nav.offline')}
-                                aria-label={isOnline ? `${t('nav.online')}: ${isOnline ? t('nav.online') : t('nav.offline')}` : `${t('nav.online')}: ${t('nav.offline')}`}
+                                aria-label={isOnline ? t('nav.online') : t('nav.offline')}
                             />
 
                             <button
@@ -118,9 +109,16 @@ export default function Navbar() {
                             <LanguageToggle />
                         </div>
 
-                        <div className="hamburger" onClick={toggleMenu}>
+                        <button
+                            type="button"
+                            className="hamburger"
+                            onClick={toggleMenu}
+                            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                            aria-expanded={isOpen}
+                            aria-controls="mobile-nav-menu"
+                        >
                             {isOpen ? <X size={24} /> : <Menu size={24} />}
-                        </div>
+                        </button>
                     </div>
                 </div>
             </nav>
@@ -128,6 +126,7 @@ export default function Navbar() {
             {isMobile &&
                 createPortal(
                     <div
+                        id="mobile-nav-menu"
                         className={`mobile-menu-portal ${isOpen ? 'mobile-menu-portal--open' : ''}`}
                         onClick={() => setIsOpen(false)}
                         aria-hidden={!isOpen}

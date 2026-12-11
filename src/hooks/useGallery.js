@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useMemo } from 'react';
 
 const galleryImporters = {
     pixelart: import.meta.glob('../assets/pixelart/*.{png,jpg,jpeg,gif,webp,PNG,JPG,JPEG,GIF,WEBP}', { import: 'default', eager: true }),
@@ -55,25 +55,10 @@ function loadGallery(category) {
 }
 
 export function useGallery(category) {
-    const [images, setImages] = useState(() => loadGallery(category));
-    const [loading, setLoading] = useState(false);
-    const [prevCategory, setPrevCategory] = useState(category);
-
-    if (category !== prevCategory) {
-        setPrevCategory(category);
-        setLoading(true);
-    }
-
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setImages(loadGallery(category));
-            setLoading(false);
-        }, 0);
-        return () => clearTimeout(timer);
-    }, [category]);
+    const images = useMemo(() => loadGallery(category), [category]);
 
     return {
         images,
-        loading
+        loading: false
     };
 }

@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { ListenBrainzProvider } from './context/ListenBrainzContext';
 import Navbar from './components/Navbar';
 import ListenBrainzBar from './components/ListenBrainzBar';
 import Background from './components/Background';
@@ -28,7 +29,7 @@ function PageLoader() {
 function App() {
   const { t } = useTranslation();
   return (
-    <>
+    <ListenBrainzProvider>
       <Background />
       <Holidays />
       <Navbar />
@@ -54,11 +55,11 @@ function App() {
         </div>
         <div style={{ marginTop: '5px', fontSize: '0.9em' }}>
           <Link to="/privacy" style={{ color: 'inherit', textDecoration: 'underline' }}>
-            Privacy Policy
+            {t('privacy.title')}
           </Link>
         </div>
       </footer>
-    </>
+    </ListenBrainzProvider>
   );
 }
 

@@ -61,18 +61,6 @@
     padding: 0;
 }
 
-/* Smooth theme transition: elements using theme variables animate when dark/light toggles */
-*,
-*::before,
-*::after {
-    transition: background-color var(--theme-transition-duration) var(--theme-transition-ease),
-        color var(--theme-transition-duration) var(--theme-transition-ease),
-        border-color var(--theme-transition-duration) var(--theme-transition-ease),
-        box-shadow var(--theme-transition-duration) var(--theme-transition-ease),
-        fill var(--theme-transition-duration) var(--theme-transition-ease),
-        stroke var(--theme-transition-duration) var(--theme-transition-ease);
-}
-
 html {
     font-family: var(--font-main);
     background-color: #000;
@@ -80,12 +68,11 @@ html {
     color: var(--text-color);
     line-height: 1.5;
     scroll-behavior: smooth;
-    transition: background-color var(--theme-transition-duration) var(--theme-transition-ease), color var(--theme-transition-duration) var(--theme-transition-ease);
     overflow-x: hidden;
     width: 100%;
 }
 
-[data-theme='light'] html {
+html[data-theme='light'] {
     background-color: var(--bg-color);
 }
 
@@ -96,8 +83,6 @@ body {
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     width: 100%;
-    transition: background-color var(--theme-transition-duration) var(--theme-transition-ease),
-        color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
 a {
@@ -120,6 +105,11 @@ button {
     border: none;
     background: none;
     font-family: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
 }
 
 .glass-card {
