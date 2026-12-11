@@ -16,27 +16,23 @@
     },
     "programming": {
       "name": "Programming",
-      "description": "Studied IT at technical school and now I'm continuing at university. I mostly use Python, plus HTML, CSS, JavaScript and React for web development (this site is one example), and Java for uni"
-    },
-    "homelab": {
-      "name": "Homelab",
-      "description": "I run my own little homelab on old mini PCs with Linux and Docker: Pi-hole, Jellyfin and a few game servers for me and my friends, all tied together with Tailscale"
+      "description": "I mostly use Python, plus HTML, CSS, JavaScript and React for web development (this site is one example), and Java"
     },
     "pixelArt": {
       "name": "Pixel Art",
-      "description": "Drawing pixel art is fun, been doing it since I was 15 so for a while now. I mostly work in GIMP"
+      "description": "Drawing pixel art is fun, and I've been doing it for a while now. I mostly work in GIMP"
     },
     "gaming": {
       "name": "Gaming",
-      "description": "This one I've been at for ages, since maybe 4 with my first PC. I love games, mostly multiplayer with friends or singleplayer, just playing for fun. I also host a few game servers myself"
+      "description": "I've been playing games for ages. I love games, mostly multiplayer with friends or singleplayer, just playing for fun"
     },
     "hiking": {
       "name": "Hiking",
-      "description": "Walking and hiking are fun, the longest I've hiked was 15km nonstop, 30k steps. I love nature so it's natural to me"
+      "description": "Walking and hiking are fun. I love nature, so it's natural to me"
     },
     "cycling": {
       "name": "Cycling",
-      "description": "Same as hiking, love it. The longest I've cycled was 45km, I nearly died after, but it was worth it"
+      "description": "Same as hiking—I love it"
     },
     "anime": {
       "name": "Anime",

@@ -60,7 +60,7 @@
   "section5_2_items": [],
   "section5_2_note": "This service is subject to Cloudflare's terms and privacy policies.",
   "section5_3": "Other Third Parties",
-  "section5_3_text": "The /games page is a static list and stores nothing. Its links and the Site's social links open external websites only when clicked. Destinations include minecraft.net, store.steampowered.com, hsr.hoyoverse.com, nintendo.com, twitter.com, youtube.com, instagram.com, soundcloud.com, reddit.com, steamcommunity.com, listenbrainz.org, and tenor.com. Those sites may receive connection data when you follow a link; their own privacy policies apply.",
+  "section5_3_text": "The /games page is a static list and stores nothing. Its links and the Site's social links open external websites only when clicked. Destinations include minecraft.net, store.steampowered.com, hsr.hoyoverse.com, nintendo.com, twitter.com, youtube.com, soundcloud.com, reddit.com, steamcommunity.com, listenbrainz.org, and tenor.com. Those sites may receive connection data when you follow a link; their own privacy policies apply.",
   "section5_4": "NGL Embedded Resources",
   "section5_4_text": "The NGL iframe connects to NGL as soon as /send-message loads, before any interaction. A browser test on 30 October 2026 identified its Smart Recognition script, a Google tag/analytics script, Mixpanel, a fingerprint endpoint, and Rokt advertising resources. During that test, the frame requested resources from the following domains. Some requests did not complete in the browser environment. NGL may change its behavior at any time. NGL processes data under its own privacy policy and legal bases; that policy governs its processing, which I do not control:",
   "section5_4_items": [

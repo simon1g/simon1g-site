@@ -16,27 +16,23 @@
     },
     "programming": {
       "name": "Programowanie",
-      "description": "Uczyłem się tego w technikum informatycznym, a teraz kontynuuję na studiach. Głównie używam Pythona, do tworzenia stron znam HTML, CSS, JavaScript i Reacta (ta strona jest tego przykładem), a na studiach piszę w Javie"
-    },
-    "homelab": {
-      "name": "Homelab",
-      "description": "Mam własny mały homelab na starych mini PC z Linuxem i Dockerem: Pi-hole, Jellyfin i kilka serwerów do gier dla mnie i znajomych, a całość łączy Tailscale"
+      "description": "Głównie używam Pythona, do tworzenia stron znam HTML, CSS, JavaScript i Reacta (ta strona jest tego przykładem), a także Javę"
     },
     "pixelArt": {
       "name": "Pixel Art",
-      "description": "Rysowanie pixel artu jest zajebiste, robię to odkąd skończyłem 15 lat, więc już całkiem długo. Najczęściej w GIMP-ie"
+      "description": "Rysowanie pixel artu jest zajebiste i robię to już całkiem długo. Najczęściej w GIMP-ie"
     },
     "gaming": {
       "name": "Gry",
-      "description": "Gram od wieków, chyba od 4 roku życia, kiedy dostałem swój pierwszy PC. Kocham gry, głównie multiplayer ze znajomymi lub singleplayer, gram po prostu dla frajdy, żaden sweat. Część serwerów do gier hostuję sam"
+      "description": "Gram od wieków. Kocham gry, głównie multiplayer ze znajomymi lub singleplayer, gram po prostu dla frajdy, żaden sweat"
     },
     "hiking": {
       "name": "Hiking",
-      "description": "Spacerowanie i hiking są najlepsze, najdłuższa trasa jaką przeszedłem bez przerwy to 15km (30k kroków), kocham naturę więc to dla mnie naturalne"
+      "description": "Spacerowanie i hiking są najlepsze, kocham naturę, więc to dla mnie naturalne"
     },
     "cycling": {
       "name": "Jazda na rowerze",
-      "description": "Podobnie jak z hikingiem. Najwięcej przejechałem 45km na raz, prawie mi się umarło, ale było warto"
+      "description": "Podobnie jak z hikingiem, uwielbiam to"
     },
     "anime": {
       "name": "Anime",
