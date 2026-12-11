@@ -24,26 +24,73 @@ async function fetchArtworkITunes(artist, track) {
     return null;
 }
 
-function jsonResponse(data) {
+const ALLOWED_ORIGINS = new Set([
+    "https://simon1g.xyz",
+    "https://www.simon1g.xyz"
+]);
+
+function getAllowedOrigin(request) {
+    const origin = request.headers.get("Origin");
+    if (!origin) return null;
+    if (ALLOWED_ORIGINS.has(origin)) return origin;
+
+    try {
+        const url = new URL(origin);
+        if (
+            (url.protocol === "http:" || url.protocol === "https:") &&
+            (url.hostname === "localhost" || url.hostname === "127.0.0.1")
+        ) {
+            return origin;
+        }
+        if (url.protocol === "https:" && url.hostname.endsWith(".simon1g-site.pages.dev")) {
+            return origin;
+        }
+    } catch {
+        return null;
+    }
+
+    return null;
+}
+
+function withCorsHeaders(response, allowedOrigin) {
+    const headers = new Headers(response.headers);
+    headers.set("Vary", "Origin");
+    headers.set("X-Content-Type-Options", "nosniff");
+    if (allowedOrigin) {
+        headers.set("Access-Control-Allow-Origin", allowedOrigin);
+    } else {
+        headers.delete("Access-Control-Allow-Origin");
+    }
+    return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers
+    });
+}
+
+function jsonResponse(data, cacheable = true) {
     return new Response(JSON.stringify(data), {
         headers: {
             "content-type": "application/json",
-            "Access-Control-Allow-Origin": "https://simon1g.xyz",
-            "Cache-Control": "public, max-age=15, s-maxage=15"
+            "Cache-Control": cacheable ? "public, max-age=15, s-maxage=15" : "no-store"
         }
     });
 }
 
 export async function onRequest({ request, waitUntil }) {
     try {
+        const allowedOrigin = getAllowedOrigin(request);
+
         if (request.method === "OPTIONS") {
-            return new Response(null, {
-                headers: {
-                    "Access-Control-Allow-Origin": "https://simon1g.xyz",
-                    "Access-Control-Allow-Methods": "GET, OPTIONS",
-                    "Access-Control-Allow-Headers": "Content-Type"
-                }
-            });
+            const headers = {
+                "Access-Control-Allow-Methods": "GET, OPTIONS",
+                "Access-Control-Allow-Headers": "Content-Type",
+                "Vary": "Origin"
+            };
+            if (allowedOrigin) {
+                headers["Access-Control-Allow-Origin"] = allowedOrigin;
+            }
+            return new Response(null, { status: 204, headers });
         }
 
         if (request.method !== "GET") {
@@ -54,9 +101,10 @@ export async function onRequest({ request, waitUntil }) {
         const cache = caches.default;
         const cacheKey = new Request(new URL(request.url).origin + "/api/listenbrainz");
         const cached = await cache.match(cacheKey);
-        if (cached) return cached;
+        if (cached) return withCorsHeaders(cached, allowedOrigin);
 
         let payload = { active_activity: null };
+        let shouldCache = false;
 
         try {
             const lbRes = await fetch(
@@ -64,6 +112,7 @@ export async function onRequest({ request, waitUntil }) {
             );
 
             if (lbRes.ok) {
+                shouldCache = true;
                 const lbData = await lbRes.json();
                 const listen = lbData.payload?.listens?.[0];
                 const meta = listen?.track_metadata;
@@ -99,9 +148,11 @@ export async function onRequest({ request, waitUntil }) {
             console.error("ListenBrainz fetch error", error);
         }
 
-        const response = jsonResponse(payload);
-        waitUntil(cache.put(cacheKey, response.clone()));
-        return response;
+        const response = jsonResponse(payload, shouldCache);
+        if (shouldCache) {
+            waitUntil(cache.put(cacheKey, response.clone()));
+        }
+        return withCorsHeaders(response, allowedOrigin);
     } catch {
         return new Response("Worker error", { status: 500 });
     }

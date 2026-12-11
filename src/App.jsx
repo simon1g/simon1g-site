@@ -26,6 +26,17 @@ function PageLoader() {
   );
 }
 
+function NotFound() {
+  const { t } = useTranslation();
+  return (
+    <div className="container section" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', textAlign: 'center', gap: '1rem' }}>
+      <h1 style={{ fontSize: '2.2rem', fontWeight: '800' }}>{t('common.notFoundTitle')}</h1>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>{t('common.notFoundDescription')}</p>
+      <Link to="/" className="home-btn">{t('common.goHome')}</Link>
+    </div>
+  );
+}
+
 function App() {
   const { t } = useTranslation();
   return (
@@ -45,6 +56,7 @@ function App() {
             <Route path="/games" element={<Games />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/send-message" element={<SendMessage />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>

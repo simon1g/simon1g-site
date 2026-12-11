@@ -1,16 +1,29 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useSyncExternalStore } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { useSound } from '../context/SoundContext';
 
+const THEME_EVENT = 'simon1g-theme-change';
+
+function subscribeTheme(callback) {
+    window.addEventListener('storage', callback);
+    window.addEventListener(THEME_EVENT, callback);
+    return () => {
+        window.removeEventListener('storage', callback);
+        window.removeEventListener(THEME_EVENT, callback);
+    };
+}
+
+function getThemeSnapshot() {
+    return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+}
+
+function getServerThemeSnapshot() {
+    return 'dark';
+}
+
 export default function ThemeToggle() {
     const { playHover, playSuccess } = useSound();
-    const [theme, setTheme] = useState(() => {
-        if (typeof window !== 'undefined' && window.localStorage) {
-            const stored = localStorage.getItem('theme');
-            if (stored) return stored;
-        }
-        return 'dark';
-    });
+    const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
 
     useEffect(() => {
         const root = document.documentElement;
@@ -22,12 +35,13 @@ export default function ThemeToggle() {
             root.removeAttribute('data-theme');
             if (meta) meta.setAttribute('content', '#000000');
         }
-        localStorage.setItem('theme', theme);
     }, [theme]);
 
     const toggleTheme = () => {
         playSuccess(); // Success sound for theme toggle
-        setTheme(prev => prev === 'light' ? 'dark' : 'light');
+        const nextTheme = theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem('theme', nextTheme);
+        window.dispatchEvent(new Event(THEME_EVENT));
     };
 
     return (

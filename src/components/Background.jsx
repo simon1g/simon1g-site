@@ -5,8 +5,8 @@ const PARABOLA_YMIN = 0.15;
 const PARABOLA_YSPREAD = 0.55;
 const PARABOLA_XRANGE = [0.06, 0.94];
 
-// Generate a random seed once per page load/refresh (outside render cycle)
-const moduleSeed = Math.random() * 10000;
+// Deterministic seed for SSR/initial hydration; randomized after mount on the client.
+const DEFAULT_SEED = 1337;
 
 // Simple pure deterministic pseudo-random generator
 const createPrng = (seed) => {
@@ -40,9 +40,14 @@ const randomCloudsOnParabola = (prng, count = 10) =>
     });
 
 const Background = () => {
+    const [seed, setSeed] = React.useState(DEFAULT_SEED);
     const bgRef = React.useRef(null);
     const targetPos = React.useRef({ x: 0, y: 0 });
     const currentPos = React.useRef({ x: 0, y: 0 });
+
+    React.useEffect(() => {
+        setSeed(Math.random() * 10000);
+    }, []);
 
     React.useEffect(() => {
         let rafId;
@@ -108,7 +113,7 @@ const Background = () => {
     }, []);
 
     const stars = useMemo(() => {
-        const prng = createPrng(moduleSeed + 1);
+        const prng = createPrng(seed + 1);
         return Array.from({ length: 150 }).map((_, i) => ({
             id: i,
             top: `${prng() * 100}%`,
@@ -118,10 +123,10 @@ const Background = () => {
             delay: `${prng() * 5}s`,
             parallax: prng() * 15 + 5,
         }));
-    }, []);
+    }, [seed]);
 
     const shootingStars = useMemo(() => {
-        const prng = createPrng(moduleSeed + 2);
+        const prng = createPrng(seed + 2);
         return Array.from({ length: 3 }).map((_, i) => ({
             id: i,
             top: `${prng() * 50}%`,
@@ -129,22 +134,22 @@ const Background = () => {
             delay: `${prng() * 20}s`,
             duration: `${prng() * 2 + 3}s`,
         }));
-    }, []);
+    }, [seed]);
 
     const sunPosition = useMemo(() => {
-        const prng = createPrng(moduleSeed + 3);
+        const prng = createPrng(seed + 3);
         const pos = randomPointOnParabola(prng);
         return { ...pos, parallax: 15 };
-    }, []);
+    }, [seed]);
 
     const clouds = useMemo(() => {
-        const prng = createPrng(moduleSeed + 4);
+        const prng = createPrng(seed + 4);
         const baseClouds = randomCloudsOnParabola(prng, 10);
         return baseClouds.map(c => ({
             ...c,
             parallax: prng() * 20 + 10
         }));
-    }, []);
+    }, [seed]);
 
     return (
         <div className="background" ref={bgRef}>

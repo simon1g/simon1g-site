@@ -14,9 +14,11 @@ export default function LazyImage({
   srcSet,
   ...props
 }) {
-  const [hasLoaded, setHasLoaded] = useState(false);
-  const [hasError, setHasError] = useState(false);
+  const [loadedSrc, setLoadedSrc] = useState(null);
+  const [errorSrc, setErrorSrc] = useState(null);
 
+  const hasError = errorSrc === src;
+  const hasLoaded = loadedSrc === src || hasError;
   const effectiveLoading = loading || (fetchPriority === 'high' ? 'eager' : 'lazy');
 
   return (
@@ -29,11 +31,8 @@ export default function LazyImage({
       fetchPriority={fetchPriority}
       sizes={sizes}
       srcSet={srcSet}
-      onLoad={() => setHasLoaded(true)}
-      onError={() => {
-        setHasError(true);
-        setHasLoaded(true);
-      }}
+      onLoad={() => setLoadedSrc(src)}
+      onError={() => setErrorSrc(src)}
       style={{
         opacity: (hasLoaded || fetchPriority === 'high') ? 1 : 0,
         transition: fetchPriority === 'high' ? 'none' : 'opacity 0.3s ease-out',

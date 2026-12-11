@@ -1,21 +1,31 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
+
+const SOUND_EVENT = 'simon1g-sound-change';
+
+function subscribeSound(callback) {
+    window.addEventListener('storage', callback);
+    window.addEventListener(SOUND_EVENT, callback);
+    return () => {
+        window.removeEventListener('storage', callback);
+        window.removeEventListener(SOUND_EVENT, callback);
+    };
+}
+
+function getSoundSnapshot() {
+    if (typeof window !== 'undefined' && window.localStorage) {
+        return localStorage.getItem('sound_enabled') === 'true';
+    }
+    return false;
+}
+
+function getServerSoundSnapshot() {
+    return false;
+}
 
 const useSound = () => {
-    const [isEnabled, setIsEnabled] = useState(() => {
-        if (typeof window !== 'undefined' && window.localStorage) {
-            const stored = localStorage.getItem('sound_enabled');
-            return stored === null ? false : stored === 'true';
-        }
-        return false;
-    });
+    const isEnabled = useSyncExternalStore(subscribeSound, getSoundSnapshot, getServerSoundSnapshot);
 
     const audioContext = useRef(null);
-
-    useEffect(() => {
-        if (typeof window !== 'undefined' && window.localStorage) {
-            localStorage.setItem('sound_enabled', isEnabled);
-        }
-    }, [isEnabled]);
 
     const initAudio = () => {
         if (!audioContext.current) {
@@ -95,7 +105,12 @@ const useSound = () => {
         secondOsc.stop(ctx.currentTime + 0.3);
     };
 
-    const toggleSound = () => setIsEnabled(prev => !prev);
+    const toggleSound = () => {
+        if (typeof window !== 'undefined' && window.localStorage) {
+            localStorage.setItem('sound_enabled', String(!isEnabled));
+            window.dispatchEvent(new Event(SOUND_EVENT));
+        }
+    };
 
     return { playHover, playClick, playSuccess, isEnabled, toggleSound };
 };
