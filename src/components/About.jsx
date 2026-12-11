@@ -107,10 +107,6 @@ export default function About() {
             </p>
 
             <div className="about-socials">
-                {/* <a href="https://twitter.com/simon1g_xyz" target="_blank" rel="noopener noreferrer" className="about-social-link twitter" onMouseEnter={playHover} onClick={playClick}>
-                    <TwitterIcon size={24} />
-                    <span>Twitter</span>
-                </a> */}
                 <a href="https://discord.com/users/385106645052686339" target="_blank" rel="noopener noreferrer" className="about-social-link discord" onMouseEnter={playHover} onClick={playClick}>
                     <MessageCircle size={24} />
                     <span>Discord</span>
