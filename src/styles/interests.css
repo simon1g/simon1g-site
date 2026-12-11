@@ -247,11 +247,6 @@
     transform: scale(1.1);
 }
 
-.about-social-link.twitter:hover {
-    color: #1DA1F2;
-    border-color: #1DA1F2;
-}
-
 .about-social-link.youtube:hover {
     color: #FF0000;
     border-color: #FF0000;
