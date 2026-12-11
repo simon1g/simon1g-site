@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useRef } from 'r
 
 const API_ENDPOINT = '/api/listenbrainz';
 const POLL_INTERVAL_MS = 20000;
+const FETCH_TIMEOUT_MS = 8000;
 
 const ListenBrainzContext = createContext({ activity: null, loading: true, isOnline: false });
 
@@ -15,9 +16,18 @@ export const ListenBrainzProvider = ({ children }) => {
     const currentTrackRef = useRef({ id: null, artwork: null });
 
     useEffect(() => {
+        let active = true;
+        let inFlight = false;
+        let controller;
+
         const fetchData = async () => {
+            if (inFlight) return;
+            inFlight = true;
+            controller = new AbortController();
+            const timeoutId = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
             try {
-                const res = await fetch(API_ENDPOINT);
+                const res = await fetch(API_ENDPOINT, { signal: controller.signal });
                 if (!res.ok) throw new Error(`ListenBrainz API returned ${res.status}`);
 
                 const data = await res.json();
@@ -40,20 +50,28 @@ export const ListenBrainzProvider = ({ children }) => {
                     currentTrackRef.current = { id: null, artwork: null };
                 }
 
-                setActivity(newAct);
+                if (active) setActivity(newAct);
             } catch (error) {
-                console.error('ListenBrainz fetch error', error);
-                currentTrackRef.current = { id: null, artwork: null };
-                setActivity(null);
+                if (active) {
+                    console.error('ListenBrainz fetch error', error);
+                    currentTrackRef.current = { id: null, artwork: null };
+                    setActivity(null);
+                }
             } finally {
-                setLoading(false);
+                window.clearTimeout(timeoutId);
+                inFlight = false;
+                if (active) setLoading(false);
             }
         };
 
         fetchData();
         const interval = setInterval(fetchData, POLL_INTERVAL_MS);
 
-        return () => clearInterval(interval);
+        return () => {
+            active = false;
+            clearInterval(interval);
+            controller?.abort();
+        };
     }, []);
 
     const isOnline = activity?.is_now_playing === true;

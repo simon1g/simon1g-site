@@ -97,7 +97,10 @@ for (const [route, meta] of Object.entries(pages)) {
     console.error(`FAILED ${route}: ${err?.message || err}`);
   }
 }
-if (failed) console.warn(`${failed} route(s) were skipped and still serve the normal SPA shell.`);
+if (failed) {
+  console.warn(`${failed} route(s) were skipped and still serve the normal SPA shell.`);
+  process.exitCode = 1;
+}
 
 const gamesData = fs.readFileSync(path.resolve('src/games.json'));
 const gamesOutput = path.join(dist, 'data', 'games.json');

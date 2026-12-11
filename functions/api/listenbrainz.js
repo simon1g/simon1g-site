@@ -1,5 +1,16 @@
 // "Now listening" endpoint, backed by ListenBrainz (public API, no key needed).
 const LB_USER = "simon1g"; // <-- your ListenBrainz username (change if it differs)
+const UPSTREAM_TIMEOUT_MS = 5000;
+
+async function fetchWithTimeout(url) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
+    try {
+        return await fetch(url, { signal: controller.signal });
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
 
 // Cover Art Archive fallback for listens without a matching iTunes result
 function artworkFromCAA(info) {
@@ -11,7 +22,7 @@ function artworkFromCAA(info) {
 async function fetchArtworkITunes(artist, track) {
     try {
         const query = encodeURIComponent(`${artist} ${track}`);
-        const res = await fetch(`https://itunes.apple.com/search?term=${query}&media=music&entity=song&limit=1`);
+        const res = await fetchWithTimeout(`https://itunes.apple.com/search?term=${query}&media=music&entity=song&limit=1`);
         if (res.ok) {
             const data = await res.json();
             if (data.resultCount > 0 && data.results?.[0]?.artworkUrl100) {
@@ -107,7 +118,7 @@ export async function onRequest({ request, waitUntil }) {
         let shouldCache = false;
 
         try {
-            const lbRes = await fetch(
+            const lbRes = await fetchWithTimeout(
                 `https://api.listenbrainz.org/1/user/${encodeURIComponent(LB_USER)}/playing-now`
             );
 
