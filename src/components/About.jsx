@@ -16,11 +16,11 @@ const RedditIcon = ({ size = 24 }) => (
     </svg>
 );
 
-const TwitterIcon = ({ size = 24 }) => (
+/* const TwitterIcon = ({ size = 24 }) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
     </svg>
-);
+); */
 
 
 
@@ -107,10 +107,10 @@ export default function About() {
             </p>
 
             <div className="about-socials">
-                <a href="https://twitter.com/simon1g_xyz" target="_blank" rel="noopener noreferrer" className="about-social-link twitter" onMouseEnter={playHover} onClick={playClick}>
+                {/* <a href="https://twitter.com/simon1g_xyz" target="_blank" rel="noopener noreferrer" className="about-social-link twitter" onMouseEnter={playHover} onClick={playClick}>
                     <TwitterIcon size={24} />
                     <span>Twitter</span>
-                </a>
+                </a> */}
                 <a href="https://discord.com/users/385106645052686339" target="_blank" rel="noopener noreferrer" className="about-social-link discord" onMouseEnter={playHover} onClick={playClick}>
                     <MessageCircle size={24} />
                     <span>Discord</span>
