@@ -16,6 +16,7 @@ const createPrng = (seed) => {
 const Snowfall = () => {
     const flakes = useMemo(() => {
         const random = createPrng(1206);
+        const crystalRandom = createPrng(1207);
         return Array.from({ length: SNOWFLAKE_COUNT }, (_, id) => {
             const duration = 10 + random() * 12;
             return {
@@ -26,6 +27,7 @@ const Snowfall = () => {
                 delay: -random() * duration,
                 drift: -60 + random() * 120,
                 opacity: 0.35 + random() * 0.55,
+                isCrystal: crystalRandom() < 0.4,
             };
         });
     }, []);
@@ -35,7 +37,7 @@ const Snowfall = () => {
             {flakes.map((flake) => (
                 <div
                     key={flake.id}
-                    className="snowflake"
+                    className={`snowflake${flake.isCrystal ? ' snowflake--crystal' : ''}`}
                     style={{
                         '--left': `${flake.left}%`,
                         '--size': `${flake.size}px`,

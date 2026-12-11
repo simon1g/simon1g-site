@@ -34,6 +34,22 @@
     will-change: transform;
 }
 
+.snowflake--crystal {
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.snowflake--crystal::before {
+    content: "\2744";
+    display: block;
+    color: var(--snow-color);
+    font-size: calc(var(--size) * 2.5);
+    line-height: 1;
+    text-align: center;
+    text-shadow: 0 0 calc(var(--size) * 1.5) var(--snow-shadow);
+}
+
 @keyframes snowfall {
     from {
         transform: translate3d(0, -10vh, 0) rotate(0deg);
