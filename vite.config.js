@@ -3,8 +3,6 @@ import react from '@vitejs/plugin-react'
 import { execFileSync } from 'node:child_process'
 
 const privacySources = [
-  'PRIVACY_POLICY_EN.md',
-  'POLITYKA_PRYWATNOSCI_PL.md',
   'src/locales/en/privacy.json',
   'src/locales/pl/privacy.json',
 ];

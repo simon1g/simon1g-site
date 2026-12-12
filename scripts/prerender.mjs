@@ -44,7 +44,7 @@ const sitemapSources = {
   '/astropics': ['src/components/Astrophotography.jsx', 'src/components/Gallery.jsx', 'src/assets/astropics', 'src/hooks/useGallery.js'],
   '/about': ['src/components/About.jsx', 'src/locales/en/about.json', 'src/locales/pl/about.json'],
   '/games': ['src/components/Games.jsx', 'src/games.json', 'src/locales/en/games.json', 'src/locales/pl/games.json'],
-  '/privacy': ['src/components/Privacy.jsx', 'PRIVACY_POLICY_EN.md', 'POLITYKA_PRYWATNOSCI_PL.md', 'src/locales/en/privacy.json', 'src/locales/pl/privacy.json'],
+  '/privacy': ['src/components/Privacy.jsx', 'src/locales/en/privacy.json', 'src/locales/pl/privacy.json'],
 };
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
