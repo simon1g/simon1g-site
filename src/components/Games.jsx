@@ -4,6 +4,13 @@ import { useTranslation } from 'react-i18next';
 import LazyImage from './LazyImage';
 import '../styles/games.css';
 
+const gameIcons = Object.fromEntries(
+    Object.entries(import.meta.glob('../assets/games/*.{png,jpg,jpeg,webp}', {
+        eager: true,
+        import: 'default',
+    })).map(([path, url]) => [path.split('/').pop(), url])
+);
+
 export default function Games() {
     const { playHover, playClick } = useSound();
     const { t } = useTranslation();
@@ -25,7 +32,7 @@ export default function Games() {
                         onClick={playClick}
                     >
                         <LazyImage
-                            src={game.icon}
+                            src={gameIcons[game.icon.split('/').pop()]}
                             alt={game.name}
                             className="game-icon"
                         />
