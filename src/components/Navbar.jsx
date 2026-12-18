@@ -5,7 +5,6 @@ import { Menu, X, Volume2, VolumeX } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import LanguageToggle from './LanguageToggle';
 import { useSound } from '../context/SoundContext';
-import { useListenBrainz } from '../context/ListenBrainzContext';
 import { useTranslation } from 'react-i18next';
 import '../styles/navbar.css';
 
@@ -14,7 +13,6 @@ const MOBILE_BREAKPOINT = 768;
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
-    const { isOnline } = useListenBrainz();
     const { playHover, playClick, isEnabled, toggleSound } = useSound();
     const { t } = useTranslation();
 
@@ -86,12 +84,6 @@ export default function Navbar() {
 
                     <div className="mobile-right-group">
                         <div className="nav-actions">
-                            <span
-                                className={`status-indicator ${isOnline ? 'status-online' : ''}`}
-                                title={isOnline ? t('nav.online') : t('nav.offline')}
-                                aria-label={isOnline ? t('nav.online') : t('nav.offline')}
-                            />
-
                             <button
                                 className="theme-toggle"
                                 onClick={() => {

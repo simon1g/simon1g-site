@@ -76,20 +76,6 @@
     background-color: var(--border-color);
 }
 
-.status-indicator {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: #9ca3af;
-    /* Gray */
-    margin-right: 5px;
-}
-
-.status-online {
-    background-color: var(--success-color);
-    box-shadow: 0 0 8px var(--success-color);
-}
-
 .social-link {
     display: flex;
     align-items: center;
