@@ -12,11 +12,16 @@ SIZES = [400, 800, 1200]
 QUALITY = 75
 
 SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".heic"}
-EXCLUDED_DIRS = {"pixelart"}
+EXCLUDED_DIRS = {"games"}
+LOSSLESS_DIRS = {"pixelart"}
 
 
 def is_excluded(path: Path) -> bool:
     return any(part.lower() in EXCLUDED_DIRS for part in path.parts)
+
+
+def is_lossless_asset(path: Path) -> bool:
+    return any(part.lower() in LOSSLESS_DIRS for part in path.parts)
 
 
 def save_variant(img, output_path, width, quality):
@@ -47,7 +52,10 @@ def optimize_image(path: Path):
     if any(path.name.endswith(f"-{s}w.webp") for s in SIZES):
         return
 
-    is_pixelart = is_excluded(path)
+    if is_excluded(path):
+        return
+
+    is_pixelart = is_lossless_asset(path)
     is_already_webp = (ext == ".webp")
 
     if is_already_webp:
@@ -104,7 +112,7 @@ def main():
         subprocess.run([
             "exiftool", "-overwrite_original", "-r",
             "-ext", "jpg", "-ext", "jpeg", "-ext", "png", "-ext", "webp",
-            "-if", "not $Copyright",
+            "-if", r"not $Copyright and $Directory !~ m{(?:^|[\\/])games(?:[\\/]|$)}i",
             "-Copyright=Copyright 2026 simon1g.xyz",
             "-Artist=simon1g",
             "-XMP-dc:Rights=Copyright 2026 simon1g.xyz",
