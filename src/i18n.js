@@ -53,6 +53,14 @@ i18n
         resources,
         fallbackLng: 'en',
         supportedLngs: ['en', 'pl'],
+        detection: {
+            order: ['cookie', 'localStorage', 'navigator'],
+            lookupCookie: 'i18nextLng',
+            lookupLocalStorage: 'i18nextLng',
+            caches: ['cookie', 'localStorage'],
+            cookieMinutes: 525600,
+            cookieOptions: { path: '/', sameSite: 'lax' }
+        },
         interpolation: {
             escapeValue: false
         }

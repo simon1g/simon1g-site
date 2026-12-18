@@ -4,6 +4,17 @@ import { useSound } from '../context/SoundContext';
 
 const THEME_EVENT = 'simon1g-theme-change';
 
+function getStoredTheme() {
+    const cookieTheme = document.cookie
+        .split('; ')
+        .find((cookie) => cookie.startsWith('theme='))
+        ?.slice('theme='.length);
+    if (cookieTheme === 'light' || cookieTheme === 'dark') return cookieTheme;
+
+    const localTheme = localStorage.getItem('theme');
+    return localTheme === 'light' ? 'light' : 'dark';
+}
+
 function subscribeTheme(callback) {
     window.addEventListener('storage', callback);
     window.addEventListener(THEME_EVENT, callback);
@@ -14,7 +25,7 @@ function subscribeTheme(callback) {
 }
 
 function getThemeSnapshot() {
-    return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+    return getStoredTheme();
 }
 
 function getServerThemeSnapshot() {
@@ -40,6 +51,7 @@ export default function ThemeToggle() {
     const toggleTheme = () => {
         playSuccess(); // Success sound for theme toggle
         const nextTheme = theme === 'light' ? 'dark' : 'light';
+        document.cookie = `theme=${nextTheme}; Max-Age=31536000; Path=/; SameSite=Lax`;
         localStorage.setItem('theme', nextTheme);
         window.dispatchEvent(new Event(THEME_EVENT));
     };
