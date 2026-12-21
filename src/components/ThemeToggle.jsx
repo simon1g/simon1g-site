@@ -5,14 +5,16 @@ import { useSound } from '../context/SoundContext';
 const THEME_EVENT = 'simon1g-theme-change';
 
 function getStoredTheme() {
+    const localTheme = localStorage.getItem('theme');
+    if (localTheme === 'light' || localTheme === 'dark') return localTheme;
+
     const cookieTheme = document.cookie
         .split('; ')
         .find((cookie) => cookie.startsWith('theme='))
         ?.slice('theme='.length);
     if (cookieTheme === 'light' || cookieTheme === 'dark') return cookieTheme;
 
-    const localTheme = localStorage.getItem('theme');
-    return localTheme === 'light' ? 'light' : 'dark';
+    return 'dark';
 }
 
 function subscribeTheme(callback) {

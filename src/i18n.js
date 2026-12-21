@@ -54,10 +54,10 @@ i18n
         fallbackLng: 'en',
         supportedLngs: ['en', 'pl'],
         detection: {
-            order: ['cookie', 'localStorage', 'navigator'],
+            order: ['localStorage', 'cookie', 'navigator'],
             lookupCookie: 'i18nextLng',
             lookupLocalStorage: 'i18nextLng',
-            caches: ['cookie', 'localStorage'],
+            caches: ['localStorage', 'cookie'],
             cookieMinutes: 525600,
             cookieOptions: { path: '/', sameSite: 'lax' }
         },

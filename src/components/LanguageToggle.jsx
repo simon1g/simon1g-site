@@ -47,10 +47,12 @@ export default function LanguageToggle() {
     );
     const currentLang = (i18n.resolvedLanguage || i18n.language || 'en').toLowerCase();
     const isEnglish = currentLang.startsWith('en');
+    const targetLang = isEnglish ? 'pl' : 'en';
 
     const toggleLanguage = () => {
-        const newLang = isEnglish ? 'pl' : 'en';
-        i18n.changeLanguage(newLang);
+        window.localStorage.setItem('i18nextLng', targetLang);
+        document.cookie = `i18nextLng=${targetLang}; Max-Age=31536000; Path=/; SameSite=Lax`;
+        i18n.changeLanguage(targetLang);
         playClick();
     };
 
@@ -72,9 +74,9 @@ export default function LanguageToggle() {
             }}
         >
             {doesSupportFlagEmojis && (
-                <span aria-hidden="true">{isEnglish ? '🇬🇧' : '🇵🇱'}</span>
+                <span aria-hidden="true">{isEnglish ? '🇵🇱' : '🇬🇧'}</span>
             )}
-            {currentLang.toUpperCase().substring(0, 2)}
+            {targetLang.toUpperCase()}
         </button>
     );
 }
