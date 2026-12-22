@@ -1,5 +1,5 @@
 name = "simon1g"
-compatibility_date = "2026-07-01"
+compatibility_date = "2026-12-16"
 pages_build_output_dir = "dist"
 
 [[d1_databases]]
