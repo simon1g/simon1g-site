@@ -12,5 +12,20 @@ export async function onRequest(context) {
         return Response.redirect(url.toString(), 301);
     }
 
-    return context.next();
+    const response = await context.next();
+    if (
+        url.pathname.startsWith('/assets/') &&
+        response.headers.get('Content-Type')?.toLowerCase().startsWith('text/html')
+    ) {
+        return new Response('Not Found', {
+            status: 404,
+            headers: {
+                'Cache-Control': 'no-store',
+                'Content-Type': 'text/plain; charset=utf-8',
+                'X-Content-Type-Options': 'nosniff',
+            },
+        });
+    }
+
+    return response;
 }
