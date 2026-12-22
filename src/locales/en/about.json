@@ -1,55 +1,55 @@
 {
   "title": "About",
-  "intro": "Hi!!! im Simon! i enjoy exploring new things. scroll down to learn more about my hobbies :>",
+  "intro": "Hi!!! im simon! i enjoy exploring new things. scroll down to learn more about my hobbies :>",
   "mobileHint": "click to expand the interest silly",
   "detailPlaceholder": "↓↓ click on an interest to learn more silly ↓↓",
-  "gamesLink": "A list of games i play :p",
-  "socialsLinks": "Links to my socials:",
+  "gamesLink": "a list of games i play :p",
+  "socialsLinks": "links to my socials:",
   "bio": "i enjoy hiking and stargazing as much as gaming and programming. im also a big anime fan my favorite color is maroon and i love monster energy way too much im a calm person who likes direct people and quiet places",
   "interests": {
     "astronomy": {
-      "name": "Astronomy",
-      "description": "Been into stars for a while and love everything about space, with astrophotography being my favorite part. My favorite mission is ESA's JUICE"
+      "name": "astronomy",
+      "description": "been into stars for a while and love everything about space, with astrophotography being my favorite part. my favorite mission is esa's juice"
     },
     "astrophotography": {
-      "name": "Astrophotography",
-      "description": "Same as astronomy, but with photos. Been at it for a while, shooting with my phone and a small telescope. My favorite space object is the Pleiades, aka the Seven Sisters"
+      "name": "astrophotography",
+      "description": "same as astronomy, but with photos. been at it for a while, shooting with my phone and a small telescope. my favorite space object is the pleiades, aka the seven sisters"
     },
     "programming": {
-      "name": "Programming",
-      "description": "I mostly use Python, plus HTML, CSS, JavaScript and React for web development (this site is one example), and Java"
+      "name": "programming",
+      "description": "i mostly use python, plus html, css, javascript and react for web development (this site is one example), and java"
     },
     "pixelArt": {
-      "name": "Pixel Art",
-      "description": "Drawing pixel art is fun, and I've been doing it for a while now. I mostly work in GIMP"
+      "name": "pixel art",
+      "description": "drawing pixel art is fun, and i've been doing it for a while now. i mostly work in gimp"
     },
     "gaming": {
-      "name": "Gaming",
-      "description": "I've been playing games for ages. I love games, mostly multiplayer with friends or singleplayer, just playing for fun"
+      "name": "gaming",
+      "description": "i've been playing games for ages. i love games, mostly multiplayer with friends or singleplayer, just playing for fun"
     },
     "hiking": {
-      "name": "Hiking",
-      "description": "Walking and hiking are fun. I love nature, so it's natural to me"
+      "name": "hiking",
+      "description": "walking and hiking are fun. i love nature, so it's natural to me"
     },
     "cycling": {
-      "name": "Cycling",
-      "description": "Same as hiking—I love it"
+      "name": "cycling",
+      "description": "same as hiking—i love it"
     },
     "anime": {
-      "name": "Anime",
-      "description": "Over 600 anime watched so yea I guess I like it"
+      "name": "anime",
+      "description": "over 600 anime watched so yea i guess i like it"
     },
     "music": {
-      "name": "Music",
-      "description": "EDM, hardstyle, electronic, pop, indie, rock, metal, upbeat, AND MY BOY AVICII ◢◤ also I have like 60 albums on CDs so yeah"
+      "name": "music",
+      "description": "edm, hardstyle, electronic, pop, indie, rock, metal, upbeat, and my boy avicii ◢◤ also i have like 60 albums on cds so yeah"
     },
     "animals": {
-      "name": "Animals",
-      "description": "I fuck heavy with all things alive. My favorites include: guinea pigs, seals, hamsters, seals, sea lions, seals, sunfish, seals, ducks, seals, frogs, seals, cats, seals and dogs and seals"
+      "name": "animals",
+      "description": "i fuck heavy with all things alive. my favorites include: guinea pigs, seals, hamsters, seals, sea lions, seals, sunfish, seals, ducks, seals, frogs, seals, cats, seals and dogs and seals"
     },
     "cooking": {
-      "name": "Cooking",
-      "description": "I ain't Gordon Ramsay but I know my way around a kitchen, it's relaxing and fun, I wish I knew how to bake too, maybe one day"
+      "name": "cooking",
+      "description": "i ain't gordon ramsay but i know my way around a kitchen, it's relaxing and fun, i wish i knew how to bake too, maybe one day"
     }
   }
 }

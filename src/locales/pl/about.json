@@ -1,55 +1,55 @@
 {
   "title": "O mnie",
-  "intro": "Siema cześć i czołem! jestem szymon! uwielbiam odkrywać nowe rzeczy :D przewiń żeby dowiedzieć się więcej o mnie",
+  "intro": "Siema cześć i czołem! jestem szymon! uwielbiam odkrywać nowe rzeczy :d przewiń żeby dowiedzieć się więcej o mnie",
   "mobileHint": "kliknij, żeby rozwinąć zainteresowanie",
   "detailPlaceholder": "↓↓ kliknij zainteresowanie, żeby dowiedzieć się więcej... debilu ↓↓",
-  "gamesLink": "Lista gier w które gram duh :p",
-  "socialsLinks": "Linki do moich sociali:",
-  "bio": "lubię las, grać i programować. Jestem dużym fanem anime, kocham kolor bordowy i trochę za bardzo lubię monsterki. jestem spokojny, raczej introwertyczny. cenię bezpośredniość i ciszę.",
+  "gamesLink": "lista gier w które gram duh :p",
+  "socialsLinks": "linki do moich sociali:",
+  "bio": "lubię las, grać i programować. jestem dużym fanem anime, kocham kolor bordowy i trochę za bardzo lubię monsterki. jestem spokojny, raczej introwertyczny. cenię bezpośredniość i ciszę.",
   "interests": {
     "astronomy": {
-      "name": "Astronomia",
-      "description": "Interesuję się gwiazdami od dawna. Kocham wszystko związane z kosmosem, a najbardziej astrofotografię. Moja ulubiona misja to ESA JUICE"
+      "name": "astronomia",
+      "description": "interesuję się gwiazdami od dawna. kocham wszystko związane z kosmosem, a najbardziej astrofotografię. moja ulubiona misja to esa juice"
     },
     "astrophotography": {
-      "name": "Astrofotografia",
-      "description": "To samo co astronomia, tylko ze zdjęciami. Bawię się tym od jakiegoś czasu. Fotografuję telefonem i małym teleskopem. Moje ulubione obiekty kosmiczne to Plejady (Siedem Sióstr :D)"
+      "name": "astrofotografia",
+      "description": "to samo co astronomia, tylko ze zdjęciami. bawię się tym od jakiegoś czasu. fotografuję telefonem i małym teleskopem. moje ulubione obiekty kosmiczne to plejady (siedem sióstr :d)"
     },
     "programming": {
-      "name": "Programowanie",
-      "description": "Najczęściej używam Pythona. Do stron HTML, CSS, JavaScript i React (ta strona jest tego przykładem), a także Javę musze sie nauczyć..."
+      "name": "programowanie",
+      "description": "najczęściej używam pythona. do stron html, css, javascript i react (ta strona jest tego przykładem), a także javę musze sie nauczyć..."
     },
     "pixelArt": {
-      "name": "Pixel Art",
-      "description": "Rysowanie pixel artu jest po prostu świetne i robię to już dość długo. Najczęściej w GIMP-ie"
+      "name": "pixel art",
+      "description": "rysowanie pixel artu jest po prostu świetne i robię to już dość długo. najczęściej w gimp-ie"
     },
     "gaming": {
-      "name": "Gry",
-      "description": "Gram od wieków. Kocham gry, głównie multiplayer ze znajomymi albo singleplayer. Gram po prostu dla przyjemności więc nie jestem żadnym sweatem"
+      "name": "gry",
+      "description": "gram od wieków. kocham gry, głównie multiplayer ze znajomymi albo singleplayer. gram po prostu dla przyjemności więc nie jestem żadnym sweatem"
     },
     "hiking": {
-      "name": "Hiking",
-      "description": "Spacerowanie i hiking są najlepsze. Kocham naturę, więc to dla mnie naturalne :p"
+      "name": "hiking",
+      "description": "spacerowanie i hiking są najlepsze. kocham naturę, więc to dla mnie naturalne :p"
     },
     "cycling": {
-      "name": "Jazda na rowerze",
-      "description": "Podobnie jak z hikingiem, lub piesze wycieczki lube sie to nazywa po polsku, uwielbiam to"
+      "name": "jazda na rowerze",
+      "description": "podobnie jak z hikingiem, lub piesze wycieczki lube sie to nazywa po polsku, uwielbiam to"
     },
     "anime": {
-      "name": "Anime",
-      "description": "Obejrzałem ponad 600 tytułów, więc chyba można powiedzieć, że lubię anime"
+      "name": "anime",
+      "description": "obejrzałem ponad 600 tytułów, więc chyba można powiedzieć, że lubię anime"
     },
     "music": {
-      "name": "Muzyka",
-      "description": "EDM, hardstyle, electronic, pop, indie, rock, metal, upbeat i mój ulubiony Avicii ◢◤. Mam też około 60 albumów na CD, więc no"
+      "name": "muzyka",
+      "description": "edm, hardstyle, electronic, pop, indie, rock, metal, upbeat i mój ulubiony avicii ◢◤. mam też około 60 albumów na cd, więc no"
     },
     "animals": {
-      "name": "Zwierzęta",
-      "description": "Bardzo lubię wszystkie żywe stworzonka. Moje ulubione to; świnki morskie, foki, chomiki, foki, lwy morskie, foki, samogłowy (se wygoogluj), foki, kaczki, foki, żaby, foki, koty, foki i psy i foki"
+      "name": "zwierzęta",
+      "description": "bardzo lubię wszystkie żywe stworzonka. moje ulubione to; świnki morskie, foki, chomiki, foki, lwy morskie, foki, samogłowy (se wygoogluj), foki, kaczki, foki, żaby, foki, koty, foki i psy i foki"
     },
     "cooking": {
-      "name": "Gotowanie",
-      "description": "Nie jestem żadnym gordonem ramsayem czy magda gessler, ale radzę sobie w kuchni. To całkiem relaksujące i przyjemne. Chciałbym też kiedyś nauczyć się piec ciasta może kiedyś :p"
+      "name": "gotowanie",
+      "description": "nie jestem żadnym gordonem ramsayem czy magda gessler, ale radzę sobie w kuchni. to całkiem relaksujące i przyjemne. chciałbym też kiedyś nauczyć się piec ciasta może kiedyś :p"
     }
   }
 }
