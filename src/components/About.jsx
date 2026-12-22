@@ -52,6 +52,47 @@ export default function About() {
                 <p className="about-card-text">
                     {t('about.intro')}
                 </p>
+                <p className="about-card-text about-card-bio">
+                    {t('about.bio').split('(POLSKA GUROM)').map((part, i, arr) => (
+                        <React.Fragment key={i}>
+                            {part}
+                            {i < arr.length - 1 && (
+                                <a href="https://tenor.com/view/polska-gurom-polska-gurom-pudzian-pudzianowski-gif-21488300" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-color)' }}>POLSKA GUROM</a>
+                            )}
+                        </React.Fragment>
+                    ))}
+                </p>
+            </div>
+
+            <p className="about-links-text">
+                {t('about.socialsLinks')}
+            </p>
+
+            <div className="about-socials">
+                <a href="https://discord.com/users/385106645052686339" target="_blank" rel="noopener noreferrer" className="about-social-link discord" onMouseEnter={playHover} onClick={playClick}>
+                    <SocialLogo src={discordLogo} />
+                    <span>Discord</span>
+                </a>
+                <a href="https://www.youtube.com/@imon1G" target="_blank" rel="noopener noreferrer" className="about-social-link youtube" onMouseEnter={playHover} onClick={playClick}>
+                    <SocialLogo src={youtubeLogo} />
+                    <span>YouTube</span>
+                </a>
+                <a href="https://soundcloud.com/simon1g-xyz" target="_blank" rel="noopener noreferrer" className="about-social-link soundcloud" onMouseEnter={playHover} onClick={playClick}>
+                    <SocialLogo src={soundcloudLogo} />
+                    <span>SoundCloud</span>
+                </a>
+                <a href="https://www.reddit.com/user/_ssSimon_/" target="_blank" rel="noopener noreferrer" className="about-social-link reddit" onMouseEnter={playHover} onClick={playClick}>
+                    <SocialLogo src={redditLogo} />
+                    <span>Reddit</span>
+                </a>
+                <a href="https://steamcommunity.com/id/simon1g/" target="_blank" rel="noopener noreferrer" className="about-social-link steam" onMouseEnter={playHover} onClick={playClick}>
+                    <SocialLogo src={steamLogo} />
+                    <span>Steam</span>
+                </a>
+                <a href="https://listenbrainz.org/user/simon1g/" target="_blank" rel="noopener noreferrer" className="about-social-link listenbrainz" onMouseEnter={playHover} onClick={playClick}>
+                    <SocialLogo src={listenBrainzLogo} />
+                    <span>ListenBrainz</span>
+                </a>
             </div>
 
             <div className="mobile-hint">
@@ -114,48 +155,6 @@ export default function About() {
                 })}
             </div>
 
-            <p className="about-links-text">
-                {t('about.socialsLinks')}
-            </p>
-
-            <div className="about-socials">
-                <a href="https://discord.com/users/385106645052686339" target="_blank" rel="noopener noreferrer" className="about-social-link discord" onMouseEnter={playHover} onClick={playClick}>
-                    <SocialLogo src={discordLogo} />
-                    <span>Discord</span>
-                </a>
-                <a href="https://www.youtube.com/@imon1G" target="_blank" rel="noopener noreferrer" className="about-social-link youtube" onMouseEnter={playHover} onClick={playClick}>
-                    <SocialLogo src={youtubeLogo} />
-                    <span>YouTube</span>
-                </a>
-                <a href="https://soundcloud.com/simon1g-xyz" target="_blank" rel="noopener noreferrer" className="about-social-link soundcloud" onMouseEnter={playHover} onClick={playClick}>
-                    <SocialLogo src={soundcloudLogo} />
-                    <span>SoundCloud</span>
-                </a>
-                <a href="https://www.reddit.com/user/_ssSimon_/" target="_blank" rel="noopener noreferrer" className="about-social-link reddit" onMouseEnter={playHover} onClick={playClick}>
-                    <SocialLogo src={redditLogo} />
-                    <span>Reddit</span>
-                </a>
-                <a href="https://steamcommunity.com/id/simon1g/" target="_blank" rel="noopener noreferrer" className="about-social-link steam" onMouseEnter={playHover} onClick={playClick}>
-                    <SocialLogo src={steamLogo} />
-                    <span>Steam</span>
-                </a>
-                <a href="https://listenbrainz.org/user/simon1g/" target="_blank" rel="noopener noreferrer" className="about-social-link listenbrainz" onMouseEnter={playHover} onClick={playClick}>
-                    <SocialLogo src={listenBrainzLogo} />
-                    <span>ListenBrainz</span>
-                </a>
-            </div>
-            <div className="glass-card about-card bio">
-                <p className="about-card-text">
-                    {t('about.bio').split('(POLSKA GUROM)').map((part, i, arr) => (
-                        <React.Fragment key={i}>
-                            {part}
-                            {i < arr.length - 1 && (
-                                <a href="https://tenor.com/view/polska-gurom-polska-gurom-pudzian-pudzianowski-gif-21488300" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-color)' }}>POLSKA GUROM</a>
-                            )}
-                        </React.Fragment>
-                    ))}
-                </p>
-            </div>
         </div>
     );
 }
