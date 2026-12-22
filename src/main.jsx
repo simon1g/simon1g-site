@@ -1,18 +1,25 @@
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import './styles/global.css'
-import './i18n'
+import i18n from './i18n'
 
 import { SoundProvider } from './context/SoundContext.jsx'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const app = (
   <React.StrictMode>
     <BrowserRouter>
       <SoundProvider>
         <App />
       </SoundProvider>
     </BrowserRouter>
-  </React.StrictMode>,
+  </React.StrictMode>
 )
+
+if (root.hasChildNodes() && i18n.resolvedLanguage?.startsWith('en')) {
+  hydrateRoot(root, app)
+} else {
+  createRoot(root).render(app)
+}

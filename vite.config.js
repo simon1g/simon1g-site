@@ -21,7 +21,7 @@ function getPrivacyLastUpdated() {
 }
 
 const privacyDate = new Date(`${getPrivacyLastUpdated()}T00:00:00Z`);
-const buildDate = new Date();
+const buildDate = new Date(process.env.SITE_BUILD_TIMESTAMP || Date.now());
 const formatPrivacyDate = (locale) => new Intl.DateTimeFormat(locale, {
   day: 'numeric',
   month: 'long',
