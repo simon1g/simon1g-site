@@ -293,14 +293,14 @@ button {
     color: var(--text-color);
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     display: inline-flex;
     align-items: center;
     justify-content: center;
 }
 
 .home-btn:hover {
-    transform: translateY(-2px);
+    transform: translateY(-5px);
     background: var(--accent-color);
     color: white;
     border-color: var(--accent-color);
