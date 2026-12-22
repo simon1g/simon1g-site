@@ -165,16 +165,19 @@ export default function Guestbook() {
                     required
                 />
 
-                {!turnstileSiteKey && <p className="guestbook-turnstile-message">{t('guestbook.turnstileMissingSiteKey')}</p>}
-                {turnstileSiteKey && !turnstileReady && !turnstileLoadFailed && (
-                    <p className="guestbook-turnstile-message">{t('guestbook.turnstileLoading')}</p>
-                )}
-                {turnstileLoadFailed && <p className="guestbook-turnstile-message" role="alert">{t('guestbook.errors.unavailable')}</p>}
-                <div className="guestbook-turnstile" ref={turnstileContainer} />
-
-                <button className="home-btn" type="submit" disabled={submitting || !turnstileToken}>
-                    {submitting ? t('guestbook.submitting') : t('guestbook.submit')}
-                </button>
+                <div className="guestbook-actions">
+                    <button className="home-btn" type="submit" disabled={submitting || !turnstileToken}>
+                        {submitting ? t('guestbook.submitting') : t('guestbook.submit')}
+                    </button>
+                    <div className="guestbook-turnstile">
+                        {!turnstileSiteKey && <p className="guestbook-turnstile-message">{t('guestbook.turnstileMissingSiteKey')}</p>}
+                        {turnstileSiteKey && !turnstileReady && !turnstileLoadFailed && (
+                            <p className="guestbook-turnstile-message">{t('guestbook.turnstileLoading')}</p>
+                        )}
+                        {turnstileLoadFailed && <p className="guestbook-turnstile-message" role="alert">{t('guestbook.errors.unavailable')}</p>}
+                        <div ref={turnstileContainer} />
+                    </div>
+                </div>
                 <p className="guestbook-status" role="status" aria-live="polite">{status}</p>
             </form>
 

@@ -41,7 +41,7 @@ export default function Navbar() {
         { name: t('nav.photography'), path: '/photography' },
         { name: t('nav.astrophotography'), path: '/astropics' },
         { name: t('nav.about'), path: '/about' },
-        /*{ name: t('nav.guestbook'), path: '/guestbook' },*/
+        { name: t('nav.guestbook'), path: '/guestbook' },
         { name: t('nav.sendMessage'), path: '/send-message' },
     ];
 

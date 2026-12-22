@@ -27,7 +27,7 @@ export default function About() {
         { name: t('about.interests.astrophotography.name'), icon: <Telescope size={32} />, description: t('about.interests.astrophotography.description') },
         { name: t('about.interests.programming.name'), icon: <Code size={32} />, description: t('about.interests.programming.description') },
         { name: t('about.interests.pixelArt.name'), icon: <Palette size={32} />, description: t('about.interests.pixelArt.description') },
-        { name: t('about.interests.gaming.name'), icon: <Gamepad2 size={32} />, description: t('about.interests.gaming.description') },
+        { id: 'gaming', name: t('about.interests.gaming.name'), icon: <Gamepad2 size={32} />, description: t('about.interests.gaming.description') },
         { name: t('about.interests.hiking.name'), icon: <Mountain size={32} />, description: t('about.interests.hiking.description') },
         { name: t('about.interests.cycling.name'), icon: <Bike size={32} />, description: t('about.interests.cycling.description') },
         { name: t('about.interests.anime.name'), icon: <Tv size={32} />, description: t('about.interests.anime.description') },
@@ -35,6 +35,12 @@ export default function About() {
         { name: t('about.interests.animals.name'), icon: <PawPrint size={32} />, description: t('about.interests.animals.description') },
         { name: t('about.interests.cooking.name'), icon: <Utensils size={32} />, description: t('about.interests.cooking.description') },
     ];
+    const renderGamesLink = () => (
+        <Link to="/about/games" className="home-btn" onMouseEnter={playHover} onClick={playClick}>
+            <Gamepad2 size={20} />
+            {t('about.gamesLink')}
+        </Link>
+    );
 
     return (
         <div className="container section">
@@ -44,13 +50,6 @@ export default function About() {
                 <p className="about-card-text">
                     {t('about.intro')}
                 </p>
-            </div>
-
-            <div className="about-games-link">
-                <Link to="/about/games" className="home-btn" onMouseEnter={playHover} onClick={playClick}>
-                    <Gamepad2 size={20} />
-                    {t('nav.games')}
-                </Link>
             </div>
 
             <div className="mobile-hint">
@@ -65,6 +64,11 @@ export default function About() {
                             <h3>{activeInterest.name}</h3>
                         </div>
                         <p>{activeInterest.description}</p>
+                        {activeInterest.id === 'gaming' && (
+                            <div className="about-games-link about-games-link--desktop">
+                                {renderGamesLink()}
+                            </div>
+                        )}
                     </div>
                 ) : (
                     <div className="detail-placeholder">
@@ -77,27 +81,33 @@ export default function About() {
                 {interests.map((item) => {
                     const isActive = activeInterest?.name === item.name;
                     return (
-                        <button
-                            type="button"
-                            key={item.name}
-                            className={`interest-item ${isActive ? 'active' : ''}`}
-                            aria-expanded={isActive}
-                            onClick={() => {
-                                playClick();
-                                setActiveInterest(isActive ? null : item);
-                            }}
-                            onMouseEnter={playHover}
-                        >
-                            <div className="interest-header">
-                                <div className="interest-icon">
-                                    {item.icon}
+                        <div className="interest-item-wrapper" key={item.name}>
+                            <button
+                                type="button"
+                                className={`interest-item ${isActive ? 'active' : ''}`}
+                                aria-expanded={isActive}
+                                onClick={() => {
+                                    playClick();
+                                    setActiveInterest(isActive ? null : item);
+                                }}
+                                onMouseEnter={playHover}
+                            >
+                                <div className="interest-header">
+                                    <div className="interest-icon">
+                                        {item.icon}
+                                    </div>
+                                    <span className="interest-name">{item.name}</span>
                                 </div>
-                                <span className="interest-name">{item.name}</span>
-                            </div>
-                            <div className={`interest-inline-description ${isActive ? 'visible' : ''}`}>
-                                <p>{item.description}</p>
-                            </div>
-                        </button>
+                                <div className={`interest-inline-description ${isActive ? 'visible' : ''}`}>
+                                    <p>{item.description}</p>
+                                </div>
+                            </button>
+                            {item.id === 'gaming' && isActive && (
+                                <div className="about-games-link about-games-link--mobile">
+                                    {renderGamesLink()}
+                                </div>
+                            )}
+                        </div>
                     );
                 })}
             </div>
