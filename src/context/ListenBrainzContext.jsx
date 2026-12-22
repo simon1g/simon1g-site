@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useMemo } from 'react';
 
 const API_ENDPOINT = '/api/listenbrainz';
 const POLL_INTERVAL_MS = 20000;
@@ -6,8 +6,20 @@ const FETCH_TIMEOUT_MS = 8000;
 
 const ListenBrainzContext = createContext({ activity: null, loading: true, isOnline: false });
 
+function isSameActivity(prev, next) {
+    if (prev === next) return true;
+    if (!prev || !next) return false;
+    return (
+        prev.details === next.details &&
+        prev.state === next.state &&
+        prev.details_url === next.details_url &&
+        prev.is_now_playing === next.is_now_playing &&
+        (prev.assets?.large_image || null) === (next.assets?.large_image || null)
+    );
+}
+
 /**
- * Shares a single ListenBrainz polling loop across Navbar and ListenBrainzBar.
+ * Provides ListenBrainz polling state to ListenBrainzBar.
  */
 export const ListenBrainzProvider = ({ children }) => {
     const [activity, setActivity] = useState(null);
@@ -19,9 +31,10 @@ export const ListenBrainzProvider = ({ children }) => {
         let active = true;
         let inFlight = false;
         let controller;
+        let intervalId = null;
 
         const fetchData = async () => {
-            if (inFlight) return;
+            if (inFlight || document.visibilityState === 'hidden') return;
             inFlight = true;
             controller = new AbortController();
             const timeoutId = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -34,7 +47,7 @@ export const ListenBrainzProvider = ({ children }) => {
                 const newAct = data?.active_activity || null;
 
                 if (newAct) {
-                    const songId = `${newAct.details}-${newAct.state}`;
+                    const songId = `${newAct.details || ''}\u0000${newAct.state || ''}`;
                     if (currentTrackRef.current.id === songId && currentTrackRef.current.artwork) {
                         newAct.assets = {
                             ...newAct.assets,
@@ -50,12 +63,14 @@ export const ListenBrainzProvider = ({ children }) => {
                     currentTrackRef.current = { id: null, artwork: null };
                 }
 
-                if (active) setActivity(newAct);
-            } catch (error) {
                 if (active) {
+                    setActivity((prev) => (isSameActivity(prev, newAct) ? prev : newAct));
+                }
+            } catch (error) {
+                if (active && error.name !== 'AbortError') {
                     console.error('ListenBrainz fetch error', error);
                     currentTrackRef.current = { id: null, artwork: null };
-                    setActivity(null);
+                    setActivity((prev) => (prev === null ? prev : null));
                 }
             } finally {
                 window.clearTimeout(timeoutId);
@@ -64,20 +79,45 @@ export const ListenBrainzProvider = ({ children }) => {
             }
         };
 
-        fetchData();
-        const interval = setInterval(fetchData, POLL_INTERVAL_MS);
+        const startPolling = () => {
+            if (intervalId !== null) return;
+            intervalId = window.setInterval(fetchData, POLL_INTERVAL_MS);
+        };
+
+        const stopPolling = () => {
+            if (intervalId === null) return;
+            window.clearInterval(intervalId);
+            intervalId = null;
+        };
+
+        const handleVisibilityChange = () => {
+            if (document.visibilityState === 'hidden') {
+                stopPolling();
+            } else {
+                fetchData();
+                startPolling();
+            }
+        };
+
+        if (document.visibilityState !== 'hidden') {
+            fetchData();
+            startPolling();
+        }
+        document.addEventListener('visibilitychange', handleVisibilityChange);
 
         return () => {
             active = false;
-            clearInterval(interval);
+            stopPolling();
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
             controller?.abort();
         };
     }, []);
 
     const isOnline = activity?.is_now_playing === true;
+    const value = useMemo(() => ({ activity, loading, isOnline }), [activity, loading, isOnline]);
 
     return (
-        <ListenBrainzContext.Provider value={{ activity, loading, isOnline }}>
+        <ListenBrainzContext.Provider value={value}>
             {children}
         </ListenBrainzContext.Provider>
     );

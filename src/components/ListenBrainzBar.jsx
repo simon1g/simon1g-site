@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Music, Activity } from 'lucide-react';
 import { useListenBrainz } from '../context/ListenBrainzContext';
 import '../styles/listenbrainz.css';
@@ -6,52 +6,8 @@ import '../styles/listenbrainz.css';
 const ActivityContent = ({ activity }) => {
     const artwork = activity.assets?.large_image;
     const track = activity.details || '';
-    const artist = activity.state || '';
-    const trackKey = `${track}\u0000${artist}`;
     const [failedArtwork, setFailedArtwork] = useState(null);
-    const [lookup, setLookup] = useState({ trackKey: null, artwork: null });
-    const shouldLookup = !artwork || failedArtwork === artwork;
-
-    useEffect(() => {
-        if (!shouldLookup || lookup.trackKey === trackKey || !track || !artist) return;
-
-        const controller = new AbortController();
-        const params = new URLSearchParams({
-            term: `${artist} ${track}`,
-            media: 'music',
-            entity: 'song',
-            limit: '5'
-        });
-
-        fetch(`https://itunes.apple.com/search?${params}`, { signal: controller.signal })
-            .then((response) => {
-                if (!response.ok) throw new Error(`Apple artwork search returned ${response.status}`);
-                return response.json();
-            })
-            .then((data) => {
-                const results = Array.isArray(data.results) ? data.results : [];
-                const normalize = (value) => value?.toLocaleLowerCase().replace(/[‘’]/g, "'").trim();
-                const result = results.find((item) =>
-                    normalize(item.artistName) === normalize(artist)
-                    && normalize(item.trackName) === normalize(track)
-                ) || results[0];
-                const fallbackArtwork = result?.artworkUrl100?.replace('100x100bb', '300x300bb') || null;
-
-                setLookup({ trackKey, artwork: fallbackArtwork });
-            })
-            .catch((error) => {
-                if (error.name !== 'AbortError') {
-                    console.error('Apple artwork lookup error', error);
-                    setLookup({ trackKey, artwork: null });
-                }
-            });
-
-        return () => controller.abort();
-    }, [artist, lookup.trackKey, shouldLookup, track, trackKey]);
-
-    const resolvedArtwork = artwork && failedArtwork !== artwork
-        ? artwork
-        : lookup.trackKey === trackKey ? lookup.artwork : null;
+    const resolvedArtwork = artwork && failedArtwork !== artwork ? artwork : null;
 
     return (
         <>
@@ -60,6 +16,9 @@ const ActivityContent = ({ activity }) => {
                     src={resolvedArtwork}
                     alt={`${track || 'Track'} cover art`}
                     className="listenbrainz-icon"
+                    width={52}
+                    height={52}
+                    decoding="async"
                     onError={() => setFailedArtwork(resolvedArtwork)}
                 />
             ) : (

@@ -15,24 +15,69 @@ async function fetchWithTimeout(url) {
 // Cover Art Archive fallback for listens without a matching iTunes result
 function artworkFromCAA(info) {
     const mbid = info?.release_mbid;
-    return mbid ? `https://coverartarchive.org/release/${mbid}/front-500` : null;
+    return mbid ? `https://coverartarchive.org/release/${mbid}/front-250` : null;
 }
 
-// Fallback: Search iTunes/Apple Music for official high-res covers
+function normalizeText(value) {
+    return value?.toLocaleLowerCase().replace(/[‘’]/g, "'").trim() || "";
+}
+
+// Fallback: Search iTunes/Apple Music for official covers with normalized matching
 async function fetchArtworkITunes(artist, track) {
     try {
-        const query = encodeURIComponent(`${artist} ${track}`);
-        const res = await fetchWithTimeout(`https://itunes.apple.com/search?term=${query}&media=music&entity=song&limit=1`);
+        const params = new URLSearchParams({
+            term: `${artist} ${track}`,
+            media: "music",
+            entity: "song",
+            limit: "5"
+        });
+        const res = await fetchWithTimeout(`https://itunes.apple.com/search?${params}`);
         if (res.ok) {
             const data = await res.json();
-            if (data.resultCount > 0 && data.results?.[0]?.artworkUrl100) {
-                return data.results[0].artworkUrl100.replace("100x100bb", "300x300bb");
+            const results = Array.isArray(data.results) ? data.results : [];
+            const normalizedArtist = normalizeText(artist);
+            const normalizedTrack = normalizeText(track);
+            const match = results.find((item) =>
+                normalizeText(item.artistName) === normalizedArtist
+                && normalizeText(item.trackName) === normalizedTrack
+            ) || results[0];
+            if (match?.artworkUrl100) {
+                return match.artworkUrl100.replace("100x100bb", "200x200bb");
             }
         }
     } catch {
         // Ignore fallback errors
     }
     return null;
+}
+
+async function resolveArtworkCached(cache, origin, artist, track, info, waitUntil) {
+    const artworkKeyUrl = new URL("/api/listenbrainz/_artwork", origin);
+    artworkKeyUrl.searchParams.set("artist", normalizeText(artist));
+    artworkKeyUrl.searchParams.set("track", normalizeText(track));
+    const artworkCacheKey = new Request(artworkKeyUrl.toString());
+
+    const cachedArtwork = await cache.match(artworkCacheKey);
+    if (cachedArtwork) {
+        const data = await cachedArtwork.json();
+        return data.artwork || artworkFromCAA(info);
+    }
+
+    const itunesArtwork = await fetchArtworkITunes(artist, track);
+    const maxAge = itunesArtwork ? 86400 : 3600;
+    waitUntil(
+        cache.put(
+            artworkCacheKey,
+            new Response(JSON.stringify({ artwork: itunesArtwork }), {
+                headers: {
+                    "content-type": "application/json",
+                    "Cache-Control": `public, max-age=${maxAge}, s-maxage=${maxAge}`
+                }
+            })
+        )
+    );
+
+    return itunesArtwork || artworkFromCAA(info);
 }
 
 const ALLOWED_ORIGINS = new Set([
@@ -83,7 +128,9 @@ function jsonResponse(data, cacheable = true) {
     return new Response(JSON.stringify(data), {
         headers: {
             "content-type": "application/json",
-            "Cache-Control": cacheable ? "public, max-age=15, s-maxage=15" : "no-store"
+            "Cache-Control": cacheable
+                ? "public, max-age=15, s-maxage=15, stale-while-revalidate=30"
+                : "no-store"
         }
     });
 }
@@ -110,7 +157,8 @@ export async function onRequest({ request, waitUntil }) {
 
         // Cache by path only, so adding ?random=123 can't bypass it
         const cache = caches.default;
-        const cacheKey = new Request(new URL(request.url).origin + "/api/listenbrainz");
+        const origin = new URL(request.url).origin;
+        const cacheKey = new Request(origin + "/api/listenbrainz");
         const cached = await cache.match(cacheKey);
         if (cached) return withCorsHeaders(cached, allowedOrigin);
 
@@ -133,9 +181,15 @@ export async function onRequest({ request, waitUntil }) {
                     const trackName = meta.track_name;
                     const info = meta.additional_info;
 
-                    // Prefer a directly hosted thumbnail; some CAA release pages have no front cover.
-                    const artwork = await fetchArtworkITunes(artistName, trackName)
-                        || artworkFromCAA(info);
+                    // Prefer a directly hosted thumbnail; cache artwork lookup per track.
+                    const artwork = await resolveArtworkCached(
+                        cache,
+                        origin,
+                        artistName,
+                        trackName,
+                        info,
+                        waitUntil
+                    );
 
                     const detailsUrl = info?.recording_mbid
                         ? `https://musicbrainz.org/recording/${info.recording_mbid}`
