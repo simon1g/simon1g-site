@@ -1,5 +1,6 @@
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageSequence
+import shutil
 import subprocess
 try:
     from pillow_heif import register_heif_opener
@@ -14,6 +15,10 @@ QUALITY = 75
 SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".heic"}
 EXCLUDED_DIRS = {"games"}
 LOSSLESS_DIRS = {"pixelart"}
+GAME_IMAGE_SIZE = (600, 900)
+GAME_IMAGE_QUALITY = 78
+GAME_ANIMATED_MAX_WIDTH = 500
+GAME_ANIMATED_QUALITY = 60
 
 
 def is_excluded(path: Path) -> bool:
@@ -102,11 +107,112 @@ def optimize_image(path: Path):
         print(f"✖ Failed: {path} ({e})")
 
 
+def optimize_game_images():
+    game_dir = SOURCE_DIR / "games"
+    if not game_dir.exists():
+        return
+
+    exiftool = "exiftool"
+    try:
+        subprocess.run([exiftool, "-ver"], check=True, capture_output=True, text=True)
+    except FileNotFoundError:
+        exiftool = None
+
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg:
+        encoders = subprocess.run(
+            [ffmpeg, "-hide_banner", "-encoders"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+        if "libwebp_anim" not in encoders:
+            ffmpeg = None
+
+    total_before = 0
+    total_after = 0
+    for path in sorted(game_dir.iterdir()):
+        if not path.is_file() or path.suffix.lower() not in SUPPORTED_EXTS or path.suffix.lower() == ".webp":
+            continue
+
+        output_path = path.with_suffix(".webp")
+        original_size = path.stat().st_size
+        total_before += original_size
+        with Image.open(path) as source:
+            metadata = {
+                "exif": source.info.get("exif"),
+                "xmp": source.info.get("xmp") or source.info.get("XML:com.adobe.xmp"),
+                "icc_profile": source.info.get("icc_profile"),
+            }
+            animated = getattr(source, "is_animated", False)
+            frame_count = getattr(source, "n_frames", 1)
+            loop = source.info.get("loop", 0)
+            source_width = source.width
+            frames = []
+            durations = []
+            if not (animated and ffmpeg):
+                for frame in ImageSequence.Iterator(source):
+                    frame_image = frame.convert("RGBA" if frame.mode in ("RGBA", "LA", "P") else "RGB")
+                    frame_image.thumbnail(GAME_IMAGE_SIZE, Image.Resampling.LANCZOS)
+                    frames.append(frame_image)
+                    durations.append(frame.info.get("duration") or 42)
+
+        if animated and ffmpeg:
+            subprocess.run(
+                [
+                    ffmpeg, "-v", "error", "-y", "-i", str(path),
+                    "-vf", f"scale={min(GAME_ANIMATED_MAX_WIDTH, source_width)}:-2",
+                    "-an", "-map_metadata", "0", "-c:v", "libwebp_anim",
+                    "-lossless", "0", "-quality", str(GAME_ANIMATED_QUALITY),
+                    "-preset", "picture", "-loop", str(loop), str(output_path),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+        else:
+            save_options = {
+                "quality": GAME_ANIMATED_QUALITY if animated else GAME_IMAGE_QUALITY,
+                "method": 0 if animated else 6,
+                **({} if animated else {"optimize": True}),
+                **{key: value for key, value in metadata.items() if value},
+            }
+            if animated:
+                frames[0].save(
+                    output_path,
+                    "WEBP",
+                    save_all=True,
+                    append_images=frames[1:],
+                    duration=durations,
+                    loop=loop,
+                    **save_options,
+                )
+            else:
+                frames[0].save(output_path, "WEBP", **save_options)
+
+        if exiftool:
+            subprocess.run(
+                [exiftool, "-TagsFromFile", str(path), "-all:all", "-overwrite_original", str(output_path)],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+
+        output_size = output_path.stat().st_size
+        total_after += output_size
+        frame_note = f", {frame_count} frames" if animated else ""
+        print(f"Game image: {path.name} ({original_size:,} -> {output_size:,} bytes{frame_note})")
+
+    print(f"Game images total: {total_before:,} -> {total_after:,} bytes")
+    print("Original game images were retained.")
+
+
 def main():
     # Collect files first to avoid issues with modifying the dir during iteration
     files = [f for f in SOURCE_DIR.rglob("*") if f.is_file()]
     for file in files:
         optimize_image(file)
+    optimize_game_images()
 
     try:
         subprocess.run([

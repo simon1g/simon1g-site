@@ -5,7 +5,7 @@ import LazyImage from './LazyImage';
 import '../styles/games.css';
 
 const gameIcons = Object.fromEntries(
-    Object.entries(import.meta.glob('../assets/games/*.{png,jpg,jpeg,webp}', {
+    Object.entries(import.meta.glob('../assets/games/*.webp', {
         eager: true,
         import: 'default',
     })).map(([path, url]) => [path.split('/').pop(), url])
@@ -32,9 +32,10 @@ export default function Games() {
                         onClick={playClick}
                     >
                         <LazyImage
-                            src={gameIcons[game.icon.split('/').pop()]}
+                            src={gameIcons[game.icon.split('/').pop().replace(/\.[^.]+$/, '.webp')]}
                             alt={game.name}
                             className="game-icon"
+                            loading="lazy"
                         />
                     </a>
                 ))}
