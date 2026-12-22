@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import '../styles/guestbook.css';
 
-const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
-
 const errorKeys = {
     unavailable: 'unavailable',
     rate_limited: 'rateLimited',
@@ -28,6 +26,7 @@ export default function Guestbook() {
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
     const [status, setStatus] = useState('');
+    const [turnstileSiteKey, setTurnstileSiteKey] = useState('');
     const [turnstileToken, setTurnstileToken] = useState('');
     const [turnstileReady, setTurnstileReady] = useState(false);
     const [turnstileLoadFailed, setTurnstileLoadFailed] = useState(false);
@@ -35,7 +34,7 @@ export default function Guestbook() {
     const turnstileWidgetId = useRef(null);
 
     useEffect(() => {
-        if (!TURNSTILE_SITE_KEY) return undefined;
+        if (!turnstileSiteKey) return undefined;
 
         let cancelled = false;
         let scriptElement;
@@ -43,7 +42,7 @@ export default function Guestbook() {
             if (cancelled || !window.turnstile || !turnstileContainer.current || turnstileWidgetId.current) return;
 
             turnstileWidgetId.current = window.turnstile.render(turnstileContainer.current, {
-                sitekey: TURNSTILE_SITE_KEY,
+                sitekey: turnstileSiteKey,
                 action: 'guestbook',
                 callback: (token) => {
                     setTurnstileLoadFailed(false);
@@ -84,7 +83,7 @@ export default function Guestbook() {
                 turnstileWidgetId.current = null;
             }
         };
-    }, []);
+    }, [turnstileSiteKey]);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -92,6 +91,7 @@ export default function Guestbook() {
             .then(async (response) => {
                 const data = await response.json();
                 if (!response.ok) throw new Error(data.error || 'unavailable');
+                setTurnstileSiteKey(data.turnstileSiteKey || '');
                 return data.entries;
             })
             .then(setEntries)
@@ -165,8 +165,8 @@ export default function Guestbook() {
                     required
                 />
 
-                {!TURNSTILE_SITE_KEY && <p className="guestbook-turnstile-message">{t('guestbook.turnstileMissingSiteKey')}</p>}
-                {TURNSTILE_SITE_KEY && !turnstileReady && !turnstileLoadFailed && (
+                {!turnstileSiteKey && <p className="guestbook-turnstile-message">{t('guestbook.turnstileMissingSiteKey')}</p>}
+                {turnstileSiteKey && !turnstileReady && !turnstileLoadFailed && (
                     <p className="guestbook-turnstile-message">{t('guestbook.turnstileLoading')}</p>
                 )}
                 {turnstileLoadFailed && <p className="guestbook-turnstile-message" role="alert">{t('guestbook.errors.unavailable')}</p>}

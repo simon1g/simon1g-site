@@ -101,11 +101,14 @@ async function hashAddress(address) {
     return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-async function getEntries(db) {
-    const { results } = await db.prepare(
+async function getEntries(env) {
+    const { results } = await env.GUESTBOOK_DB.prepare(
         "SELECT id, name, message, created_at FROM guestbook_entries ORDER BY created_at DESC, id DESC LIMIT ?"
     ).bind(MAX_ENTRIES).all();
-    return jsonResponse({ entries: results });
+    return jsonResponse({
+        entries: results,
+        turnstileSiteKey: env.TURNSTILE_SITE_KEY || env.VITE_TURNSTILE_SITE_KEY || ""
+    });
 }
 
 async function createEntry(request, env) {
@@ -204,7 +207,7 @@ export async function onRequest({ request, env }) {
     }
 
     try {
-        if (request.method === "GET") return await getEntries(env.GUESTBOOK_DB);
+        if (request.method === "GET") return await getEntries(env);
         if (request.method === "POST") return await createEntry(request, env);
         return jsonResponse({ error: "method_not_allowed" }, 405);
     } catch (error) {

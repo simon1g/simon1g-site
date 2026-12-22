@@ -28,13 +28,15 @@ npx wrangler d1 migrations apply simon1g-guestbook --remote
 Configure the `GUESTBOOK_DB` D1 binding in the Cloudflare Pages project to match
 `wrangler.toml`. Create a Turnstile widget for the site, then configure:
 
-- `VITE_TURNSTILE_SITE_KEY` as a Cloudflare Pages build variable (the site key is
-  public and is included in the client bundle).
+- `TURNSTILE_SITE_KEY` as a non-secret variable in `wrangler.toml` (the site key
+  is public). The guestbook also accepts `VITE_TURNSTILE_SITE_KEY` if it is
+  already configured as a Cloudflare secret.
 - `TURNSTILE_SECRET_KEY` as a Cloudflare Pages secret (never expose this value
   in client code or commit it to the repository).
 
-For local development, set `VITE_TURNSTILE_SITE_KEY` in `.env.local` and
-`TURNSTILE_SECRET_KEY` in `.dev.vars`. Use Turnstile test keys for local testing.
-The guestbook validates tokens with Turnstile Siteverify before storing entries.
+For local development, set `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in
+`.dev.vars`. Use Turnstile test keys for local testing. The guestbook reads the
+public site key from the API and validates tokens with Turnstile Siteverify
+before storing entries.
 
 Built by [simon1g](https://github.com/simon1g)
