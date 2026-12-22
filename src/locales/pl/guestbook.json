@@ -3,7 +3,8 @@
   "description": "Zostaw krótką wiadomość. Twoje imię i wiadomość będą widoczne dla wszystkich.",
   "name": "Imię",
   "message": "Wiadomość",
-  "turnstilePlaceholder": "Tutaj zostanie dodana weryfikacja Cloudflare Turnstile.",
+  "turnstileMissingSiteKey": "Weryfikacja księgi gości nie jest jeszcze skonfigurowana.",
+  "turnstileLoading": "Ładowanie weryfikacji...",
   "submit": "Dodaj wpis",
   "submitting": "Wysyłanie...",
   "entries": "Wpisy w księdze gości",
@@ -14,6 +15,8 @@
     "unavailable": "Księga gości jest tymczasowo niedostępna. Spróbuj ponownie później.",
     "rateLimited": "Zbyt wiele wpisów z tego połączenia. Spróbuj ponownie za godzinę.",
     "invalidEntry": "Sprawdź imię i wiadomość, a następnie spróbuj ponownie.",
+    "turnstileRequired": "Przed wysłaniem ukończ weryfikację.",
+    "turnstileFailed": "Weryfikacja nie powiodła się. Spróbuj ponownie.",
     "loadFailed": "Nie udało się załadować wpisów.",
     "submitFailed": "Nie udało się dodać wpisu. Spróbuj ponownie."
   }

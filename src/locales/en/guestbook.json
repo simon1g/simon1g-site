@@ -3,7 +3,8 @@
   "description": "Leave a short message. Your name and message will be visible to everyone.",
   "name": "Name",
   "message": "Message",
-  "turnstilePlaceholder": "Cloudflare Turnstile verification will be added here.",
+  "turnstileMissingSiteKey": "Guestbook verification is not configured yet.",
+  "turnstileLoading": "Loading verification...",
   "submit": "Sign the guestbook",
   "submitting": "Submitting...",
   "entries": "Guestbook entries",
@@ -14,6 +15,8 @@
     "unavailable": "The guestbook is temporarily unavailable. Please try again later.",
     "rateLimited": "Too many entries from this connection. Please try again in an hour.",
     "invalidEntry": "Please check your name and message and try again.",
+    "turnstileRequired": "Please complete the verification before submitting.",
+    "turnstileFailed": "Verification failed. Please try again.",
     "loadFailed": "Could not load guestbook entries.",
     "submitFailed": "Could not submit your entry. Please try again."
   }

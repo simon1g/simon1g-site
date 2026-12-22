@@ -42,10 +42,14 @@
     opacity: 0.65;
 }
 
-.guestbook-turnstile-placeholder {
-    min-height: 2rem;
+.guestbook-turnstile {
+    min-height: 65px;
+}
+
+.guestbook-turnstile-message {
     color: var(--text-secondary);
     font-size: 0.9rem;
+    margin: 0;
 }
 
 .guestbook-status {

@@ -5,6 +5,8 @@ const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 const MAX_SUBMISSIONS_PER_WINDOW = 3;
 const MAX_ENTRIES = 100;
 const MAX_STORED_ENTRIES = 10000;
+const TURNSTILE_TIMEOUT_MS = 5000;
+const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
 function jsonResponse(data, status = 200) {
     return new Response(JSON.stringify(data), {
@@ -65,6 +67,34 @@ function validateEntry(value) {
     return { name, message };
 }
 
+async function verifyTurnstile(token, secret, address, hostname) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), TURNSTILE_TIMEOUT_MS);
+
+    try {
+        const response = await fetch(TURNSTILE_VERIFY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({
+                secret,
+                response: token,
+                remoteip: address
+            }),
+            signal: controller.signal
+        });
+        if (!response.ok) throw new Error(`Turnstile Siteverify returned ${response.status}`);
+
+        const result = await response.json();
+        if (typeof result.success !== "boolean") {
+            throw new Error("Turnstile Siteverify returned an invalid response");
+        }
+
+        return result.success && result.hostname === hostname && result.action === "guestbook";
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
+
 async function hashAddress(address) {
     const encoded = new TextEncoder().encode(address);
     const digest = await crypto.subtle.digest("SHA-256", encoded);
@@ -102,8 +132,32 @@ async function createEntry(request, env) {
     const entry = validateEntry(payload);
     if (!entry) return jsonResponse({ error: "invalid_entry" }, 400);
 
+    if (!env.TURNSTILE_SECRET_KEY) {
+        console.error("Guestbook Turnstile secret is not configured");
+        return jsonResponse({ error: "turnstile_unavailable" }, 503);
+    }
+    if (typeof payload.turnstileToken !== "string" ||
+        !payload.turnstileToken.trim() ||
+        payload.turnstileToken.length > 2048) {
+        return jsonResponse({ error: "turnstile_required" }, 400);
+    }
+
     const address = request.headers.get("CF-Connecting-IP");
     if (!address) return jsonResponse({ error: "unavailable" }, 503);
+
+    let turnstileValid;
+    try {
+        turnstileValid = await verifyTurnstile(
+            payload.turnstileToken,
+            env.TURNSTILE_SECRET_KEY,
+            address,
+            new URL(request.url).hostname
+        );
+    } catch (error) {
+        console.error("Guestbook Turnstile verification error", error);
+        return jsonResponse({ error: "turnstile_unavailable" }, 503);
+    }
+    if (!turnstileValid) return jsonResponse({ error: "turnstile_failed" }, 400);
 
     const now = Date.now();
     const cutoff = now - RATE_LIMIT_WINDOW_MS;
