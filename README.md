@@ -22,8 +22,7 @@ the anonymous messaging section uses the ngl.link widget, so theres no backend o
 
 ## guestbook setup
 
-the guestbook uses cloudflare d1 to store entries (`wrangler.toml` already points to `simon1g-guestbook`). if you're setting up a fresh db, create it, update `database_id` in `wrangler.toml`, and run the migrations:
+the guestbook uses cloudflare d1 to store entries `wrangler.toml` already points to `simon1g-guestbook`
 
-```sh
-npx wrangler d1 create simon1g-guestbook
-npx wrangler d1 migrations apply simon1g-guestbook --remote
+
+##### made with love hate anger and hope by simon1g <3
