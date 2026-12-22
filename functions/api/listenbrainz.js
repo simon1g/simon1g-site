@@ -129,7 +129,7 @@ function jsonResponse(data, cacheable = true) {
         headers: {
             "content-type": "application/json",
             "Cache-Control": cacheable
-                ? "public, max-age=15, s-maxage=15, stale-while-revalidate=30"
+                ? "public, max-age=5, s-maxage=5"
                 : "no-store"
         }
     });
