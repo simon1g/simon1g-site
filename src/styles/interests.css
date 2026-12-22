@@ -277,12 +277,28 @@
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
-/* Brand icons are now inline SVGs and inherit parent color */
-.about-social-link svg {
+/* Social logo masks inherit the link color, including its brand hover color. */
+.about-social-logo {
+    display: inline-block;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    background-color: currentColor;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+.about-social-link svg,
+.about-social-link .about-social-logo {
     transition: transform 0.3s ease;
 }
 
-.about-social-link:hover svg {
+.about-social-link:hover svg,
+.about-social-link:hover .about-social-logo {
     transform: scale(1.1);
 }
 

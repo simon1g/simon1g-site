@@ -1,6 +1,6 @@
 {
   "title": "O mnie",
-  "intro": "Siema, jestem Szymon! Uwielbiam odkrywać nowe rzeczy :D Przewiń niżej, żeby dowiedzieć się więcej o tym, co lubię.",
+  "intro": "Siema cześć i czołem, jestem Szymon! Uwielbiam odkrywać nowe rzeczy :D Przewiń żeby dowiedzieć się więcej o mnie",
   "mobileHint": "kliknij, żeby rozwinąć zainteresowanie",
   "detailPlaceholder": "kliknij zainteresowanie, żeby dowiedzieć się więcej... debilu",
   "gamesLink": "Lista gier w które gram duh :p",
@@ -45,7 +45,7 @@
     },
     "animals": {
       "name": "Zwierzęta",
-      "description": "Bardzo lubię wszystkie żywe stworzonka. Moje ulubione to: świnki morskie, foki, chomiki, foki, lwy morskie, foki, samogłowy (se wygoogluj), foki, kaczki, foki, żaby, foki, koty, foki i psy i foki"
+      "description": "Bardzo lubię wszystkie żywe stworzonka. Moje ulubione to; świnki morskie, foki, chomiki, foki, lwy morskie, foki, samogłowy (se wygoogluj), foki, kaczki, foki, żaby, foki, koty, foki i psy i foki"
     },
     "cooking": {
       "name": "Gotowanie",
