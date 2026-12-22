@@ -1,6 +1,5 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
 
 import enNav from './locales/en/nav.json';
 import enSendMessage from './locales/en/sendMessage.json';
@@ -46,21 +45,37 @@ const resources = {
     }
 };
 
+function getSupportedLanguage(language) {
+    const normalizedLanguage = language?.toLowerCase();
+    return ['en', 'pl'].find((supportedLanguage) => normalizedLanguage?.startsWith(supportedLanguage));
+}
+
+function getInitialLanguage() {
+    if (typeof window === 'undefined') return 'en';
+
+    const storedLanguage = getSupportedLanguage(window.localStorage.getItem('i18nextLng'));
+    if (storedLanguage) return storedLanguage;
+
+    const languageCookie = document.cookie
+        .split('; ')
+        .find((cookie) => cookie.startsWith('i18nextLng='))
+        ?.slice('i18nextLng='.length);
+    const cookieLanguage = getSupportedLanguage(languageCookie);
+    if (cookieLanguage) return cookieLanguage;
+
+    const browserLanguages = window.navigator.languages?.length
+        ? window.navigator.languages
+        : [window.navigator.language];
+    return browserLanguages.map(getSupportedLanguage).find(Boolean) || 'en';
+}
+
 i18n
-    .use(LanguageDetector)
     .use(initReactI18next)
     .init({
         resources,
+        lng: getInitialLanguage(),
         fallbackLng: 'en',
         supportedLngs: ['en', 'pl'],
-        detection: {
-            order: ['localStorage', 'cookie', 'navigator'],
-            lookupCookie: 'i18nextLng',
-            lookupLocalStorage: 'i18nextLng',
-            caches: ['localStorage', 'cookie'],
-            cookieMinutes: 525600,
-            cookieOptions: { path: '/', sameSite: 'lax' }
-        },
         interpolation: {
             escapeValue: false
         }
