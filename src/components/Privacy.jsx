@@ -1,6 +1,5 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import '../styles/privacy.css';
 
 const Privacy = () => {
     const { t, i18n } = useTranslation();

@@ -1,7 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import Gallery from './Gallery';
-import '../styles/astrophotography.css';
 
 const SIZES = '(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw';
 

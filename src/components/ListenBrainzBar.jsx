@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Music, Activity } from 'lucide-react';
 import { useListenBrainz } from '../context/ListenBrainzContext';
-import '../styles/listenbrainz.css';
 
 const ActivityContent = ({ activity }) => {
     const artwork = activity.assets?.large_image;

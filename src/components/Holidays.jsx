@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 import { useHoliday } from '../hooks/useHoliday';
-import '../styles/holidays.css';
 
 const SNOWFLAKE_COUNT = 60;
 const holidaySeed = Math.random() * 10000;

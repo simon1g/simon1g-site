@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import '../styles/background.css';
 
 const PARABOLA_YMIN = 0.15;
 const PARABOLA_YSPREAD = 0.55;

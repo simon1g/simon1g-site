@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import '../styles/modal.css';
 
 const SWIPE_THRESHOLD_PX = 50;
 

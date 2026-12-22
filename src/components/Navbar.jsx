@@ -6,7 +6,6 @@ import ThemeToggle from './ThemeToggle';
 import LanguageToggle from './LanguageToggle';
 import { useSound } from '../context/SoundContext';
 import { useTranslation } from 'react-i18next';
-import '../styles/navbar.css';
 
 const MOBILE_BREAKPOINT = 768;
 

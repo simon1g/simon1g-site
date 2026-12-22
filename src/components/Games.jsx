@@ -2,7 +2,6 @@ import games from '../games.json';
 import { useSound } from '../context/SoundContext';
 import { useTranslation } from 'react-i18next';
 import LazyImage from './LazyImage';
-import '../styles/games.css';
 
 const gameIcons = Object.fromEntries(
     Object.entries(import.meta.glob('../assets/games/*.webp', {

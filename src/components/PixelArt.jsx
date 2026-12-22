@@ -1,7 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import Gallery from './Gallery';
-import '../styles/pixelart.css';
 
 export default function PixelArt() {
     const { t } = useTranslation();

@@ -1,6 +1,5 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import '../styles/sendmessage.css';
 
 export default function SendMessage() {
     const { t } = useTranslation();
