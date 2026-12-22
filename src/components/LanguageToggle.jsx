@@ -50,8 +50,11 @@ export default function LanguageToggle() {
     const targetLang = isEnglish ? 'pl' : 'en';
 
     const toggleLanguage = () => {
-        window.localStorage.setItem('i18nextLng', targetLang);
-        document.cookie = `i18nextLng=${targetLang}; Max-Age=31536000; Path=/; SameSite=Lax`;
+        try {
+            window.localStorage.setItem('i18nextLng', targetLang);
+        } catch {
+            // Keep language switching available when storage is unavailable.
+        }
         i18n.changeLanguage(targetLang);
         playClick();
     };

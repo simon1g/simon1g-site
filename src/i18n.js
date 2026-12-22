@@ -57,15 +57,13 @@ function getSupportedLanguage(language) {
 function getInitialLanguage() {
     if (typeof window === 'undefined') return 'en';
 
-    const storedLanguage = getSupportedLanguage(window.localStorage.getItem('i18nextLng'));
+    let storedLanguage;
+    try {
+        storedLanguage = getSupportedLanguage(window.localStorage.getItem('i18nextLng'));
+    } catch {
+        // Fall back to the browser language when storage is unavailable.
+    }
     if (storedLanguage) return storedLanguage;
-
-    const languageCookie = document.cookie
-        .split('; ')
-        .find((cookie) => cookie.startsWith('i18nextLng='))
-        ?.slice('i18nextLng='.length);
-    const cookieLanguage = getSupportedLanguage(languageCookie);
-    if (cookieLanguage) return cookieLanguage;
 
     const browserLanguages = window.navigator.languages?.length
         ? window.navigator.languages

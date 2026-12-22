@@ -3,18 +3,20 @@ import { Sun, Moon } from 'lucide-react';
 import { useSound } from '../context/SoundContext';
 
 const THEME_EVENT = 'simon1g-theme-change';
+let fallbackTheme = 'dark';
 
 function getStoredTheme() {
-    const localTheme = localStorage.getItem('theme');
-    if (localTheme === 'light' || localTheme === 'dark') return localTheme;
+    try {
+        const localTheme = window.localStorage.getItem('theme');
+        if (localTheme === 'light' || localTheme === 'dark') {
+            fallbackTheme = localTheme;
+            return localTheme;
+        }
+    } catch {
+        // Storage can be unavailable in restricted browser contexts.
+    }
 
-    const cookieTheme = document.cookie
-        .split('; ')
-        .find((cookie) => cookie.startsWith('theme='))
-        ?.slice('theme='.length);
-    if (cookieTheme === 'light' || cookieTheme === 'dark') return cookieTheme;
-
-    return 'dark';
+    return fallbackTheme;
 }
 
 function subscribeTheme(callback) {
@@ -53,8 +55,12 @@ export default function ThemeToggle() {
     const toggleTheme = () => {
         playSuccess(); // Success sound for theme toggle
         const nextTheme = theme === 'light' ? 'dark' : 'light';
-        document.cookie = `theme=${nextTheme}; Max-Age=31536000; Path=/; SameSite=Lax`;
-        localStorage.setItem('theme', nextTheme);
+        fallbackTheme = nextTheme;
+        try {
+            window.localStorage.setItem('theme', nextTheme);
+        } catch {
+            // Keep the toggle usable when storage is unavailable.
+        }
         window.dispatchEvent(new Event(THEME_EVENT));
     };
 
