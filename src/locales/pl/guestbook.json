@@ -1,8 +1,8 @@
 {
   "title": "Księga gości",
-  "description": "Zostaw krótką wiadomość :>",
-  "name": "Imię",
-  "message": "Wiadomość",
+  "description": "zostaw krótką wiadomość :>",
+  "name": "Imię:",
+  "message": "Wiadomość:",
   "turnstileMissingSiteKey": "Weryfikacja nie jest jeszcze skonfigurowana.",
   "turnstileLoading": "Ładowanie weryfikacji...",
   "submit": "Dodaj wpis",

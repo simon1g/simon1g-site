@@ -1,7 +1,7 @@
 {
-  "loading": "Loading...",
-  "back": "Back",
+  "loading": "loading...",
+  "back": "back",
   "notFoundTitle": "404 — Page not found",
-  "notFoundDescription": "The page you are looking for does not exist. (how did you get here????)",
-  "goHome": "Go home"
+  "notFoundDescription": "the page you are looking for does not exist. (how did you get here????)",
+  "goHome": "go home"
 }

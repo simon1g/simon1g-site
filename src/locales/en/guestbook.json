@@ -1,8 +1,8 @@
 {
   "title": "Guestbook",
-  "description": "Leave a short message :>",
-  "name": "Name",
-  "message": "Message",
+  "description": "leave a short message :>",
+  "name": "Name:",
+  "message": "Message:",
   "turnstileMissingSiteKey": "Guestbook verification is not configured yet.",
   "turnstileLoading": "Loading verification...",
   "submit": "Sign the guestbook",

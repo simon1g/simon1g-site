@@ -1,7 +1,7 @@
 {
-  "loading": "Ładowanie...",
-  "back": "Wstecz",
+  "loading": "ładowanie...",
+  "back": "wstecz",
   "notFoundTitle": "404 - Nie znaleziono strony",
-  "notFoundDescription": "Strona, której szukasz, nie istnieje. (jak tu trafiłeś????)",
-  "goHome": "Wróć na stronę główną"
+  "notFoundDescription": "strona, której szukasz, nie istnieje. (jak tu trafiłeś????)",
+  "goHome": "wróć na stronę główną"
 }
