@@ -36,6 +36,7 @@ const pages = {
   '/guestbook': { title: 'Guestbook | simon1g', description: 'Leave a message in simon1g’s guestbook.', noindex: true },
   '/privacy': { title: 'Privacy Policy | simon1g', description: 'Privacy policy of simon1g.xyz.' },
   '/send-message': { title: 'Send a message | simon1g', description: 'Contact simon1g.', noindex: true },
+  '/404': { title: 'Page not found | simon1g', description: 'The requested page could not be found.', noindex: true, notFound: true },
 };
 
 const sitemapSources = {
@@ -74,12 +75,12 @@ for (const [route, meta] of Object.entries(pages)) {
     const appHtml = await render(route);
     const url = SITE + (route === '/' ? '/' : `${route}/`);
     const head = [
-      `<link rel="canonical" href="${url}" />`,
+      meta.notFound ? '' : `<link rel="canonical" href="${url}" />`,
       `<meta property="og:type" content="website" />`,
       `<meta property="og:site_name" content="simon1g" />`,
       `<meta property="og:title" content="${esc(meta.title)}" />`,
       `<meta property="og:description" content="${esc(meta.description)}" />`,
-      `<meta property="og:url" content="${url}" />`,
+      meta.notFound ? '' : `<meta property="og:url" content="${url}" />`,
       meta.noindex ? `<meta name="robots" content="noindex" />` : '',
     ].filter(Boolean).join('\n  ');
 
@@ -89,7 +90,11 @@ for (const [route, meta] of Object.entries(pages)) {
       .replace('</head>', () => `  ${head}\n</head>`)
       .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
 
-    const out = route === '/' ? path.join(dist, 'index.html') : path.join(dist, route, 'index.html');
+    const out = meta.notFound
+      ? path.join(dist, '404.html')
+      : route === '/'
+        ? path.join(dist, 'index.html')
+        : path.join(dist, route, 'index.html');
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html);
     console.log(`prerendered ${route}`);
