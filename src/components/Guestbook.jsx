@@ -25,7 +25,8 @@ export default function Guestbook() {
     const [message, setMessage] = useState('');
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
-    const [status, setStatus] = useState('');
+    const [statusKey, setStatusKey] = useState('');
+    const [loadFailed, setLoadFailed] = useState(false);
     const [turnstileSiteKey, setTurnstileSiteKey] = useState('');
     const [turnstileToken, setTurnstileToken] = useState('');
     const [turnstileReady, setTurnstileReady] = useState(false);
@@ -39,7 +40,7 @@ export default function Guestbook() {
         let cancelled = false;
         let scriptElement;
         const renderWidget = () => {
-            if (cancelled || !window.turnstile || !turnstileContainer.current || turnstileWidgetId.current) return;
+            if (cancelled || !window.turnstile || !turnstileContainer.current || turnstileWidgetId.current !== null) return;
 
             turnstileWidgetId.current = window.turnstile.render(turnstileContainer.current, {
                 sitekey: turnstileSiteKey,
@@ -78,7 +79,7 @@ export default function Guestbook() {
             cancelled = true;
             scriptElement?.removeEventListener('load', handleScriptLoad);
             scriptElement?.removeEventListener('error', handleScriptError);
-            if (turnstileWidgetId.current && window.turnstile) {
+            if (turnstileWidgetId.current !== null && window.turnstile) {
                 window.turnstile.remove(turnstileWidgetId.current);
                 turnstileWidgetId.current = null;
             }
@@ -96,21 +97,24 @@ export default function Guestbook() {
             })
             .then(setEntries)
             .catch((error) => {
-                if (error.name !== 'AbortError') setStatus(t(`guestbook.errors.${errorKeys[error.message] || 'loadFailed'}`));
+                if (error.name !== 'AbortError') {
+                    setLoadFailed(true);
+                    setStatusKey(`guestbook.errors.${errorKeys[error.message] || 'loadFailed'}`);
+                }
             })
             .finally(() => {
                 if (!controller.signal.aborted) setLoading(false);
             });
 
         return () => controller.abort();
-    }, [t]);
+    }, []);
 
     async function handleSubmit(event) {
         event.preventDefault();
         if (!turnstileToken || submitting) return;
 
         setSubmitting(true);
-        setStatus('');
+        setStatusKey('');
 
         try {
             const response = await fetch('/api/guestbook', {
@@ -124,12 +128,12 @@ export default function Guestbook() {
             setEntries((currentEntries) => [data.entry, ...currentEntries].slice(0, 100));
             setName('');
             setMessage('');
-            setStatus(t('guestbook.success'));
+            setStatusKey('guestbook.success');
         } catch (error) {
-            setStatus(t(`guestbook.errors.${errorKeys[error.message] || 'submitFailed'}`));
+            setStatusKey(`guestbook.errors.${errorKeys[error.message] || 'submitFailed'}`);
         } finally {
             setTurnstileToken('');
-            if (turnstileWidgetId.current && window.turnstile) {
+            if (turnstileWidgetId.current !== null && window.turnstile) {
                 window.turnstile.reset(turnstileWidgetId.current);
             }
             setSubmitting(false);
@@ -166,11 +170,18 @@ export default function Guestbook() {
                 />
 
                 <div className="guestbook-actions">
-                    <button className="home-btn" type="submit" disabled={submitting || !turnstileToken}>
+                    <button
+                        className="home-btn"
+                        type="submit"
+                        disabled={submitting || !turnstileToken}
+                        aria-busy={submitting}
+                    >
                         {submitting ? t('guestbook.submitting') : t('guestbook.submit')}
                     </button>
                     <div className="guestbook-turnstile">
-                        {!turnstileSiteKey && <p className="guestbook-turnstile-message">{t('guestbook.turnstileMissingSiteKey')}</p>}
+                        {!loading && !loadFailed && !turnstileSiteKey && (
+                            <p className="guestbook-turnstile-message">{t('guestbook.turnstileMissingSiteKey')}</p>
+                        )}
                         {turnstileSiteKey && !turnstileReady && !turnstileLoadFailed && (
                             <p className="guestbook-turnstile-message">{t('guestbook.turnstileLoading')}</p>
                         )}
@@ -178,7 +189,7 @@ export default function Guestbook() {
                         <div ref={turnstileContainer} />
                     </div>
                 </div>
-                <p className="guestbook-status" role="status" aria-live="polite">{status}</p>
+                <p className="guestbook-status" role="status" aria-live="polite">{statusKey ? t(statusKey) : ''}</p>
             </form>
 
             <section className="guestbook-entries" aria-labelledby="guestbook-entries-title">

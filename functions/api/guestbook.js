@@ -55,7 +55,7 @@ function validateEntry(value) {
     if (typeof value.name !== "string" || typeof value.message !== "string") return null;
 
     const name = value.name.normalize("NFC").trim();
-    const message = value.message.normalize("NFC").trim();
+    const message = value.message.replace(/\r\n?/g, "\n").normalize("NFC").trim();
     if (!name || !message) return null;
     if ([...name].length > MAX_NAME_LENGTH || [...message].length > MAX_MESSAGE_LENGTH) return null;
     const hasControlCharacters = (text, allowLineBreaks = false) => [...text].some((character) => {
@@ -95,9 +95,16 @@ async function verifyTurnstile(token, secret, address, hostname) {
     }
 }
 
-async function hashAddress(address) {
-    const encoded = new TextEncoder().encode(address);
-    const digest = await crypto.subtle.digest("SHA-256", encoded);
+async function hashAddress(address, secret) {
+    const encoder = new TextEncoder();
+    const key = await crypto.subtle.importKey(
+        "raw",
+        encoder.encode(secret),
+        { name: "HMAC", hash: "SHA-256" },
+        false,
+        ["sign"]
+    );
+    const digest = await crypto.subtle.sign("HMAC", key, encoder.encode(`guestbook-ip-hash:${address}`));
     return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
@@ -115,7 +122,8 @@ async function createEntry(request, env) {
     if (request.headers.get("Origin") !== new URL(request.url).origin) {
         return jsonResponse({ error: "origin" }, 403);
     }
-    if (!request.headers.get("Content-Type")?.toLowerCase().startsWith("application/json")) {
+    const mediaType = request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase();
+    if (mediaType !== "application/json") {
         return jsonResponse({ error: "content_type" }, 415);
     }
 
@@ -164,14 +172,8 @@ async function createEntry(request, env) {
 
     const now = Date.now();
     const cutoff = now - RATE_LIMIT_WINDOW_MS;
-    const ipHash = await hashAddress(address);
-
-    const { results: countResult } = await env.GUESTBOOK_DB.prepare(
-        "SELECT COUNT(*) AS total FROM guestbook_entries"
-    ).all();
-    if (countResult[0]?.total >= MAX_STORED_ENTRIES) {
-        return jsonResponse({ error: "unavailable" }, 503);
-    }
+    const ipHashSecret = env.GUESTBOOK_IP_HASH_SECRET || env.TURNSTILE_SECRET_KEY;
+    const ipHash = await hashAddress(address, ipHashSecret);
 
     await env.GUESTBOOK_DB.prepare(
         "DELETE FROM guestbook_rate_limits WHERE created_at <= ?"
@@ -187,12 +189,22 @@ async function createEntry(request, env) {
         return jsonResponse({ error: "rate_limited" }, 429);
     }
 
-    const result = await env.GUESTBOOK_DB.prepare(
-        `INSERT INTO guestbook_entries (name, message, created_at)
-         SELECT ?, ?, ? WHERE (SELECT COUNT(*) FROM guestbook_entries) < ?`
-    ).bind(entry.name, entry.message, now, MAX_STORED_ENTRIES).run();
+    const rateLimitId = rateLimit.meta.last_row_id;
+    let result;
+    try {
+        result = await env.GUESTBOOK_DB.prepare(
+            `INSERT INTO guestbook_entries (name, message, created_at)
+             SELECT ?, ?, ? WHERE (SELECT COUNT(*) FROM guestbook_entries) < ?`
+        ).bind(entry.name, entry.message, now, MAX_STORED_ENTRIES).run();
+    } catch (error) {
+        await env.GUESTBOOK_DB.prepare("DELETE FROM guestbook_rate_limits WHERE id = ?")
+            .bind(rateLimitId).run().catch(() => {});
+        throw error;
+    }
 
     if (result.meta.changes === 0) {
+        await env.GUESTBOOK_DB.prepare("DELETE FROM guestbook_rate_limits WHERE id = ?")
+            .bind(rateLimitId).run().catch(() => {});
         return jsonResponse({ error: "unavailable" }, 503);
     }
 

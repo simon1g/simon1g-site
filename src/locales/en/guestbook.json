@@ -12,12 +12,12 @@
   "empty": "No entries yet. Be the first to sign!",
   "success": "Your entry has been added.",
   "errors": {
-    "unavailable": "The guestbook is temporarily unavailable. Please try again later. Or now",
-    "rateLimited": "Too many entries from this connection. Please try again in an hour. (rateLimited bro)",
+    "unavailable": "The guestbook is temporarily unavailable. Please try again later. Or not",
+    "rateLimited": "Too many entries from this connection. Please try again in an hour.  (rateLimited bro)",
     "invalidEntry": "Please check your name and message and try again.",
     "turnstileRequired": "Please complete the verification before submitting.",
     "turnstileFailed": "Verification failed. Please try again.",
-    "loadFailed": "Somehow could not load guestbook entries.",
-    "submitFailed": "Could not submit your entry??? What? Please try again."
+    "loadFailed": "Could not load guestbook entries.",
+    "submitFailed": "Could not submit your entry. (how???)Please try again."
   }
 }

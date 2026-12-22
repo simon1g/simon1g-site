@@ -3,7 +3,7 @@
   "description": "Zostaw krótką wiadomość :>",
   "name": "Imię",
   "message": "Wiadomość",
-  "turnstileMissingSiteKey": "Weryfikacja jest jeszcze skonfigurowana.",
+  "turnstileMissingSiteKey": "Weryfikacja nie jest jeszcze skonfigurowana.",
   "turnstileLoading": "Ładowanie weryfikacji...",
   "submit": "Dodaj wpis",
   "submitting": "Wysyłanie...",
@@ -12,12 +12,12 @@
   "empty": "Nie ma jeszcze wpisów. Dodaj pierwszy!",
   "success": "Twój wpis został dodany.",
   "errors": {
-    "unavailable": "Księga gości jest tymczasowo niedostępna. Spróbuj ponownie Chyba później",
-    "rateLimited": "Zbyt wiele wpisów z tego połączenia. Spróbuj ponownie za godzinę. (rateLimited bro)",
+    "unavailable": "Księga gości jest tymczasowo niedostępna. Spróbuj ponownie później.",
+    "rateLimited": "Zbyt wiele wpisów z tego połączenia. Spróbuj ponownie za godzinę.(rateLimited bro)",
     "invalidEntry": "Sprawdź imię i wiadomość, a następnie spróbuj ponownie.",
     "turnstileRequired": "Przed wysłaniem ukończ weryfikację.",
     "turnstileFailed": "Weryfikacja nie powiodła się. Spróbuj ponownie.",
     "loadFailed": "Nie udało się załadować wpisów.",
-    "submitFailed": "Nie udało się dodać wpisu. Spróbuj ponownie znów okay?."
+    "submitFailed": "Nie udało się dodać wpisu. (co??) Spróbuj ponownie."
   }
 }

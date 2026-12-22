@@ -46,7 +46,10 @@ const Background = () => {
     const currentPos = React.useRef({ x: 0, y: 0 });
 
     React.useEffect(() => {
-        setSeed(Math.random() * 10000);
+        const rafId = requestAnimationFrame(() => {
+            setSeed(Math.random() * 10000);
+        });
+        return () => cancelAnimationFrame(rafId);
     }, []);
 
     React.useEffect(() => {

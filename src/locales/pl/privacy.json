@@ -31,7 +31,7 @@
   "section2_4_3": "Bezpośredni E-mail",
   "section2_4_3_text": "Jeśli napiszesz na simon@simon1g.xyz, wykorzystam Twój adres e-mail i treść wiadomości wyłącznie do jej odczytania i odpowiedzi. Zachowam wiadomość do czasu rozwiązania sprawy, a potem ją usunę. Nie udostępniam jej innym podmiotom.",
   "section2_4_4": "Księga gości",
-  "section2_4_4_text": "Po przesłaniu wpisu do księgi gości imię i wiadomość zostaną zapisane w Cloudflare D1 i będą publicznie widoczne do czasu ich usunięcia. Nie podawaj informacji prywatnych ani wrażliwych. Aby ograniczyć spam, serwer tymczasowo przechowuje skrót SHA-256 Twojego adresu IP. Wygasłe wpisy ograniczające liczbę żądań są usuwane przy następnym żądaniu do księgi gości; sam adres IP nie jest zapisywany w jej bazie danych. Możesz poprosić o usunięcie wpisu, pisząc na simon@simon1g.xyz.",
+  "section2_4_4_text": "Po przesłaniu wpisu do księgi gości imię i wiadomość zostaną zapisane w Cloudflare D1 i będą publicznie widoczne do czasu ich usunięcia. Nie podawaj informacji prywatnych ani wrażliwych. Aby chronić księgę gości przed spamem i botami, strona /guestbook ładuje Cloudflare Turnstile z adresu challenges.cloudflare.com, który łączy się z Cloudflare bezpośrednio z Twojej przeglądarki, a token weryfikacyjny jest sprawdzany po stronie serwera. W celu egzekwowania limitu zgłoszeń serwer tymczasowo przechowuje skrót z kluczem (HMAC-SHA256) Twojego adresu IP. Wygasłe wpisy ograniczające liczbę zgłoszeń są usuwane przy kolejnej próbie dodania wpisu do księgi gości; sam adres IP nie jest zapisywany w jej bazie danych. Możesz poprosić o usunięcie wpisu, pisząc na simon@simon1g.xyz.",
   "section3": "3. Wykorzystanie Informacji",
   "section3_text": "Informacje przetwarzane w związku z Witryną wykorzystuję w następujących celach:",
   "section3_items": [
@@ -54,7 +54,7 @@
   "section4_note": "Test przeglądarki z 30 października 2026 r. nie wykazał plików cookie dostępnych dla skryptów w ramce NGL. Nie wyklucza to plików HttpOnly ani plików ustawianych warunkowo. Ramka NGL ładuje się automatycznie, więc jej żądania są wysyłane przy ładowaniu strony /send-message.",
   "section5": "5. Dostawcy Usług Zewnętrznych",
   "section5_1": "Cloudflare Pages",
-  "section5_1_text": "Witryna jest hostowana w Cloudflare Pages. Cloudflare przetwarza adresy IP, informacje o żądaniach i dane związane z bezpieczeństwem. Księga gości używa Cloudflare D1 do przechowywania przesłanych imion, wiadomości i dat wpisów oraz tymczasowych skrótów używanych do ograniczania liczby żądań. Witryna ładuje również beacon Cloudflare Web Analytics z adresu static.cloudflareinsights.com. Z dokumentacji Cloudflare wynika, że Web Analytics gromadzi pomiary wydajności ładowania stron i udostępnia wymiary raportowania obejmujące kraj, ścieżkę strony, stronę odsyłającą, typ urządzenia, przeglądarkę oraz system operacyjny. Raporty te dostarczają mi zagregowanych statystyk odwiedzin.",
+  "section5_1_text": "Witryna jest hostowana w Cloudflare Pages. Cloudflare przetwarza adresy IP, informacje o żądaniach i dane związane z bezpieczeństwem. Księga gości używa Cloudflare D1 do przechowywania przesłanych imion, wiadomości i dat wpisów oraz tymczasowych skrótów z kluczem używanych do ograniczania liczby zgłoszeń. Wykorzystuje również Cloudflare Turnstile (challenges.cloudflare.com) do ochrony formularza przed botami. Witryna ładuje również beacon Cloudflare Web Analytics z adresu static.cloudflareinsights.com. Z dokumentacji Cloudflare wynika, że Web Analytics gromadzi pomiary wydajności ładowania stron i udostępnia wymiary raportowania obejmujące kraj, ścieżkę strony, stronę odsyłającą, typ urządzenia, przeglądarkę oraz system operacyjny. Raporty te dostarczają mi zagregowanych statystyk odwiedzin.",
   "section5_1_items": [],
   "section5_1_link": "Polityka prywatności Cloudflare, w tym informacje o przechowywaniu danych",
   "section5_1_url": "https://www.cloudflare.com/privacypolicy/#11-data-retention",
@@ -171,7 +171,7 @@
         ],
         [
           "Skróty ograniczające liczbę wpisów",
-          "Po upływie godzinnego limitu, przy następnym żądaniu do księgi gości"
+          "Po upływie godzinnego limitu, przy następnej próbie dodania wpisu"
         ],
         [
           "Preferencje w Local Storage",

@@ -125,10 +125,6 @@ export default function About() {
                     <Youtube size={24} />
                     <span>YouTube</span>
                 </a>
-              {/*  <a href="https://ngl.link/simon1g" target="_blank" rel="noopener noreferrer" className="about-social-link ngl" onMouseEnter={playHover} onClick={playClick}>
-                    <NGLIcon size={24} />
-                    <span>NGL</span>
-                </a> */}
                 <a href="https://soundcloud.com/simon1g-xyz" target="_blank" rel="noopener noreferrer" className="about-social-link soundcloud" onMouseEnter={playHover} onClick={playClick}>
                     <Cloud size={24} />
                     <span>SoundCloud</span>
