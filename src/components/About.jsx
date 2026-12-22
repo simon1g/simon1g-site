@@ -9,7 +9,7 @@ import steamLogo from '../assets/logos/steam-svgrepo-com.svg';
 import youtubeLogo from '../assets/logos/youtube-svgrepo-com.svg';
 import { useSound } from '../context/SoundContext';
 import { useTranslation } from 'react-i18next';
-import '../styles/interests.css';
+import '../styles/about.css';
 
 const SocialLogo = ({ src }) => (
     <span

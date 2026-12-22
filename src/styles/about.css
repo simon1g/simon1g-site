@@ -307,6 +307,10 @@
     border-color: #FF0000;
 }
 
+.about-social-link.youtube span:not(.about-social-logo) {
+    color: var(--text-color);
+}
+
 .about-social-link.discord:hover {
     color: #5865F2;
     border-color: #5865F2;
@@ -332,9 +336,66 @@
     border-color: #00ADEE;
 }
 
-.about-social-link.listenbrainz:hover {
-    color: #D51007;
-    border-color: #D51007;
+.about-social-link.listenbrainz {
+    position: relative;
+}
+
+/* two-color layers, hidden until hover */
+.about-social-link.listenbrainz::after,
+.about-social-link.listenbrainz .about-social-logo::after,
+.about-social-link.listenbrainz span:not(.about-social-logo)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+/* border */
+.about-social-link.listenbrainz::after {
+    inset: -1px;
+    border: 1px solid transparent;
+    border-image: linear-gradient(90deg, #353070 50%, #EB743B 50%) 1;
+}
+
+/* icon */
+.about-social-link.listenbrainz .about-social-logo {
+    position: relative;
+    transition: transform 0.3s ease, background-color 0.5s ease;
+}
+
+.about-social-link.listenbrainz .about-social-logo::after {
+    background: linear-gradient(90deg, #353070 50%, #EB743B 50%);
+}
+
+/* text */
+.about-social-link.listenbrainz span:not(.about-social-logo) {
+    position: relative;
+    transition: color 0.5s ease;
+}
+
+.about-social-link.listenbrainz span:not(.about-social-logo)::after {
+    content: "ListenBrainz";
+    background: linear-gradient(90deg, #353070 50%, #EB743B 50%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* hover */
+.about-social-link.listenbrainz:hover::after,
+.about-social-link.listenbrainz:hover .about-social-logo::after,
+.about-social-link.listenbrainz:hover span:not(.about-social-logo)::after {
+    opacity: 1;
+}
+
+.about-social-link.listenbrainz:hover .about-social-logo {
+    background-color: transparent;
+}
+
+.about-social-link.listenbrainz:hover span:not(.about-social-logo) {
+    color: transparent;
 }
 
 /* About Page Extra Styles */
