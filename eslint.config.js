@@ -19,6 +19,8 @@ export default defineConfig([
         ...globals.browser,
         __PRIVACY_LAST_UPDATED_EN__: 'readonly',
         __PRIVACY_LAST_UPDATED_PL__: 'readonly',
+        __BUILD_DATE_EN__: 'readonly',
+        __BUILD_DATE_PL__: 'readonly',
       },
       parserOptions: {
         ecmaVersion: 'latest',

@@ -1,5 +1,6 @@
 {
   "credits": "Zrobione w React i z miłością hehehehe ❤️",
+  "buildDate": "Data kompilacji: {{date}}",
   "messages": [
     "hejka",
     "co tam u cb?",

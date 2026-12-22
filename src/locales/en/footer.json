@@ -1,5 +1,6 @@
 {
   "credits": "Built with React. And some love hehehehe ❤️",
+  "buildDate": "Build date: {{date}}",
   "messages": [
     "hello",
     "how you doing?",

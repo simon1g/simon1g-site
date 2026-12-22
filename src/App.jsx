@@ -38,7 +38,10 @@ function NotFound() {
 }
 
 function App() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const buildDate = i18n.resolvedLanguage?.startsWith('pl')
+    ? __BUILD_DATE_PL__
+    : __BUILD_DATE_EN__;
   return (
     <ListenBrainzProvider>
       <Background />
@@ -64,6 +67,9 @@ function App() {
       <footer className="footer-credits" style={{ textAlign: 'center', padding: '10px 0' }}>
         <div>
           © {new Date().getFullYear()} simon1g. {t('footer.credits')}
+        </div>
+        <div style={{ marginTop: '5px', fontSize: '0.9em' }}>
+          {t('footer.buildDate', { date: buildDate })}
         </div>
         <div style={{ marginTop: '5px', fontSize: '0.9em' }}>
           <Link to="/privacy" style={{ color: 'inherit', textDecoration: 'underline' }}>
