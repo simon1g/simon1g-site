@@ -1,0 +1,20 @@
+{
+  "title": "Księga gości",
+  "description": "Zostaw krótką wiadomość. Twoje imię i wiadomość będą widoczne dla wszystkich.",
+  "name": "Imię",
+  "message": "Wiadomość",
+  "turnstilePlaceholder": "Tutaj zostanie dodana weryfikacja Cloudflare Turnstile.",
+  "submit": "Dodaj wpis",
+  "submitting": "Wysyłanie...",
+  "entries": "Wpisy w księdze gości",
+  "loading": "Ładowanie wpisów...",
+  "empty": "Nie ma jeszcze wpisów. Dodaj pierwszy!",
+  "success": "Twój wpis został dodany.",
+  "errors": {
+    "unavailable": "Księga gości jest tymczasowo niedostępna. Spróbuj ponownie później.",
+    "rateLimited": "Zbyt wiele wpisów z tego połączenia. Spróbuj ponownie za godzinę.",
+    "invalidEntry": "Sprawdź imię i wiadomość, a następnie spróbuj ponownie.",
+    "loadFailed": "Nie udało się załadować wpisów.",
+    "submitFailed": "Nie udało się dodać wpisu. Spróbuj ponownie."
+  }
+}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Telescope, Code, Palette, Gamepad2, Mountain, Bike, Star, Tv, Youtube, Music, PawPrint, Cloud, Utensils, MessageCircle, AudioWaveform } from 'lucide-react';
 import { useSound } from '../context/SoundContext';
 import { useTranslation } from 'react-i18next';
@@ -43,6 +44,13 @@ export default function About() {
                 <p className="about-card-text">
                     {t('about.intro')}
                 </p>
+            </div>
+
+            <div className="about-games-link">
+                <Link to="/about/games" className="home-btn" onMouseEnter={playHover} onClick={playClick}>
+                    <Gamepad2 size={20} />
+                    {t('nav.games')}
+                </Link>
             </div>
 
             <div className="mobile-hint">

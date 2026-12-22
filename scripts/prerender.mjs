@@ -32,7 +32,8 @@ const pages = {
   '/photography': { title: 'Photography | simon1g', description: 'Photography by simon1g: landscapes, skies and nature.' },
   '/astropics': { title: 'Astrophotography | simon1g', description: 'Astrophotography by simon1g: night sky and deep space photos.' },
   '/about': { title: 'About | simon1g', description: 'About simon1g: interests, projects and background.' },
-  '/games': { title: 'Games | simon1g', description: 'Games by simon1g.' },
+  '/about/games': { title: 'Games | simon1g', description: 'Games by simon1g.' },
+  '/guestbook': { title: 'Guestbook | simon1g', description: 'Leave a message in simon1g’s guestbook.', noindex: true },
   '/privacy': { title: 'Privacy Policy | simon1g', description: 'Privacy policy of simon1g.xyz.' },
   '/send-message': { title: 'Send a message | simon1g', description: 'Contact simon1g.', noindex: true },
 };
@@ -43,7 +44,7 @@ const sitemapSources = {
   '/photography': ['src/components/Photography.jsx', 'src/components/Gallery.jsx', 'src/assets/pics', 'src/hooks/useGallery.js'],
   '/astropics': ['src/components/Astrophotography.jsx', 'src/components/Gallery.jsx', 'src/assets/astropics', 'src/hooks/useGallery.js'],
   '/about': ['src/components/About.jsx', 'src/locales/en/about.json', 'src/locales/pl/about.json'],
-  '/games': ['src/components/Games.jsx', 'src/games.json', 'src/locales/en/games.json', 'src/locales/pl/games.json'],
+  '/about/games': ['src/components/Games.jsx', 'src/games.json', 'src/locales/en/games.json', 'src/locales/pl/games.json'],
   '/privacy': ['src/components/Privacy.jsx', 'src/locales/en/privacy.json', 'src/locales/pl/privacy.json'],
 };
 

@@ -119,6 +119,9 @@ const Privacy = () => {
                     <h4>{privacy.section2_4_3}</h4>
                     <p>{privacy.section2_4_3_text}</p>
 
+                    <h4>{privacy.section2_4_4}</h4>
+                    <p>{privacy.section2_4_4_text}</p>
+
                 </div>
 
                 {/* Section 3 */}

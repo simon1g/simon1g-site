@@ -30,12 +30,15 @@
   "section2_4_2_link": "Read NGL's privacy policy (PDF).",
   "section2_4_3": "Direct Email",
   "section2_4_3_text": "If you email simon@simon1g.xyz, I use your email address and message only to read and reply. I keep the email until the issue is resolved, then delete it. I do not share it.",
+  "section2_4_4": "Guestbook",
+  "section2_4_4_text": "If you submit a guestbook entry, your name and message are stored in Cloudflare D1 and displayed publicly until I remove them. Do not include private or sensitive information. To help limit spam, the server temporarily stores a SHA-256 hash of your IP address. Expired rate-limit records are purged on the next guestbook request; the IP address itself is not stored in the guestbook database. You can request removal by emailing simon@simon1g.xyz.",
   "section3": "3. How We Use Your Information",
   "section3_text": "I use information processed in connection with the Site for these purposes:",
   "section3_items": [
     "Hosting and delivery of the Site and its content",
     "Security and troubleshooting of the Site",
     "Reading and replying to messages sent through NGL or direct email",
+    "Displaying and moderating guestbook entries submitted by visitors",
     "Displaying the Site owner's public ListenBrainz activity; visitor listening activity is not sent to music services",
     "Obtaining aggregate visit statistics and page-load performance measurements through Cloudflare Web Analytics"
   ],
@@ -51,7 +54,7 @@
   "section4_note": "A browser test on 30 October 2026 did not show script-readable cookies in the NGL frame. This does not rule out HTTP-only or conditionally set cookies. The NGL iframe loads automatically, so its requests occur when /send-message loads.",
   "section5": "5. Third-Party Service Providers",
   "section5_1": "Cloudflare Pages",
-  "section5_1_text": "Cloudflare Pages hosts the Site and processes IP addresses, request information, and security-related data. The Site also loads Cloudflare's Web Analytics beacon from static.cloudflareinsights.com. Cloudflare documents that Web Analytics collects page-load performance measurements and reports dimensions including country, page path, referring site, device type, browser, and operating system. These reports provide me with aggregate visit statistics.",
+  "section5_1_text": "Cloudflare Pages hosts the Site and processes IP addresses, request information, and security-related data. The guestbook uses Cloudflare D1 to store submitted names, messages, and submission timestamps, plus temporary hashed identifiers for rate limiting. The Site also loads Cloudflare's Web Analytics beacon from static.cloudflareinsights.com. Cloudflare documents that Web Analytics collects page-load performance measurements and reports dimensions including country, page path, referring site, device type, browser, and operating system. These reports provide me with aggregate visit statistics.",
   "section5_1_items": [],
   "section5_1_link": "Cloudflare privacy and data retention information",
   "section5_1_url": "https://www.cloudflare.com/privacypolicy/#11-data-retention",
@@ -161,6 +164,14 @@
         [
           "ListenBrainz activity response cache",
           "Up to 15 seconds (Cloudflare cache)"
+        ],
+        [
+          "Guestbook entries",
+          "Until removed; request removal by email"
+        ],
+        [
+          "Guestbook rate-limit hashes",
+          "After the one-hour rate-limit window, on the next guestbook request"
         ],
         [
           "Local Storage Preferences",

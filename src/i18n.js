@@ -7,6 +7,7 @@ import enHome from './locales/en/home.json';
 import enAbout from './locales/en/about.json';
 import enCommon from './locales/en/common.json';
 import enGames from './locales/en/games.json';
+import enGuestbook from './locales/en/guestbook.json';
 import enPrivacy from './locales/en/privacy.json';
 import enFooter from './locales/en/footer.json';
 import plNav from './locales/pl/nav.json';
@@ -15,6 +16,7 @@ import plHome from './locales/pl/home.json';
 import plAbout from './locales/pl/about.json';
 import plCommon from './locales/pl/common.json';
 import plGames from './locales/pl/games.json';
+import plGuestbook from './locales/pl/guestbook.json';
 import plPrivacy from './locales/pl/privacy.json';
 import plFooter from './locales/pl/footer.json';
 
@@ -27,6 +29,7 @@ const resources = {
             about: enAbout,
             common: enCommon,
             games: enGames,
+            guestbook: enGuestbook,
             privacy: enPrivacy,
             footer: enFooter
         }
@@ -39,6 +42,7 @@ const resources = {
             about: plAbout,
             common: plCommon,
             games: plGames,
+            guestbook: plGuestbook,
             privacy: plPrivacy,
             footer: plFooter
         }

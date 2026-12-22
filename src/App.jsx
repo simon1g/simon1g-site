@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route, Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ListenBrainzProvider } from './context/ListenBrainzContext';
 import Navbar from './components/Navbar';
@@ -15,6 +15,7 @@ const Photography = lazy(() => import('./components/Photography'));
 const Astrophotography = lazy(() => import('./components/Astrophotography'));
 const About = lazy(() => import('./components/About'));
 const Games = lazy(() => import('./components/Games'));
+const Guestbook = lazy(() => import('./components/Guestbook'));
 const Privacy = lazy(() => import('./components/Privacy'));
 const SendMessage = lazy(() => import('./components/SendMessage'));
 
@@ -56,7 +57,9 @@ function App() {
             <Route path="/photography" element={<Photography />} />
             <Route path="/astropics" element={<Astrophotography />} />
             <Route path="/about" element={<About />} />
-            <Route path="/games" element={<Games />} />
+            <Route path="/about/games" element={<Games />} />
+            <Route path="/games" element={<Navigate to="/about/games" replace />} />
+            <Route path="/guestbook" element={<Guestbook />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/send-message" element={<SendMessage />} />
             <Route path="*" element={<NotFound />} />

@@ -1,0 +1,160 @@
+const MAX_BODY_BYTES = 4096;
+const MAX_NAME_LENGTH = 32;
+const MAX_MESSAGE_LENGTH = 500;
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
+const MAX_SUBMISSIONS_PER_WINDOW = 3;
+const MAX_ENTRIES = 100;
+const MAX_STORED_ENTRIES = 10000;
+
+function jsonResponse(data, status = 200) {
+    return new Response(JSON.stringify(data), {
+        status,
+        headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff"
+        }
+    });
+}
+
+async function readBoundedBody(request) {
+    const reader = request.body?.getReader();
+    if (!reader) throw new Error("invalid_body");
+
+    const chunks = [];
+    let size = 0;
+    while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > MAX_BODY_BYTES) {
+            await reader.cancel();
+            throw new Error("body_too_large");
+        }
+        chunks.push(value);
+    }
+
+    const body = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) {
+        body.set(chunk, offset);
+        offset += chunk.byteLength;
+    }
+
+    try {
+        return new TextDecoder("utf-8", { fatal: true }).decode(body);
+    } catch {
+        throw new Error("invalid_body");
+    }
+}
+
+function validateEntry(value) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    if (typeof value.name !== "string" || typeof value.message !== "string") return null;
+
+    const name = value.name.normalize("NFC").trim();
+    const message = value.message.normalize("NFC").trim();
+    if (!name || !message) return null;
+    if ([...name].length > MAX_NAME_LENGTH || [...message].length > MAX_MESSAGE_LENGTH) return null;
+    const hasControlCharacters = (text, allowLineBreaks = false) => [...text].some((character) => {
+        const code = character.codePointAt(0);
+        return (code <= 0x1f && (!allowLineBreaks || (code !== 0x09 && code !== 0x0a))) || code === 0x7f;
+    });
+    if (hasControlCharacters(name) || hasControlCharacters(message, true)) return null;
+
+    return { name, message };
+}
+
+async function hashAddress(address) {
+    const encoded = new TextEncoder().encode(address);
+    const digest = await crypto.subtle.digest("SHA-256", encoded);
+    return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function getEntries(db) {
+    const { results } = await db.prepare(
+        "SELECT id, name, message, created_at FROM guestbook_entries ORDER BY created_at DESC, id DESC LIMIT ?"
+    ).bind(MAX_ENTRIES).all();
+    return jsonResponse({ entries: results });
+}
+
+async function createEntry(request, env) {
+    if (request.headers.get("Origin") !== new URL(request.url).origin) {
+        return jsonResponse({ error: "origin" }, 403);
+    }
+    if (!request.headers.get("Content-Type")?.toLowerCase().startsWith("application/json")) {
+        return jsonResponse({ error: "content_type" }, 415);
+    }
+
+    const contentLength = Number(request.headers.get("Content-Length"));
+    if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+        return jsonResponse({ error: "body_too_large" }, 413);
+    }
+
+    let payload;
+    try {
+        payload = JSON.parse(await readBoundedBody(request));
+    } catch (error) {
+        return jsonResponse({ error: error.message === "body_too_large" ? "body_too_large" : "invalid_body" },
+            error.message === "body_too_large" ? 413 : 400);
+    }
+
+    const entry = validateEntry(payload);
+    if (!entry) return jsonResponse({ error: "invalid_entry" }, 400);
+
+    const address = request.headers.get("CF-Connecting-IP");
+    if (!address) return jsonResponse({ error: "unavailable" }, 503);
+
+    const now = Date.now();
+    const cutoff = now - RATE_LIMIT_WINDOW_MS;
+    const ipHash = await hashAddress(address);
+
+    const { results: countResult } = await env.GUESTBOOK_DB.prepare(
+        "SELECT COUNT(*) AS total FROM guestbook_entries"
+    ).all();
+    if (countResult[0]?.total >= MAX_STORED_ENTRIES) {
+        return jsonResponse({ error: "unavailable" }, 503);
+    }
+
+    await env.GUESTBOOK_DB.prepare(
+        "DELETE FROM guestbook_rate_limits WHERE created_at <= ?"
+    ).bind(cutoff).run();
+
+    const rateLimit = await env.GUESTBOOK_DB.prepare(
+        `INSERT INTO guestbook_rate_limits (ip_hash, created_at)
+         SELECT ?, ?
+         WHERE (SELECT COUNT(*) FROM guestbook_rate_limits WHERE ip_hash = ? AND created_at > ?) < ?`
+    ).bind(ipHash, now, ipHash, cutoff, MAX_SUBMISSIONS_PER_WINDOW).run();
+
+    if (rateLimit.meta.changes === 0) {
+        return jsonResponse({ error: "rate_limited" }, 429);
+    }
+
+    const result = await env.GUESTBOOK_DB.prepare(
+        `INSERT INTO guestbook_entries (name, message, created_at)
+         SELECT ?, ?, ? WHERE (SELECT COUNT(*) FROM guestbook_entries) < ?`
+    ).bind(entry.name, entry.message, now, MAX_STORED_ENTRIES).run();
+
+    if (result.meta.changes === 0) {
+        return jsonResponse({ error: "unavailable" }, 503);
+    }
+
+    return jsonResponse({
+        entry: { id: result.meta.last_row_id, ...entry, created_at: now }
+    }, 201);
+}
+
+export async function onRequest({ request, env }) {
+    if (!env.GUESTBOOK_DB) {
+        return jsonResponse({ error: "unavailable" }, 503);
+    }
+
+    try {
+        if (request.method === "GET") return await getEntries(env.GUESTBOOK_DB);
+        if (request.method === "POST") return await createEntry(request, env);
+        return jsonResponse({ error: "method_not_allowed" }, 405);
+    } catch (error) {
+        console.error("Guestbook API error", error);
+        return jsonResponse({ error: "server_error" }, 500);
+    }
+}

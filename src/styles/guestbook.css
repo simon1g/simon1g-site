@@ -1,0 +1,94 @@
+.guestbook {
+    max-width: 760px;
+}
+
+.guestbook-intro {
+    color: var(--text-secondary);
+    margin: -1rem 0 1.5rem;
+    text-align: center;
+}
+
+.guestbook-form {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.5rem;
+}
+
+.guestbook-form label {
+    font-weight: 600;
+}
+
+.guestbook-form input,
+.guestbook-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    color: var(--text-color);
+    background: var(--bg-color);
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.guestbook-form textarea {
+    resize: vertical;
+}
+
+.guestbook-form .home-btn {
+    justify-self: start;
+}
+
+.guestbook-form .home-btn:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.guestbook-turnstile-placeholder {
+    min-height: 2rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.guestbook-status {
+    min-height: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.guestbook-entries {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.guestbook-entries h2 {
+    font-size: 1.4rem;
+}
+
+.guestbook-entry {
+    padding: 1rem 1.25rem;
+}
+
+.guestbook-entry-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.guestbook-entry-header time {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.guestbook-entry p {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 480px) {
+    .guestbook-entry-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+}
