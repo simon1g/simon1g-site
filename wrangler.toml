@@ -5,5 +5,5 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "GUESTBOOK_DB"
 database_name = "simon1g-guestbook"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "c695951c-7701-43f1-b61d-2ba8e0714eba"
 migrations_dir = "migrations"
