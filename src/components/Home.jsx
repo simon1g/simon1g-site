@@ -11,8 +11,8 @@ export default function Home() {
     const isBirthday = holiday === 'birthday';
 
     return (
-        <div className="container section" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '80vh', textAlign: 'center' }}>
-            <h1 style={{ fontSize: '3rem', fontWeight: '800', marginBottom: '1rem' }}>
+        <div className="container section home-page">
+            <h1 className="home-title">
                 {t('home.title')}{' '}
                 <span className={isBirthday ? 'birthday-name' : undefined}>
                     simon1g
@@ -20,11 +20,11 @@ export default function Home() {
                 </span>
                 {isBirthday && <span className="party-popper" aria-hidden="true">🎉</span>}
             </h1>
-            <p style={{ fontSize: '1.3rem', color: 'var(--text-secondary)', maxWidth: '600px', marginBottom: '2rem' }}>
+            <p className="home-description">
                 {t('home.description')}
             </p>
 
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <div className="home-links">
                 <Link to="/pixelart" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.pixelArt')}</Link>
                 <Link to="/photography" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.photography')}</Link>
                 <Link to="/astropics" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.astrophotography')}</Link>

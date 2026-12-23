@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef, useCallback, useState } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const SWIPE_THRESHOLD_PX = 50;
@@ -12,15 +12,23 @@ export default function Lightbox({
     onPrev,
     onNext
 }) {
+    const [isClosing, setIsClosing] = useState(false);
+    const [closingImage, setClosingImage] = useState({ src: imageSrc, altText });
     const overlayRef = useRef(null);
     const modalRef = useRef(null);
     const closeButtonRef = useRef(null);
     const previousFocusRef = useRef(null);
     const touchStartXRef = useRef(null);
 
+    const handleClose = useCallback(() => {
+        setClosingImage({ src: imageSrc, altText });
+        setIsClosing(true);
+        onClose();
+    }, [imageSrc, altText, onClose]);
+
     const handleKeyDown = useCallback((e) => {
         if (e.key === 'Escape') {
-            onClose();
+            handleClose();
         } else if (e.key === 'ArrowLeft' && onPrev) {
             onPrev();
         } else if (e.key === 'ArrowRight' && onNext) {
@@ -41,7 +49,7 @@ export default function Lightbox({
                 first.focus();
             }
         }
-    }, [onClose, onPrev, onNext]);
+    }, [handleClose, onPrev, onNext]);
 
     useEffect(() => {
         if (!isOpen) return;
@@ -60,7 +68,7 @@ export default function Lightbox({
 
     const handleBackdropClick = (e) => {
         if (modalRef.current && !modalRef.current.contains(e.target)) {
-            onClose();
+            handleClose();
         }
     };
 
@@ -83,24 +91,33 @@ export default function Lightbox({
         }
     };
 
-    if (!isOpen) return null;
+    if (!isOpen && !isClosing) return null;
+
+    const handleAnimationEnd = (event) => {
+        if (isClosing && event.target === overlayRef.current && event.animationName === 'fadeOut') {
+            setIsClosing(false);
+        }
+    };
+    const displayedImage = isOpen ? { src: imageSrc, altText } : closingImage;
 
     return (
         <div
             ref={overlayRef}
-            className="modal-overlay"
+            className={`modal-overlay${isClosing && !isOpen ? ' is-closing' : ''}`}
             onClick={handleBackdropClick}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
+            onAnimationEnd={handleAnimationEnd}
             aria-modal="true"
             role="dialog"
-            aria-label={altText || 'Image preview'}
+            aria-label={displayedImage.altText || 'Image preview'}
+            aria-hidden={isClosing && !isOpen}
         >
             <button
                 ref={closeButtonRef}
                 type="button"
                 className="modal-close"
-                onClick={onClose}
+                onClick={handleClose}
                 aria-label="Close image"
             >
                 <X size={32} />
@@ -120,10 +137,10 @@ export default function Lightbox({
                 </button>
             )}
 
-            <div className="modal-content" ref={modalRef}>
+            <div className={`modal-content${isClosing && !isOpen ? ' is-closing' : ''}`} ref={modalRef}>
                 <img
-                    src={imageSrc}
-                    alt={altText || 'Expanded view'}
+                    src={displayedImage.src}
+                    alt={displayedImage.altText || 'Expanded view'}
                     className={`modal-image ${isPixelArt ? 'pixelated' : ''}`}
                 />
             </div>
