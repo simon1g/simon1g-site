@@ -81,12 +81,18 @@ for (const [route, meta] of Object.entries(pages)) {
       `<meta property="og:title" content="${esc(meta.title)}" />`,
       `<meta property="og:description" content="${esc(meta.description)}" />`,
       meta.notFound ? '' : `<meta property="og:url" content="${url}" />`,
+      `<meta property="og:image" content="${SITE}/og.png" />`,
+      `<meta property="og:image:width" content="1200" />`,
+      `<meta property="og:image:height" content="630" />`,
+      `<meta name="twitter:card" content="summary_large_image" />`,
+      `<meta name="theme-color" content="#e01c46" id="theme-color-meta" />`,
       meta.noindex ? `<meta name="robots" content="noindex" />` : '',
     ].filter(Boolean).join('\n  ');
 
     const html = template
       .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(meta.title)}</title>`)
       .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(meta.description)}" />`)
+      .replace(/<meta name="theme-color"[^>]*>/, '')
       .replace('</head>', () => `  ${head}\n</head>`)
       .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
 
@@ -127,3 +133,4 @@ const sitemap = fs.readFileSync(sitemapPath, 'utf8').replace(/<url>[\s\S]*?<\/ur
   return entry.replace(/<lastmod>.*?<\/lastmod>/, `<lastmod>${lastmod}</lastmod>`);
 });
 fs.writeFileSync(sitemapPath, sitemap);
+fs.cpSync(path.resolve('src/assets/og'), dist, { recursive: true });
