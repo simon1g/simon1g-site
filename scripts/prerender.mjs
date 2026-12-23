@@ -165,7 +165,7 @@ async function createOgImage(meta) {
               marginTop: 24,
               zIndex: 1,
               color: '#fff',
-              fontSize: 20,
+              fontSize: 30,
               fontWeight: 700,
               textShadow: '2px 2px 3px rgba(0, 0, 0, 0.9)',
             },
