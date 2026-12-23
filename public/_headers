@@ -16,9 +16,6 @@
   Cache-Control: public, max-age=300, stale-while-revalidate=300
   Content-Type: application/json
 
-/favicon.ico
-  Cache-Control: public, max-age=604800
-
 /robots.txt
   Cache-Control: public, max-age=300
 

@@ -1,6 +1,4 @@
 {
-  "title": "Send a Message",
-  "description": "have a question, feedback or just want to say hi? You can leave a message through ngl below.",
-  "openPrompt": "Open my NGL page to leave a message.",
-  "openNgl": "Open NGL"
+  "title": "Send a message",
+  "description": "Have a question, feedback, or just want to say hi? Leave a message via NGL below."
 }

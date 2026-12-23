@@ -24,17 +24,6 @@ export default function SendMessage() {
                     />
                 </div>
 
-                {/*<div className="ngl-card">
-                    <p className="ngl-text">{t('sendMessage.openPrompt')}</p>
-                    <a
-                        href="https://ngl.link/simon_1g"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="ngl-button"
-                    >
-                        {t('sendMessage.openNgl')}
-                    </a>
-                </div>*/}
             </div>
         </div>
     );
