@@ -27,16 +27,16 @@ for (const key of Object.getOwnPropertyNames(window)) {
 // --- podstrony: tytuły i opisy (edytuj do woli) ---
 const SITE = 'https://simon1g.xyz';
 const pages = {
-  '/': { title: 'simon1g', description: 'Personal website of simon1g filled with my interests and about me' },
-  '/pixelart': { title: 'Pixel Art | simon1g', description: 'Pixel art by simon1g: night scenes, cityscapes, landscapes and characters.' },
-  '/photography': { title: 'Photography | simon1g', description: 'Photography by simon1g: landscapes, skies and nature.' },
-  '/astropics': { title: 'Astrophotography | simon1g', description: 'Astrophotography by simon1g: night sky and deep space photos.' },
-  '/about': { title: 'About | simon1g', description: 'About simon1g: interests, projects and background.' },
-  '/about/games': { title: 'Games | simon1g', description: 'Games by simon1g.' },
-  '/guestbook': { title: 'Guestbook | simon1g', description: 'Leave a message in simon1g’s guestbook.', noindex: true },
-  '/privacy': { title: 'Privacy Policy | simon1g', description: 'Privacy policy of simon1g.xyz.' },
-  '/send-message': { title: 'Send a message | simon1g', description: 'Contact simon1g.', noindex: true },
-  '/404': { title: 'Page not found | simon1g', description: 'The requested page could not be found.', noindex: true, notFound: true },
+  '/': { title: 'simon1g', description: 'Personal website of mine! (simon1g) :D' },
+  '/pixelart': { title: 'Pixel Art | simon1g', description: 'pixel art by me.' },
+  '/photography': { title: 'Photography | simon1g', description: 'photography done by me.' },
+  '/astropics': { title: 'Astrophotography | simon1g', description: 'astrophotography shoot by me :O' },
+  '/about': { title: 'About | simon1g', description: 'about simon1g aka me :p' },
+  '/about/games': { title: 'Games i play', description: 'games i play.' },
+  '/guestbook': { title: 'Guestbook! | simon1g', description: 'leave a message in simon1g’s guestbook :>', noindex: true },
+  '/privacy': { title: 'Privacy Policy | simon1g', description: 'privacy policy (booring)' },
+  '/send-message': { title: 'Send a message | simon1g', description: 'contact me the simon1g.', noindex: true },
+  '/404': { title: 'Page not found', description: 'the requested page could not be found.', noindex: true, notFound: true },
 };
 
 const sitemapSources = {
