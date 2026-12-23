@@ -134,7 +134,7 @@ async function createOgImage(meta) {
                 props: {
                   style: {
                     color: '#e01c46',
-                    fontSize: 76,
+                    fontSize: 110,
                     lineHeight: 1.08,
                     fontWeight: 700,
                     textShadow: '4px 5px 3px rgba(0, 0, 0, 0.9)',
@@ -147,7 +147,7 @@ async function createOgImage(meta) {
                 props: {
                   style: {
                     color: '#fff',
-                    fontSize: 30,
+                    fontSize: 44,
                     lineHeight: 1.35,
                     fontWeight: 700,
                     textShadow: '2px 3px 3px rgba(0, 0, 0, 0.9)',
