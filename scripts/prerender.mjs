@@ -1,8 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
+import satori from 'satori';
+import { Resvg } from '@resvg/resvg-js';
 
 // --- atrapa przeglądarki ---
 const dom = new JSDOM('<!doctype html><html><head></head><body></body></html>', {
@@ -68,11 +71,127 @@ const serverDir = path.resolve('dist-server');
 const entryFile = fs.readdirSync(serverDir).find((f) => f.startsWith('entry-server.'));
 const { render } = await import(pathToFileURL(path.join(serverDir, entryFile)).href);
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+const background = fs.readFileSync(path.resolve('src/assets/og/og-background.png'));
+const fontData = fs.readFileSync(path.resolve('src/assets/og/RobotoMono-Bold.ttf'));
+const backgroundSrc = `data:image/png;base64,${background.toString('base64')}`;
+
+async function createOgImage(meta) {
+  const svg = await satori({
+    type: 'div',
+    props: {
+      style: {
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        width: 1200,
+        height: 630,
+        boxSizing: 'border-box',
+        padding: 84,
+        overflow: 'hidden',
+        backgroundColor: '#111',
+        fontFamily: 'Roboto Mono',
+      },
+      children: [
+        {
+          type: 'img',
+          props: {
+            src: backgroundSrc,
+            width: 1200,
+            height: 630,
+            style: {
+              position: 'absolute',
+              inset: 0,
+              width: 1200,
+              height: 630,
+              objectFit: 'cover',
+            },
+          },
+        },
+        {
+          type: 'div',
+          props: {
+            style: {
+              position: 'absolute',
+              inset: 0,
+              backgroundColor: 'rgba(0, 0, 0, 0.3)',
+            },
+          },
+        },
+        {
+          type: 'div',
+          props: {
+            style: {
+              display: 'flex',
+              flexDirection: 'column',
+              flex: 1,
+              justifyContent: 'center',
+              gap: 24,
+              zIndex: 1,
+            },
+            children: [
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    color: '#e01c46',
+                    fontSize: 76,
+                    lineHeight: 1.08,
+                    fontWeight: 700,
+                    textShadow: '4px 5px 3px rgba(0, 0, 0, 0.9)',
+                  },
+                  children: meta.title,
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    color: '#fff',
+                    fontSize: 30,
+                    lineHeight: 1.35,
+                    fontWeight: 700,
+                    textShadow: '2px 3px 3px rgba(0, 0, 0, 0.9)',
+                  },
+                  children: meta.description,
+                },
+              },
+            ],
+          },
+        },
+        {
+          type: 'div',
+          props: {
+            style: {
+              marginTop: 24,
+              zIndex: 1,
+              color: '#fff',
+              fontSize: 20,
+              fontWeight: 700,
+              textShadow: '2px 2px 3px rgba(0, 0, 0, 0.9)',
+            },
+            children: 'simon1g.xyz',
+          },
+        },
+      ],
+    },
+  }, {
+    width: 1200,
+    height: 630,
+    fonts: [{ name: 'Roboto Mono', data: fontData, weight: 700 }],
+  });
+  return new Resvg(svg).render().asPng();
+}
 
 let failed = 0;
 for (const [route, meta] of Object.entries(pages)) {
   try {
     const appHtml = await render(route);
+    const pageName = route === '/' ? 'home' : route.slice(1).replaceAll('/', '-');
+    const imagePath = path.join(dist, 'og', `${pageName}.png`);
+    const image = await createOgImage(meta);
+    fs.mkdirSync(path.dirname(imagePath), { recursive: true });
+    fs.writeFileSync(imagePath, image);
+    const imageHash = createHash('sha256').update(image).digest('hex').slice(0, 16);
     const url = SITE + (route === '/' ? '/' : `${route}/`);
     const head = [
       meta.notFound ? '' : `<link rel="canonical" href="${url}" />`,
@@ -81,7 +200,7 @@ for (const [route, meta] of Object.entries(pages)) {
       `<meta property="og:title" content="${esc(meta.title)}" />`,
       `<meta property="og:description" content="${esc(meta.description)}" />`,
       meta.notFound ? '' : `<meta property="og:url" content="${url}" />`,
-      `<meta property="og:image" content="${SITE}/og.png" />`,
+      `<meta property="og:image" content="${SITE}/og/${pageName}.png?v=${imageHash}" />`,
       `<meta property="og:image:width" content="1200" />`,
       `<meta property="og:image:height" content="630" />`,
       `<meta name="twitter:card" content="summary_large_image" />`,
