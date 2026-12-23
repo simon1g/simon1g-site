@@ -69,7 +69,7 @@ function App() {
       <FooterMessage />
       <footer className="footer-credits" style={{ textAlign: 'center', padding: '10px 0' }}>
         <div>
-          © {new Date().getFullYear()} simon1g. {t('footer.credits')}
+          © {new Date().getFullYear()} simon1g {t('footer.credits')}
         </div>
         <div style={{ marginTop: '5px', fontSize: '0.9em' }}>
           {t('footer.buildDate', { date: buildDate })}
