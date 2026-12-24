@@ -1,6 +1,36 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { execFileSync } from 'node:child_process'
+import fs from 'node:fs'
+import path from 'node:path'
+
+const BUTTON_MIME_TYPES = {
+  '.gif': 'image/gif',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+};
+
+function serveButtonsInDev() {
+  const buttonsDir = path.resolve('src/assets/buttons');
+  return {
+    name: 'serve-buttons-in-dev',
+    configureServer(server) {
+      server.middlewares.use('/buttons', (req, res, next) => {
+        const requestPath = decodeURIComponent((req.url || '/').split('?')[0]);
+        const filePath = path.resolve(buttonsDir, `.${requestPath}`);
+        if (!filePath.startsWith(buttonsDir + path.sep) || !fs.existsSync(filePath)) {
+          return next();
+        }
+        const ext = path.extname(filePath).toLowerCase();
+        res.setHeader('Content-Type', BUTTON_MIME_TYPES[ext] || 'application/octet-stream');
+        fs.createReadStream(filePath).pipe(res);
+      });
+    },
+  };
+}
 
 const privacySources = [
   'src/locales/en/privacy.json',
@@ -40,7 +70,7 @@ const formatBuildDate = (locale) => new Intl.DateTimeFormat(locale, {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), serveButtonsInDev()],
   define: {
     __PRIVACY_LAST_UPDATED_EN__: JSON.stringify(formatPrivacyDate('en-GB')),
     __PRIVACY_LAST_UPDATED_PL__: JSON.stringify(formatPrivacyDate('pl-PL')),

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useSound } from '../context/SoundContext';
 import { useTranslation } from 'react-i18next';
 import { useHoliday } from '../hooks/useHoliday';
+import SiteButtons from '../components/ui/SiteButtons';
 
 export default function Home() {
     const { playHover, playClick } = useSound();
@@ -24,13 +25,17 @@ export default function Home() {
                 {t('home.description')}
             </p>
 
-            <div className="home-links">
-                <Link to="/pixelart" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.pixelArt')}</Link>
-                <Link to="/photography" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.photography')}</Link>
-                <Link to="/astropics" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.astrophotography')}</Link>
-                <Link to="/about" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.about')}</Link>
-                <Link to="/guestbook" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.guestbook')}</Link>
-                <Link to="/send-message" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.sendMessage')}</Link>
+            <div className="home-actions">
+                <div className="home-links">
+                    <Link to="/pixelart" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.pixelArt')}</Link>
+                    <Link to="/photography" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.photography')}</Link>
+                    <Link to="/astropics" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.astrophotography')}</Link>
+                    <Link to="/about" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.about')}</Link>
+                    <Link to="/guestbook" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.guestbook')}</Link>
+                    <Link to="/send-message" className="home-btn" onMouseEnter={playHover} onClick={playClick}>{t('nav.sendMessage')}</Link>
+                </div>
+
+                <SiteButtons />
             </div>
         </div>
     );

@@ -259,3 +259,4 @@ const sitemap = fs.readFileSync(sitemapPath, 'utf8').replace(/<url>[\s\S]*?<\/ur
 });
 fs.writeFileSync(sitemapPath, sitemap);
 fs.cpSync(path.resolve('src/assets/og'), dist, { recursive: true });
+fs.cpSync(path.resolve('src/assets/buttons'), path.join(dist, 'buttons'), { recursive: true });

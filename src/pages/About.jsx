@@ -21,6 +21,9 @@ import redditLogo from '../assets/logos/reddit-svgrepo-com.svg';
 import soundcloudLogo from '../assets/logos/soundcloud-svgrepo-com.svg';
 import steamLogo from '../assets/logos/steam-svgrepo-com.svg';
 import youtubeLogo from '../assets/logos/youtube-svgrepo-com.svg';
+import simon1gButton from '../assets/buttons/simon1g.gif';
+
+const BUTTON_EMBED_CODE = '<a href="https://simon1g.xyz" target="_blank"><img src="https://simon1g.xyz/buttons/simon1g.gif" alt="simon1g"></a>';
 
 const SOCIAL_LINKS = [
     { name: 'Discord', className: 'discord', href: 'https://discord.com/users/385106645052686339', logo: discordLogo },
@@ -45,8 +48,6 @@ const INTEREST_DEFS = [
     { key: 'cooking', icon: Utensils },
 ];
 
-const POLSKA_GUROM_URL = 'https://tenor.com/view/polska-gurom-polska-gurom-pudzian-pudzianowski-gif-21488300';
-
 const SocialLogo = ({ src }) => (
     <span
         className="about-social-logo"
@@ -59,6 +60,18 @@ export default function About() {
     const { playHover, playClick } = useSound();
     const { t } = useTranslation();
     const [activeInterest, setActiveInterest] = React.useState(null);
+    const [copiedButton, setCopiedButton] = React.useState(false);
+
+    const handleCopyButton = async () => {
+        playClick();
+        try {
+            await navigator.clipboard.writeText(BUTTON_EMBED_CODE);
+            setCopiedButton(true);
+            window.setTimeout(() => setCopiedButton(false), 2000);
+        } catch {
+            // Clipboard API may be unavailable in restricted contexts.
+        }
+    };
 
     const interests = INTEREST_DEFS.map(({ key, icon, hasGamesLink }) => ({
         id: key,
@@ -84,21 +97,7 @@ export default function About() {
                     {t('about.intro')}
                 </p>
                 <p className="about-card-text about-card-bio">
-                    {t('about.bio').split('(POLSKA GUROM)').map((part, i, arr) => (
-                        <React.Fragment key={i}>
-                            {part}
-                            {i < arr.length - 1 && (
-                                <a
-                                    href={POLSKA_GUROM_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    style={{ color: 'var(--accent-color)' }}
-                                >
-                                    POLSKA GUROM
-                                </a>
-                            )}
-                        </React.Fragment>
-                    ))}
+                    {t('about.bio')}
                 </p>
             </div>
 
@@ -121,6 +120,22 @@ export default function About() {
                         <span>{social.name}</span>
                     </a>
                 ))}
+            </div>
+
+            <div className="about-button-section">
+                <p className="about-button-label">
+                    {copiedButton ? t('about.siteButtonCopied') : t('about.siteButtonLabel')}
+                </p>
+                <button
+                    type="button"
+                    className="about-site-button"
+                    onClick={handleCopyButton}
+                    onMouseEnter={playHover}
+                    title={BUTTON_EMBED_CODE}
+                    aria-label={t('about.siteButtonLabel')}
+                >
+                    <img src={simon1gButton} alt="simon1g" width={88} height={31} />
+                </button>
             </div>
 
             <div className="mobile-hint">

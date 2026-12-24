@@ -428,3 +428,33 @@
     color: var(--text-secondary);
     line-height: 1.6;
 }
+
+.about-button-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin: -2rem auto 3rem;
+}
+
+.about-button-label {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.about-site-button {
+    display: inline-flex;
+    padding: 0;
+    border: 1px solid var(--glass-border);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.about-site-button:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+}
+
+.about-site-button img {
+    display: block;
+    image-rendering: pixelated;
+}
