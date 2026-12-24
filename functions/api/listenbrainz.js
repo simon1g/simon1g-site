@@ -2,11 +2,11 @@
 const LB_USER = "simon1g"; // <-- your ListenBrainz username (change if it differs)
 const UPSTREAM_TIMEOUT_MS = 5000;
 
-async function fetchWithTimeout(url) {
+async function fetchWithTimeout(url, options = {}) {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
     try {
-        return await fetch(url, { signal: controller.signal });
+        return await fetch(url, { ...options, signal: controller.signal });
     } finally {
         clearTimeout(timeoutId);
     }
@@ -23,13 +23,14 @@ function normalizeText(value) {
 }
 
 // Fallback: Search iTunes/Apple Music for official covers with normalized matching
-async function fetchArtworkITunes(artist, track) {
+async function fetchArtworkITunes(artist, track, country) {
     try {
         const params = new URLSearchParams({
             term: `${artist} ${track}`,
             media: "music",
             entity: "song",
-            limit: "5"
+            limit: "5",
+            country
         });
         const res = await fetchWithTimeout(`https://itunes.apple.com/search?${params}`);
         if (res.ok) {
@@ -51,8 +52,53 @@ async function fetchArtworkITunes(artist, track) {
     return null;
 }
 
+async function fetchArtworkDeezer(artist, track) {
+    try {
+        const params = new URLSearchParams({ q: `${artist} ${track}`, limit: "1" });
+        const res = await fetchWithTimeout(`https://api.deezer.com/search?${params}`);
+        if (res.ok) {
+            const data = await res.json();
+            return data.data?.[0]?.album?.cover_medium || null;
+        }
+    } catch {
+        // Try the next source
+    }
+    return null;
+}
+
+// Cover Art Archive, using the client's release ID or one looked up on ListenBrainz
+async function fetchArtworkCAA(artist, track, info) {
+    try {
+        let releaseInfo = info;
+        if (!releaseInfo?.release_mbid) {
+            const params = new URLSearchParams({ artist_name: artist, recording_name: track });
+            const res = await fetchWithTimeout(`https://api.listenbrainz.org/1/metadata/lookup/?${params}`);
+            if (res.ok) releaseInfo = await res.json();
+        }
+        const url = artworkFromCAA(releaseInfo);
+        // Many releases have no cover, so check before returning a broken link
+        if (url && (await fetchWithTimeout(url, { method: "HEAD" })).ok) return url;
+    } catch {
+        // Try the next source
+    }
+    return null;
+}
+
+// Last resort for YouTube / YouTube Music: the video thumbnail
+function artworkFromYouTube(info) {
+    const id = info?.origin_url?.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/)?.[1];
+    return id ? `https://i.ytimg.com/vi/${id}/mqdefault.jpg` : null;
+}
+
+async function findArtwork(artist, track, info) {
+    return await fetchArtworkITunes(artist, track, "PL")
+        || await fetchArtworkITunes(artist, track, "US")
+        || await fetchArtworkDeezer(artist, track)
+        || await fetchArtworkCAA(artist, track, info);
+}
+
 async function resolveArtworkCached(cache, origin, artist, track, info, waitUntil) {
-    const artworkKeyUrl = new URL("/api/listenbrainz/_artwork", origin);
+    const artworkKeyUrl = new URL("/api/listenbrainz/_artwork2", origin);
     artworkKeyUrl.searchParams.set("artist", normalizeText(artist));
     artworkKeyUrl.searchParams.set("track", normalizeText(track));
     const artworkCacheKey = new Request(artworkKeyUrl.toString());
@@ -60,15 +106,15 @@ async function resolveArtworkCached(cache, origin, artist, track, info, waitUnti
     const cachedArtwork = await cache.match(artworkCacheKey);
     if (cachedArtwork) {
         const data = await cachedArtwork.json();
-        return data.artwork || artworkFromCAA(info);
+        return data.artwork || artworkFromYouTube(info);
     }
 
-    const itunesArtwork = await fetchArtworkITunes(artist, track);
-    const maxAge = itunesArtwork ? 86400 : 3600;
+    const found = await findArtwork(artist, track, info);
+    const maxAge = found ? 86400 : 3600;
     waitUntil(
         cache.put(
             artworkCacheKey,
-            new Response(JSON.stringify({ artwork: itunesArtwork }), {
+            new Response(JSON.stringify({ artwork: found }), {
                 headers: {
                     "content-type": "application/json",
                     "Cache-Control": `public, max-age=${maxAge}, s-maxage=${maxAge}`
@@ -77,7 +123,7 @@ async function resolveArtworkCached(cache, origin, artist, track, info, waitUnti
         )
     );
 
-    return itunesArtwork || artworkFromCAA(info);
+    return found || artworkFromYouTube(info);
 }
 
 const ALLOWED_ORIGINS = new Set([
