@@ -1,13 +1,13 @@
-import React, { useState, useEffect } from 'react';
-import { useGallery } from '../hooks/useGallery';
-import Lightbox from './Lightbox';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
 import LazyImage from './LazyImage';
+
+const Lightbox = lazy(() => import('./Lightbox'));
 
 /**
  * Shared gallery page component for Pixel Art, Photography, and Astrophotography.
  */
 export default function Gallery({
-    category,
+    images,
     title,
     gridClass,
     itemClass,
@@ -17,8 +17,13 @@ export default function Gallery({
     isPixelArt = false,
     sizes,
 }) {
-    const { images, loading } = useGallery(category);
     const [selectedIndex, setSelectedIndex] = useState(null);
+    const [hasOpenedLightbox, setHasOpenedLightbox] = useState(false);
+
+    const openImage = (index) => {
+        setSelectedIndex(index);
+        setHasOpenedLightbox(true);
+    };
 
     // Preload first 2 images (above the fold) and clean up on unmount
     useEffect(() => {
@@ -46,20 +51,7 @@ export default function Gallery({
         };
     }, [images, sizes]);
 
-    if (loading) {
-        return (
-            <div className="container section">
-                <h2 className="section-title">{title}</h2>
-                <div className={gridClass}>
-                    {[...Array(6)].map((_, i) => (
-                        <div key={i} className={`${itemClass} skeleton-card`} style={{ background: 'var(--card-bg)' }}></div>
-                    ))}
-                </div>
-            </div>
-        );
-    }
-
-    const hasImages = images && images.length > 0;
+    const hasImages = images.length > 0;
     const currentImage = selectedIndex !== null && hasImages ? images[selectedIndex] : null;
 
     const handlePrev = () => {
@@ -80,14 +72,14 @@ export default function Gallery({
                     <div
                         key={img.src}
                         className={itemClass}
-                        onClick={() => setSelectedIndex(index)}
+                        onClick={() => openImage(index)}
                         role="button"
                         tabIndex={0}
                         aria-label={`Open ${itemLabelPrefix} ${index + 1}`}
                         onKeyDown={(e) => {
                             if (e.key === 'Enter' || e.key === ' ') {
                                 e.preventDefault();
-                                setSelectedIndex(index);
+                                openImage(index);
                             }
                         }}
                     >
@@ -104,15 +96,19 @@ export default function Gallery({
                 ))}
             </div>
 
-            <Lightbox
-                isOpen={selectedIndex !== null}
-                onClose={() => setSelectedIndex(null)}
-                imageSrc={currentImage?.src}
-                altText={selectedIndex !== null ? `${altPrefix} ${selectedIndex + 1}` : ''}
-                isPixelArt={isPixelArt}
-                onPrev={hasImages && images.length > 1 ? handlePrev : undefined}
-                onNext={hasImages && images.length > 1 ? handleNext : undefined}
-            />
+            {hasOpenedLightbox && (
+                <Suspense fallback={null}>
+                    <Lightbox
+                        isOpen={selectedIndex !== null}
+                        onClose={() => setSelectedIndex(null)}
+                        imageSrc={currentImage?.src}
+                        altText={selectedIndex !== null ? `${altPrefix} ${selectedIndex + 1}` : ''}
+                        isPixelArt={isPixelArt}
+                        onPrev={hasImages && images.length > 1 ? handlePrev : undefined}
+                        onNext={hasImages && images.length > 1 ? handleNext : undefined}
+                    />
+                </Suspense>
+            )}
         </div>
     );
 }

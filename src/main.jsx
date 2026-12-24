@@ -6,6 +6,11 @@ import i18n from './i18n'
 
 import { SoundProvider } from './context/SoundContext.jsx'
 
+document.documentElement.lang = i18n.resolvedLanguage || 'en'
+i18n.on('languageChanged', (language) => {
+  document.documentElement.lang = language
+})
+
 const root = document.getElementById('root')
 const app = (
   <React.StrictMode>

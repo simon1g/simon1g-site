@@ -282,6 +282,53 @@ button {
     z-index: 1;
 }
 
+.app-main {
+    min-height: calc(100vh - var(--navbar-height) - var(--listenbrainz-bar-height));
+}
+
+.page-loader,
+.not-found {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.page-loader {
+    min-height: 50vh;
+}
+
+.page-loader__text,
+.not-found__description {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.not-found {
+    min-height: 60vh;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.not-found__title {
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+.app-footer-credits {
+    padding: 10px 0;
+}
+
+.app-footer-credits__line {
+    margin-top: 5px;
+    font-size: 0.9em;
+}
+
+.app-footer-credits__privacy-link {
+    color: inherit;
+    text-decoration: underline;
+}
+
 /* Home Buttons */
 .home-btn {
     padding: 0.75rem 1.5rem;

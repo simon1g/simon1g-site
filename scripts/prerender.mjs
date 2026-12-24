@@ -192,6 +192,7 @@ for (const [route, meta] of Object.entries(pages)) {
     fs.mkdirSync(path.dirname(imagePath), { recursive: true });
     fs.writeFileSync(imagePath, image);
     const imageHash = createHash('sha256').update(image).digest('hex').slice(0, 16);
+    const imageUrl = `${SITE}/og/${pageName}.png?v=${imageHash}`;
     const url = SITE + (route === '/' ? '/' : `${route}/`);
     const head = [
       meta.notFound ? '' : `<link rel="canonical" href="${url}" />`,
@@ -200,10 +201,15 @@ for (const [route, meta] of Object.entries(pages)) {
       `<meta property="og:title" content="${esc(meta.title)}" />`,
       `<meta property="og:description" content="${esc(meta.description)}" />`,
       meta.notFound ? '' : `<meta property="og:url" content="${url}" />`,
-      `<meta property="og:image" content="${SITE}/og/${pageName}.png?v=${imageHash}" />`,
+      `<meta property="og:image" content="${imageUrl}" />`,
+      `<meta property="og:image:alt" content="${esc(meta.title)}" />`,
       `<meta property="og:image:width" content="1200" />`,
       `<meta property="og:image:height" content="630" />`,
       `<meta name="twitter:card" content="summary_large_image" />`,
+      `<meta name="twitter:title" content="${esc(meta.title)}" />`,
+      `<meta name="twitter:description" content="${esc(meta.description)}" />`,
+      `<meta name="twitter:image" content="${imageUrl}" />`,
+      `<meta name="twitter:image:alt" content="${esc(meta.title)}" />`,
       `<meta name="theme-color" content="#e01c46" id="theme-color-meta" />`,
       meta.noindex ? `<meta name="robots" content="noindex" />` : '',
     ].filter(Boolean).join('\n  ');

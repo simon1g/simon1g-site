@@ -50,8 +50,8 @@ const resources = {
 };
 
 function getSupportedLanguage(language) {
-    const normalizedLanguage = language?.toLowerCase();
-    return ['en', 'pl'].find((supportedLanguage) => normalizedLanguage?.startsWith(supportedLanguage));
+    const primaryLanguage = language?.toLowerCase().split(/[-_]/, 1)[0];
+    return ['en', 'pl'].find((supportedLanguage) => primaryLanguage === supportedLanguage);
 }
 
 function getInitialLanguage() {

@@ -1,13 +1,14 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import Gallery from './Gallery';
+import images from '../data/galleries/pixelart';
 
 export default function PixelArt() {
     const { t } = useTranslation();
 
     return (
         <Gallery
-            category="pixelart"
+            images={images}
             title={t('nav.pixelArt')}
             gridClass="pixel-grid"
             itemClass="pixel-item"

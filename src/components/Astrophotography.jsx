@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import Gallery from './Gallery';
+import images from '../data/galleries/astropics';
 
 const SIZES = '(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw';
 
@@ -9,7 +10,7 @@ export default function Astrophotography() {
 
     return (
         <Gallery
-            category="astropics"
+            images={images}
             title={t('nav.astrophotography')}
             gridClass="astro-grid"
             itemClass="astro-item"

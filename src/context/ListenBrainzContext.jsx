@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useRef, useMemo 
 
 const API_ENDPOINT = '/api/listenbrainz';
 const POLL_INTERVAL_MS = 10000;
-const FETCH_TIMEOUT_MS = 8000;
+const FETCH_TIMEOUT_MS = 12000;
 
 const ListenBrainzContext = createContext({ activity: null, loading: true, isOnline: false });
 

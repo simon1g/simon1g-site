@@ -21,8 +21,8 @@ const SendMessage = lazy(() => import('./components/SendMessage'));
 
 function PageLoader() {
   return (
-    <div className="container section" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '50vh' }}>
-      <div style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>Loading...</div>
+    <div className="container section page-loader">
+      <div className="page-loader__text">Loading...</div>
     </div>
   );
 }
@@ -30,9 +30,9 @@ function PageLoader() {
 function NotFound() {
   const { t } = useTranslation();
   return (
-    <div className="container section" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', textAlign: 'center', gap: '1rem' }}>
-      <h1 style={{ fontSize: '2.2rem', fontWeight: '800' }}>{t('common.notFoundTitle')}</h1>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>{t('common.notFoundDescription')}</p>
+    <div className="container section not-found">
+      <h1 className="not-found__title">{t('common.notFoundTitle')}</h1>
+      <p className="not-found__description">{t('common.notFoundDescription')}</p>
       <Link to="/" className="home-btn">{t('common.goHome')}</Link>
     </div>
   );
@@ -49,7 +49,7 @@ function App() {
       <Holidays />
       <Navbar />
       <ListenBrainzBar />
-      <main style={{ minHeight: 'calc(100vh - 70px - 60px)' }}>
+      <main className="app-main">
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -67,15 +67,15 @@ function App() {
         </Suspense>
       </main>
       <FooterMessage />
-      <footer className="footer-credits" style={{ textAlign: 'center', padding: '10px 0' }}>
+      <footer className="footer-credits app-footer-credits">
         <div>
           © {new Date().getFullYear()} simon1g {t('footer.credits')}
         </div>
-        <div style={{ marginTop: '5px', fontSize: '0.9em' }}>
+        <div className="app-footer-credits__line">
           {t('footer.buildDate', { date: buildDate })}
         </div>
-        <div style={{ marginTop: '5px', fontSize: '0.9em' }}>
-          <Link to="/privacy" style={{ color: 'inherit', textDecoration: 'underline' }}>
+        <div className="app-footer-credits__line">
+          <Link to="/privacy" className="app-footer-credits__privacy-link">
             {t('privacy.title')}
           </Link>
         </div>
