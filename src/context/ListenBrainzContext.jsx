@@ -3,6 +3,7 @@ import React, { createContext, useContext, useState, useEffect, useRef, useMemo 
 const API_ENDPOINT = '/api/listenbrainz';
 const POLL_INTERVAL_MS = 10000;
 const FETCH_TIMEOUT_MS = 12000;
+const EMPTY_POLLS_BEFORE_CLEAR = 3;
 
 const ListenBrainzContext = createContext({ activity: null, loading: true, isOnline: false });
 
@@ -26,6 +27,8 @@ export const ListenBrainzProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
     // Sticky cover ref: locks the artwork for the current song so it never flips mid-song
     const currentTrackRef = useRef({ id: null, artwork: null });
+    // Counts empty responses in a row, so a short gap doesn't flash "offline"
+    const emptyPollsRef = useRef(0);
 
     useEffect(() => {
         let active = true;
@@ -40,11 +43,21 @@ export const ListenBrainzProvider = ({ children }) => {
             const timeoutId = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
             try {
-                const res = await fetch(API_ENDPOINT, { signal: controller.signal });
+                const res = await fetch(API_ENDPOINT, {
+                    signal: controller.signal,
+                    cache: 'no-store',
+                });
                 if (!res.ok) throw new Error(`ListenBrainz API returned ${res.status}`);
 
                 const data = await res.json();
                 const newAct = data?.active_activity || null;
+
+                if (!newAct && currentTrackRef.current.id) {
+                    emptyPollsRef.current += 1;
+                    // Keep showing the last track until enough empty polls
+                    if (emptyPollsRef.current < EMPTY_POLLS_BEFORE_CLEAR) return;
+                }
+                emptyPollsRef.current = 0;
 
                 if (newAct) {
                     const songId = `${newAct.details || ''}\u0000${newAct.state || ''}`;
@@ -69,8 +82,6 @@ export const ListenBrainzProvider = ({ children }) => {
             } catch (error) {
                 if (active && error.name !== 'AbortError') {
                     console.error('ListenBrainz fetch error', error);
-                    currentTrackRef.current = { id: null, artwork: null };
-                    setActivity((prev) => (prev === null ? prev : null));
                 }
             } finally {
                 window.clearTimeout(timeoutId);

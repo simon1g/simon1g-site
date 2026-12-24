@@ -4,7 +4,7 @@
 
 No authentication or request parameters are required. The endpoint returns JSON and permits cross-origin browser requests from `https://simon1g.xyz`.
 
-When a track is playing, `active_activity` contains the service name, track title (`details`), artist (`state`), a `true` now-playing flag, optional artwork URL, and a ListenBrainz profile or MusicBrainz recording URL. When no track is playing, or activity data is unavailable, `active_activity` is `null`.
+When a track is playing, `active_activity` contains the service name, track title (`details`), artist (`state`), a `true` now-playing flag, optional artwork URL, and a ListenBrainz profile or MusicBrainz recording URL. When no track is playing, `active_activity` is `null`. If ListenBrainz is temporarily unavailable, the endpoint returns `502` instead of reporting the user as offline.
 
 Example with active activity:
 

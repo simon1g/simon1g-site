@@ -170,47 +170,69 @@ export async function onRequest({ request, waitUntil }) {
                 `https://api.listenbrainz.org/1/user/${encodeURIComponent(LB_USER)}/playing-now`
             );
 
-            if (lbRes.ok) {
-                shouldCache = true;
-                const lbData = await lbRes.json();
-                const listen = lbData.payload?.listens?.[0];
-                const meta = listen?.track_metadata;
-
-                if (listen && meta?.track_name) {
-                    const artistName = meta.artist_name || "Unknown Artist";
-                    const trackName = meta.track_name;
-                    const info = meta.additional_info;
-
-                    // Prefer a directly hosted thumbnail; cache artwork lookup per track.
-                    const artwork = await resolveArtworkCached(
-                        cache,
-                        origin,
-                        artistName,
-                        trackName,
-                        info,
-                        waitUntil
-                    );
-
-                    const detailsUrl = info?.recording_mbid
-                        ? `https://musicbrainz.org/recording/${info.recording_mbid}`
-                        : `https://listenbrainz.org/user/${encodeURIComponent(LB_USER)}/`;
-
-                    payload = {
-                        active_activity: {
-                            name: "ListenBrainz",
-                            details: trackName,
-                            state: artistName,
-                            is_now_playing: true,
-                            assets: {
-                                large_image: artwork || null
-                            },
-                            details_url: detailsUrl
+            if (!lbRes.ok) {
+                console.error("ListenBrainz returned", lbRes.status);
+                return withCorsHeaders(
+                    new Response(JSON.stringify({ error: "ListenBrainz unavailable" }), {
+                        status: 502,
+                        headers: {
+                            "content-type": "application/json",
+                            "Cache-Control": "no-store"
                         }
-                    };
-                }
+                    }),
+                    allowedOrigin
+                );
+            }
+
+            shouldCache = true;
+            const lbData = await lbRes.json();
+            const listen = lbData.payload?.listens?.[0];
+            const meta = listen?.track_metadata;
+
+            if (listen?.playing_now === true && meta?.track_name) {
+                const artistName = meta.artist_name || "Unknown Artist";
+                const trackName = meta.track_name;
+                const info = meta.additional_info;
+
+                // Prefer a directly hosted thumbnail; cache artwork lookup per track.
+                const artwork = await resolveArtworkCached(
+                    cache,
+                    origin,
+                    artistName,
+                    trackName,
+                    info,
+                    waitUntil
+                );
+
+                const detailsUrl = info?.recording_mbid
+                    ? `https://musicbrainz.org/recording/${info.recording_mbid}`
+                    : `https://listenbrainz.org/user/${encodeURIComponent(LB_USER)}/`;
+
+                payload = {
+                    active_activity: {
+                        name: "ListenBrainz",
+                        details: trackName,
+                        state: artistName,
+                        is_now_playing: true,
+                        assets: {
+                            large_image: artwork || null
+                        },
+                        details_url: detailsUrl
+                    }
+                };
             }
         } catch (error) {
             console.error("ListenBrainz fetch error", error);
+            return withCorsHeaders(
+                new Response(JSON.stringify({ error: "ListenBrainz unavailable" }), {
+                    status: 502,
+                    headers: {
+                        "content-type": "application/json",
+                        "Cache-Control": "no-store"
+                    }
+                }),
+                allowedOrigin
+            );
         }
 
         const response = jsonResponse(payload, shouldCache);
