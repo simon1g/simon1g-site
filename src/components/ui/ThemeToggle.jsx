@@ -1,6 +1,6 @@
 import React, { useEffect, useSyncExternalStore } from 'react';
 import { Sun, Moon } from 'lucide-react';
-import { useSound } from '../context/SoundContext';
+import { useSound } from '../../context/SoundContext';
 
 const THEME_EVENT = 'simon1g-theme-change';
 let fallbackTheme = 'dark';

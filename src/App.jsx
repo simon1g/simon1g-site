@@ -2,22 +2,22 @@ import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ListenBrainzProvider } from './context/ListenBrainzContext';
-import Navbar from './components/Navbar';
-import ListenBrainzBar from './components/ListenBrainzBar';
-import Background from './components/Background';
-import FooterMessage from './components/FooterMessage';
-import Holidays from './components/Holidays';
+import Navbar from './components/layout/Navbar';
+import ListenBrainzBar from './components/layout/ListenBrainzBar';
+import Background from './components/layout/Background';
+import FooterMessage from './components/layout/FooterMessage';
+import Holidays from './components/layout/Holidays';
 
 // Route-level code splitting
-const Home = lazy(() => import('./components/Home'));
-const PixelArt = lazy(() => import('./components/PixelArt'));
-const Photography = lazy(() => import('./components/Photography'));
-const Astrophotography = lazy(() => import('./components/Astrophotography'));
-const About = lazy(() => import('./components/About'));
-const Games = lazy(() => import('./components/Games'));
-const Guestbook = lazy(() => import('./components/Guestbook'));
-const Privacy = lazy(() => import('./components/Privacy'));
-const SendMessage = lazy(() => import('./components/SendMessage'));
+const Home = lazy(() => import('./pages/Home'));
+const PixelArt = lazy(() => import('./pages/PixelArt'));
+const Photography = lazy(() => import('./pages/Photography'));
+const Astrophotography = lazy(() => import('./pages/Astrophotography'));
+const About = lazy(() => import('./pages/About'));
+const Games = lazy(() => import('./pages/Games'));
+const Guestbook = lazy(() => import('./pages/Guestbook'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const SendMessage = lazy(() => import('./pages/SendMessage'));
 
 function PageLoader() {
   return (

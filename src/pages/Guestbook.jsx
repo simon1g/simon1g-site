@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useTurnstile } from '../hooks/useTurnstile';
 
-const errorKeys = {
+const ERROR_KEYS = {
     unavailable: 'unavailable',
     rate_limited: 'rateLimited',
     invalid_entry: 'invalidEntry',
@@ -27,63 +28,14 @@ export default function Guestbook() {
     const [statusKey, setStatusKey] = useState('');
     const [loadFailed, setLoadFailed] = useState(false);
     const [turnstileSiteKey, setTurnstileSiteKey] = useState('');
-    const [turnstileToken, setTurnstileToken] = useState('');
-    const [turnstileReady, setTurnstileReady] = useState(false);
-    const [turnstileLoadFailed, setTurnstileLoadFailed] = useState(false);
-    const turnstileContainer = useRef(null);
-    const turnstileWidgetId = useRef(null);
 
-    useEffect(() => {
-        if (!turnstileSiteKey) return undefined;
-
-        let cancelled = false;
-        let scriptElement;
-        const renderWidget = () => {
-            if (cancelled || !window.turnstile || !turnstileContainer.current || turnstileWidgetId.current !== null) return;
-
-            turnstileWidgetId.current = window.turnstile.render(turnstileContainer.current, {
-                sitekey: turnstileSiteKey,
-                action: 'guestbook',
-                callback: (token) => {
-                    setTurnstileLoadFailed(false);
-                    setTurnstileToken(token);
-                },
-                'expired-callback': () => setTurnstileToken(''),
-                'error-callback': () => {
-                    setTurnstileToken('');
-                    setTurnstileLoadFailed(true);
-                },
-            });
-            setTurnstileReady(true);
-        };
-        const handleScriptLoad = () => renderWidget();
-        const handleScriptError = () => setTurnstileLoadFailed(true);
-        const existingScript = document.querySelector('script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]');
-
-        if (window.turnstile) {
-            renderWidget();
-        } else {
-            scriptElement = existingScript || document.createElement('script');
-            if (!existingScript) {
-                scriptElement.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-                scriptElement.async = true;
-                scriptElement.defer = true;
-                document.head.appendChild(scriptElement);
-            }
-            scriptElement.addEventListener('load', handleScriptLoad);
-            scriptElement.addEventListener('error', handleScriptError);
-        }
-
-        return () => {
-            cancelled = true;
-            scriptElement?.removeEventListener('load', handleScriptLoad);
-            scriptElement?.removeEventListener('error', handleScriptError);
-            if (turnstileWidgetId.current !== null && window.turnstile) {
-                window.turnstile.remove(turnstileWidgetId.current);
-                turnstileWidgetId.current = null;
-            }
-        };
-    }, [turnstileSiteKey]);
+    const {
+        containerRef: turnstileContainerRef,
+        token: turnstileToken,
+        ready: turnstileReady,
+        loadFailed: turnstileLoadFailed,
+        reset: resetTurnstile,
+    } = useTurnstile(turnstileSiteKey, 'guestbook');
 
     useEffect(() => {
         const controller = new AbortController();
@@ -98,7 +50,7 @@ export default function Guestbook() {
             .catch((error) => {
                 if (error.name !== 'AbortError') {
                     setLoadFailed(true);
-                    setStatusKey(`guestbook.errors.${errorKeys[error.message] || 'loadFailed'}`);
+                    setStatusKey(`guestbook.errors.${ERROR_KEYS[error.message] || 'loadFailed'}`);
                 }
             })
             .finally(() => {
@@ -129,12 +81,9 @@ export default function Guestbook() {
             setMessage('');
             setStatusKey('guestbook.success');
         } catch (error) {
-            setStatusKey(`guestbook.errors.${errorKeys[error.message] || 'submitFailed'}`);
+            setStatusKey(`guestbook.errors.${ERROR_KEYS[error.message] || 'submitFailed'}`);
         } finally {
-            setTurnstileToken('');
-            if (turnstileWidgetId.current !== null && window.turnstile) {
-                window.turnstile.reset(turnstileWidgetId.current);
-            }
+            resetTurnstile();
             setSubmitting(false);
         }
     }
@@ -184,11 +133,17 @@ export default function Guestbook() {
                         {turnstileSiteKey && !turnstileReady && !turnstileLoadFailed && (
                             <p className="guestbook-turnstile-message">{t('guestbook.turnstileLoading')}</p>
                         )}
-                        {turnstileLoadFailed && <p className="guestbook-turnstile-message" role="alert">{t('guestbook.errors.unavailable')}</p>}
-                        <div ref={turnstileContainer} />
+                        {turnstileLoadFailed && (
+                            <p className="guestbook-turnstile-message" role="alert">
+                                {t('guestbook.errors.unavailable')}
+                            </p>
+                        )}
+                        <div ref={turnstileContainerRef} />
                     </div>
                 </div>
-                <p className="guestbook-status" role="status" aria-live="polite">{statusKey ? t(statusKey) : ''}</p>
+                <p className="guestbook-status" role="status" aria-live="polite">
+                    {statusKey ? t(statusKey) : ''}
+                </p>
             </form>
 
             <section className="guestbook-entries" aria-labelledby="guestbook-entries-title">

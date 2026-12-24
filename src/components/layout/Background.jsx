@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { createSinePrng } from '../../utils/prng';
 
 const PARABOLA_YMIN = 0.15;
 const PARABOLA_YSPREAD = 0.55;
@@ -6,15 +7,6 @@ const PARABOLA_XRANGE = [0.06, 0.94];
 
 // Deterministic seed for SSR/initial hydration; randomized after mount on the client.
 const DEFAULT_SEED = 1337;
-
-// Simple pure deterministic pseudo-random generator
-const createPrng = (seed) => {
-    let s = seed;
-    return () => {
-        const x = Math.sin(s++) * 10000;
-        return x - Math.floor(x);
-    };
-};
 
 /** Random point on a parabola (percent 0–1): vertex at center top, arc across width. */
 const randomPointOnParabola = (prng, yOffset = 0) => {
@@ -115,7 +107,7 @@ const Background = () => {
     }, []);
 
     const stars = useMemo(() => {
-        const prng = createPrng(seed + 1);
+        const prng = createSinePrng(seed + 1);
         return Array.from({ length: 150 }).map((_, i) => ({
             id: i,
             top: `${prng() * 100}%`,
@@ -128,7 +120,7 @@ const Background = () => {
     }, [seed]);
 
     const shootingStars = useMemo(() => {
-        const prng = createPrng(seed + 2);
+        const prng = createSinePrng(seed + 2);
         return Array.from({ length: 3 }).map((_, i) => ({
             id: i,
             top: `${prng() * 50}%`,
@@ -139,13 +131,13 @@ const Background = () => {
     }, [seed]);
 
     const sunPosition = useMemo(() => {
-        const prng = createPrng(seed + 3);
+        const prng = createSinePrng(seed + 3);
         const pos = randomPointOnParabola(prng);
         return { ...pos, parallax: 15 };
     }, [seed]);
 
     const clouds = useMemo(() => {
-        const prng = createPrng(seed + 4);
+        const prng = createSinePrng(seed + 4);
         const baseClouds = randomCloudsOnParabola(prng, 10);
         return baseClouds.map(c => ({
             ...c,

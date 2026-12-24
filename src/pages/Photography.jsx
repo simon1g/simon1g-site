@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Gallery from './Gallery';
+import Gallery from '../components/ui/Gallery';
 import images from '../data/galleries/pics';
 
 const SIZES = '(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw';

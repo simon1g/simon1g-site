@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Gallery from './Gallery';
+import Gallery from '../components/ui/Gallery';
 import images from '../data/galleries/pixelart';
 
 export default function PixelArt() {

@@ -43,13 +43,13 @@ const pages = {
 };
 
 const sitemapSources = {
-  '/': ['src/components/Home.jsx', 'src/locales/en/home.json', 'src/locales/pl/home.json'],
-  '/pixelart': ['src/components/PixelArt.jsx', 'src/components/Gallery.jsx', 'src/assets/pixelart', 'src/hooks/useGallery.js'],
-  '/photography': ['src/components/Photography.jsx', 'src/components/Gallery.jsx', 'src/assets/pics', 'src/hooks/useGallery.js'],
-  '/astropics': ['src/components/Astrophotography.jsx', 'src/components/Gallery.jsx', 'src/assets/astropics', 'src/hooks/useGallery.js'],
-  '/about': ['src/components/About.jsx', 'src/locales/en/about.json', 'src/locales/pl/about.json'],
-  '/about/games': ['src/components/Games.jsx', 'src/games.json', 'src/locales/en/games.json', 'src/locales/pl/games.json'],
-  '/privacy': ['src/components/Privacy.jsx', 'src/locales/en/privacy.json', 'src/locales/pl/privacy.json'],
+  '/': ['src/pages/Home.jsx', 'src/locales/en/home.json', 'src/locales/pl/home.json'],
+  '/pixelart': ['src/pages/PixelArt.jsx', 'src/components/ui/Gallery.jsx', 'src/assets/pixelart', 'src/data/galleries/pixelart.js'],
+  '/photography': ['src/pages/Photography.jsx', 'src/components/ui/Gallery.jsx', 'src/assets/pics', 'src/data/galleries/pics.js'],
+  '/astropics': ['src/pages/Astrophotography.jsx', 'src/components/ui/Gallery.jsx', 'src/assets/astropics', 'src/data/galleries/astropics.js'],
+  '/about': ['src/pages/About.jsx', 'src/locales/en/about.json', 'src/locales/pl/about.json'],
+  '/about/games': ['src/pages/Games.jsx', 'src/data/games.json', 'src/locales/en/games.json', 'src/locales/pl/games.json'],
+  '/privacy': ['src/pages/Privacy.jsx', 'src/locales/en/privacy.json', 'src/locales/pl/privacy.json'],
 };
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -239,7 +239,7 @@ if (failed) {
   process.exitCode = 1;
 }
 
-const gamesData = fs.readFileSync(path.resolve('src/games.json'));
+const gamesData = fs.readFileSync(path.resolve('src/data/games.json'));
 const gamesOutput = path.join(dist, 'data', 'games.json');
 fs.mkdirSync(path.dirname(gamesOutput), { recursive: true });
 fs.writeFileSync(gamesOutput, gamesData);

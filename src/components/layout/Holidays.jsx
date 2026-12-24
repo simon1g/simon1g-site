@@ -1,21 +1,14 @@
 import React, { useMemo } from 'react';
-import { useHoliday } from '../hooks/useHoliday';
+import { useHoliday } from '../../hooks/useHoliday';
+import { createLinearPrng } from '../../utils/prng';
 
 const SNOWFLAKE_COUNT = 60;
 const holidaySeed = Math.random() * 10000;
 
-const createPrng = (seed) => {
-    let value = seed;
-    return () => {
-        value = (value * 9301 + 49297) % 233280;
-        return value / 233280;
-    };
-};
-
 const Snowfall = () => {
     const flakes = useMemo(() => {
-        const random = createPrng(1206);
-        const crystalRandom = createPrng(1207);
+        const random = createLinearPrng(1206);
+        const crystalRandom = createLinearPrng(1207);
         return Array.from({ length: SNOWFLAKE_COUNT }, (_, id) => {
             const duration = 10 + random() * 12;
             return {
@@ -53,7 +46,7 @@ const Snowfall = () => {
 
 const NewYear = () => {
     const { fireworks, confetti } = useMemo(() => {
-        const random = createPrng(holidaySeed);
+        const random = createLinearPrng(holidaySeed);
         const fireworkCount = 8 + Math.floor(random() * 5);
         const colors = ['#ffd166', '#ef476f', '#06d6a0', '#118ab2', '#a78bfa'];
 
@@ -141,7 +134,7 @@ const NewYear = () => {
 
 const Easter = () => {
     const emotes = useMemo(() => {
-        const random = createPrng(holidaySeed + 1);
+        const random = createLinearPrng(holidaySeed + 1);
         const count = 8 + Math.floor(random() * 5);
 
         return Array.from({ length: count }, (_, id) => ({
@@ -211,7 +204,7 @@ const PumpkinPatch = ({ side }) => (
 
 const Halloween = () => {
     const bats = useMemo(() => {
-        const random = createPrng(holidaySeed + 2);
+        const random = createLinearPrng(holidaySeed + 2);
         const count = 4 + Math.floor(random() * 5);
 
         return Array.from({ length: count }, (_, id) => ({
@@ -287,22 +280,23 @@ const Christmas = () => {
     );
 };
 
+const HOLIDAY_OVERLAYS = {
+    snow: Snowfall,
+    christmas: () => (
+        <>
+            <Snowfall />
+            <Christmas />
+        </>
+    ),
+    'new-year': NewYear,
+    easter: Easter,
+    halloween: Halloween,
+};
+
 const Holidays = () => {
     const holiday = useHoliday();
-
-    if (holiday === 'snow') return <Snowfall />;
-    if (holiday === 'christmas') {
-        return (
-            <>
-                <Snowfall />
-                <Christmas />
-            </>
-        );
-    }
-    if (holiday === 'new-year') return <NewYear />;
-    if (holiday === 'easter') return <Easter />;
-    if (holiday === 'halloween') return <Halloween />;
-    return null;
+    const Overlay = HOLIDAY_OVERLAYS[holiday];
+    return Overlay ? <Overlay /> : null;
 };
 
 export default Holidays;

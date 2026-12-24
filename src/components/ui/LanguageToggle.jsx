@@ -1,6 +1,6 @@
 import React, { useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSound } from '../context/SoundContext';
+import { useSound } from '../../context/SoundContext';
 
 {/*thank you https://geyer.dev/blog/windows-flag-emojis/ for the implementation idea*/}
 

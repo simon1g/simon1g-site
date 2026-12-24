@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink } from 'react-router-dom';
 import { Menu, X, Volume2, VolumeX } from 'lucide-react';
-import ThemeToggle from './ThemeToggle';
-import LanguageToggle from './LanguageToggle';
-import { useSound } from '../context/SoundContext';
+import ThemeToggle from '../ui/ThemeToggle';
+import LanguageToggle from '../ui/LanguageToggle';
+import { useSound } from '../../context/SoundContext';
 import { useTranslation } from 'react-i18next';
 
 const MOBILE_BREAKPOINT = 768;

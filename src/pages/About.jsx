@@ -1,14 +1,51 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Telescope, Code, Palette, Gamepad2, Mountain, Bike, Star, Tv, Music, PawPrint, Utensils } from 'lucide-react';
+import {
+    Telescope,
+    Code,
+    Palette,
+    Gamepad2,
+    Mountain,
+    Bike,
+    Star,
+    Tv,
+    Music,
+    PawPrint,
+    Utensils,
+} from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useSound } from '../context/SoundContext';
 import discordLogo from '../assets/logos/discord-svgrepo-com.svg';
 import listenBrainzLogo from '../assets/logos/listenbrainz-mark.svg';
 import redditLogo from '../assets/logos/reddit-svgrepo-com.svg';
 import soundcloudLogo from '../assets/logos/soundcloud-svgrepo-com.svg';
 import steamLogo from '../assets/logos/steam-svgrepo-com.svg';
 import youtubeLogo from '../assets/logos/youtube-svgrepo-com.svg';
-import { useSound } from '../context/SoundContext';
-import { useTranslation } from 'react-i18next';
+
+const SOCIAL_LINKS = [
+    { name: 'Discord', className: 'discord', href: 'https://discord.com/users/385106645052686339', logo: discordLogo },
+    { name: 'YouTube', className: 'youtube', href: 'https://www.youtube.com/@imon1G', logo: youtubeLogo },
+    { name: 'SoundCloud', className: 'soundcloud', href: 'https://soundcloud.com/simon1g-xyz', logo: soundcloudLogo },
+    { name: 'Reddit', className: 'reddit', href: 'https://www.reddit.com/user/_ssSimon_/', logo: redditLogo },
+    { name: 'Steam', className: 'steam', href: 'https://steamcommunity.com/id/simon1g/', logo: steamLogo },
+    { name: 'ListenBrainz', className: 'listenbrainz', href: 'https://listenbrainz.org/user/simon1g/', logo: listenBrainzLogo },
+];
+
+const INTEREST_DEFS = [
+    { key: 'astronomy', icon: Star },
+    { key: 'astrophotography', icon: Telescope },
+    { key: 'programming', icon: Code },
+    { key: 'pixelArt', icon: Palette },
+    { key: 'gaming', icon: Gamepad2, hasGamesLink: true },
+    { key: 'hiking', icon: Mountain },
+    { key: 'cycling', icon: Bike },
+    { key: 'anime', icon: Tv },
+    { key: 'music', icon: Music },
+    { key: 'animals', icon: PawPrint },
+    { key: 'cooking', icon: Utensils },
+];
+
+const POLSKA_GUROM_URL = 'https://tenor.com/view/polska-gurom-polska-gurom-pudzian-pudzianowski-gif-21488300';
 
 const SocialLogo = ({ src }) => (
     <span
@@ -23,19 +60,14 @@ export default function About() {
     const { t } = useTranslation();
     const [activeInterest, setActiveInterest] = React.useState(null);
 
-    const interests = [
-        { name: t('about.interests.astronomy.name'), icon: <Star size={32} />, description: t('about.interests.astronomy.description') },
-        { name: t('about.interests.astrophotography.name'), icon: <Telescope size={32} />, description: t('about.interests.astrophotography.description') },
-        { name: t('about.interests.programming.name'), icon: <Code size={32} />, description: t('about.interests.programming.description') },
-        { name: t('about.interests.pixelArt.name'), icon: <Palette size={32} />, description: t('about.interests.pixelArt.description') },
-        { id: 'gaming', name: t('about.interests.gaming.name'), icon: <Gamepad2 size={32} />, description: t('about.interests.gaming.description') },
-        { name: t('about.interests.hiking.name'), icon: <Mountain size={32} />, description: t('about.interests.hiking.description') },
-        { name: t('about.interests.cycling.name'), icon: <Bike size={32} />, description: t('about.interests.cycling.description') },
-        { name: t('about.interests.anime.name'), icon: <Tv size={32} />, description: t('about.interests.anime.description') },
-        { name: t('about.interests.music.name'), icon: <Music size={32} />, description: t('about.interests.music.description') },
-        { name: t('about.interests.animals.name'), icon: <PawPrint size={32} />, description: t('about.interests.animals.description') },
-        { name: t('about.interests.cooking.name'), icon: <Utensils size={32} />, description: t('about.interests.cooking.description') },
-    ];
+    const interests = INTEREST_DEFS.map(({ key, icon, hasGamesLink }) => ({
+        id: key,
+        hasGamesLink,
+        name: t(`about.interests.${key}.name`),
+        description: t(`about.interests.${key}.description`),
+        icon: React.createElement(icon, { size: 32 }),
+    }));
+
     const renderGamesLink = () => (
         <Link to="/about/games" className="home-btn" onMouseEnter={playHover} onClick={playClick}>
             <Gamepad2 size={20} />
@@ -56,7 +88,14 @@ export default function About() {
                         <React.Fragment key={i}>
                             {part}
                             {i < arr.length - 1 && (
-                                <a href="https://tenor.com/view/polska-gurom-polska-gurom-pudzian-pudzianowski-gif-21488300" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-color)' }}>POLSKA GUROM</a>
+                                <a
+                                    href={POLSKA_GUROM_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    style={{ color: 'var(--accent-color)' }}
+                                >
+                                    POLSKA GUROM
+                                </a>
                             )}
                         </React.Fragment>
                     ))}
@@ -68,30 +107,20 @@ export default function About() {
             </p>
 
             <div className="about-socials">
-                <a href="https://discord.com/users/385106645052686339" target="_blank" rel="noopener noreferrer" className="about-social-link discord" onMouseEnter={playHover} onClick={playClick}>
-                    <SocialLogo src={discordLogo} />
-                    <span>Discord</span>
-                </a>
-                <a href="https://www.youtube.com/@imon1G" target="_blank" rel="noopener noreferrer" className="about-social-link youtube" onMouseEnter={playHover} onClick={playClick}>
-                    <SocialLogo src={youtubeLogo} />
-                    <span>YouTube</span>
-                </a>
-                <a href="https://soundcloud.com/simon1g-xyz" target="_blank" rel="noopener noreferrer" className="about-social-link soundcloud" onMouseEnter={playHover} onClick={playClick}>
-                    <SocialLogo src={soundcloudLogo} />
-                    <span>SoundCloud</span>
-                </a>
-                <a href="https://www.reddit.com/user/_ssSimon_/" target="_blank" rel="noopener noreferrer" className="about-social-link reddit" onMouseEnter={playHover} onClick={playClick}>
-                    <SocialLogo src={redditLogo} />
-                    <span>Reddit</span>
-                </a>
-                <a href="https://steamcommunity.com/id/simon1g/" target="_blank" rel="noopener noreferrer" className="about-social-link steam" onMouseEnter={playHover} onClick={playClick}>
-                    <SocialLogo src={steamLogo} />
-                    <span>Steam</span>
-                </a>
-                <a href="https://listenbrainz.org/user/simon1g/" target="_blank" rel="noopener noreferrer" className="about-social-link listenbrainz" onMouseEnter={playHover} onClick={playClick}>
-                    <SocialLogo src={listenBrainzLogo} />
-                    <span>ListenBrainz</span>
-                </a>
+                {SOCIAL_LINKS.map((social) => (
+                    <a
+                        key={social.name}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`about-social-link ${social.className}`}
+                        onMouseEnter={playHover}
+                        onClick={playClick}
+                    >
+                        <SocialLogo src={social.logo} />
+                        <span>{social.name}</span>
+                    </a>
+                ))}
             </div>
 
             <div className="mobile-hint">
@@ -106,7 +135,7 @@ export default function About() {
                             <h3>{activeInterest.name}</h3>
                         </div>
                         <p>{activeInterest.description}</p>
-                        {activeInterest.id === 'gaming' && (
+                        {activeInterest.hasGamesLink && (
                             <div className="about-games-link about-games-link--desktop">
                                 {renderGamesLink()}
                             </div>
@@ -121,9 +150,9 @@ export default function About() {
 
             <div className="interests-container">
                 {interests.map((item) => {
-                    const isActive = activeInterest?.name === item.name;
+                    const isActive = activeInterest?.id === item.id;
                     return (
-                        <div className="interest-item-wrapper" key={item.name}>
+                        <div className="interest-item-wrapper" key={item.id}>
                             <button
                                 type="button"
                                 className={`interest-item ${isActive ? 'active' : ''}`}
@@ -144,7 +173,7 @@ export default function About() {
                                     <p>{item.description}</p>
                                 </div>
                             </button>
-                            {item.id === 'gaming' && isActive && (
+                            {item.hasGamesLink && isActive && (
                                 <div className="about-games-link about-games-link--mobile">
                                     {renderGamesLink()}
                                 </div>
@@ -153,7 +182,6 @@ export default function About() {
                     );
                 })}
             </div>
-
         </div>
     );
 }
