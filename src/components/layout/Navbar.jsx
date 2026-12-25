@@ -7,7 +7,7 @@ import LanguageToggle from '../ui/LanguageToggle';
 import { useSound } from '../../context/SoundContext';
 import { useTranslation } from 'react-i18next';
 
-const MOBILE_BREAKPOINT = 768;
+const MOBILE_BREAKPOINT = 900;
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
