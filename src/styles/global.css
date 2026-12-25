@@ -346,7 +346,16 @@ button {
     justify-content: center;
 }
 
-.home-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+    .home-btn:hover {
+        transform: translateY(-5px);
+        background: var(--accent-color);
+        color: white;
+        border-color: var(--accent-color);
+    }
+}
+
+.home-btn:active {
     transform: translateY(-5px);
     background: var(--accent-color);
     color: white;
@@ -427,7 +436,14 @@ button {
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.site-buttons a:hover {
+@media (hover: hover) and (pointer: fine) {
+    .site-buttons a:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-color);
+    }
+}
+
+.site-buttons a:active {
     transform: translateY(-5px);
     border-color: var(--accent-color);
 }

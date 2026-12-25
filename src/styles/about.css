@@ -465,7 +465,14 @@
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.about-site-button:hover {
+@media (hover: hover) and (pointer: fine) {
+    .about-site-button:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-color);
+    }
+}
+
+.about-site-button:active {
     transform: translateY(-5px);
     border-color: var(--accent-color);
 }
