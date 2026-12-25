@@ -1,8 +1,6 @@
 .holiday-overlay {
     position: fixed;
     inset: 0;
-    height: 100vh;
-    height: 100dvh;
     z-index: 950;
     overflow: hidden;
     pointer-events: none;
