@@ -56,10 +56,12 @@
     overflow: hidden;
 }
 
-.interest-item:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent-color);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+@media (hover: hover) and (pointer: fine) {
+    .interest-item:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-color);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
 }
 
 .interest-item.active {
@@ -272,7 +274,14 @@
     color: var(--text-color);
 }
 
-.about-social-link:hover {
+@media (hover: hover) and (pointer: fine) {
+    .about-social-link:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+}
+
+.about-social-link:active {
     transform: translateY(-3px);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
@@ -297,12 +306,49 @@
     transition: transform 0.3s ease;
 }
 
-.about-social-link:hover svg,
-.about-social-link:hover .about-social-logo {
+@media (hover: hover) and (pointer: fine) {
+    .about-social-link:hover svg,
+    .about-social-link:hover .about-social-logo {
+        transform: scale(1.1);
+    }
+
+    .about-social-link.youtube:hover {
+        color: #FF0000;
+        border-color: #FF0000;
+    }
+
+    .about-social-link.discord:hover {
+        color: #5865F2;
+        border-color: #5865F2;
+    }
+
+    .about-social-link.ngl:hover {
+        color: #FF3B5C;
+        border-color: #FF3B5C;
+    }
+
+    .about-social-link.soundcloud:hover {
+        color: #FF5500;
+        border-color: #FF5500;
+    }
+
+    .about-social-link.reddit:hover {
+        color: #FF4500;
+        border-color: #FF4500;
+    }
+
+    .about-social-link.steam:hover {
+        color: #00ADEE;
+        border-color: #00ADEE;
+    }
+}
+
+.about-social-link:active svg,
+.about-social-link:active .about-social-logo {
     transform: scale(1.1);
 }
 
-.about-social-link.youtube:hover {
+.about-social-link.youtube:active {
     color: #FF0000;
     border-color: #FF0000;
 }
@@ -311,27 +357,27 @@
     color: var(--text-color);
 }
 
-.about-social-link.discord:hover {
+.about-social-link.discord:active {
     color: #5865F2;
     border-color: #5865F2;
 }
 
-.about-social-link.ngl:hover {
+.about-social-link.ngl:active {
     color: #FF3B5C;
     border-color: #FF3B5C;
 }
 
-.about-social-link.soundcloud:hover {
+.about-social-link.soundcloud:active {
     color: #FF5500;
     border-color: #FF5500;
 }
 
-.about-social-link.reddit:hover {
+.about-social-link.reddit:active {
     color: #FF4500;
     border-color: #FF4500;
 }
 
-.about-social-link.steam:hover {
+.about-social-link.steam:active {
     color: #00ADEE;
     border-color: #00ADEE;
 }
@@ -383,18 +429,34 @@
     color: transparent;
 }
 
-/* hover */
-.about-social-link.listenbrainz:hover::after,
-.about-social-link.listenbrainz:hover .about-social-logo::after,
-.about-social-link.listenbrainz:hover span:not(.about-social-logo)::after {
+/* hover / active */
+@media (hover: hover) and (pointer: fine) {
+    .about-social-link.listenbrainz:hover::after,
+    .about-social-link.listenbrainz:hover .about-social-logo::after,
+    .about-social-link.listenbrainz:hover span:not(.about-social-logo)::after {
+        opacity: 1;
+    }
+
+    .about-social-link.listenbrainz:hover .about-social-logo {
+        background-color: transparent;
+    }
+
+    .about-social-link.listenbrainz:hover span:not(.about-social-logo) {
+        color: transparent;
+    }
+}
+
+.about-social-link.listenbrainz:active::after,
+.about-social-link.listenbrainz:active .about-social-logo::after,
+.about-social-link.listenbrainz:active span:not(.about-social-logo)::after {
     opacity: 1;
 }
 
-.about-social-link.listenbrainz:hover .about-social-logo {
+.about-social-link.listenbrainz:active .about-social-logo {
     background-color: transparent;
 }
 
-.about-social-link.listenbrainz:hover span:not(.about-social-logo) {
+.about-social-link.listenbrainz:active span:not(.about-social-logo) {
     color: transparent;
 }
 
