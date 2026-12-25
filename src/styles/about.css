@@ -442,6 +442,22 @@
     color: var(--text-secondary);
 }
 
+.about-button-control {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.about-button-arrow {
+    display: flex;
+    flex-direction: column;
+    height: 33px;
+    color: var(--text-secondary);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 16.5px;
+}
+
 .about-site-button {
     display: inline-flex;
     padding: 0;

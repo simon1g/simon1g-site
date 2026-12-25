@@ -21,9 +21,9 @@ import redditLogo from '../assets/logos/reddit-svgrepo-com.svg';
 import soundcloudLogo from '../assets/logos/soundcloud-svgrepo-com.svg';
 import steamLogo from '../assets/logos/steam-svgrepo-com.svg';
 import youtubeLogo from '../assets/logos/youtube-svgrepo-com.svg';
-import simon1gButton from '../assets/buttons/simon1g.gif';
+import simon1gButton from '../assets/buttons/button1g.png';
 
-const BUTTON_EMBED_CODE = '<a href="https://simon1g.xyz" target="_blank"><img src="https://simon1g.xyz/buttons/simon1g.gif" alt="simon1g"></a>';
+const BUTTON_EMBED_CODE = '<a href="https://simon1g.xyz" target="_blank"><img src="https://simon1g.xyz/buttons/button1g.png" alt="simon1g"></a>';
 
 const SOCIAL_LINKS = [
     { name: 'Discord', className: 'discord', href: 'https://discord.com/users/385106645052686339', logo: discordLogo },
@@ -126,16 +126,26 @@ export default function About() {
                 <p className="about-button-label">
                     {copiedButton ? t('about.siteButtonCopied') : t('about.siteButtonLabel')}
                 </p>
-                <button
-                    type="button"
-                    className="about-site-button"
-                    onClick={handleCopyButton}
-                    onMouseEnter={playHover}
-                    title={BUTTON_EMBED_CODE}
-                    aria-label={t('about.siteButtonLabel')}
-                >
-                    <img src={simon1gButton} alt="simon1g" width={88} height={31} />
-                </button>
+                <div className="about-button-control">
+                    <span className="about-button-arrow" aria-hidden="true">
+                        <span>→</span>
+                        <span>→</span>
+                    </span>
+                    <button
+                        type="button"
+                        className="about-site-button"
+                        onClick={handleCopyButton}
+                        onMouseEnter={playHover}
+                        title={BUTTON_EMBED_CODE}
+                        aria-label={t('about.siteButtonLabel')}
+                    >
+                        <img src={simon1gButton} alt="simon1g" width={88} height={31} />
+                    </button>
+                    <span className="about-button-arrow" aria-hidden="true">
+                        <span>←</span>
+                        <span>←</span>
+                    </span>
+                </div>
             </div>
 
             <div className="mobile-hint">
