@@ -1,5 +1,5 @@
-import React, { Suspense, lazy } from 'react';
-import { Routes, Route, Link, Navigate } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ListenBrainzProvider } from './context/ListenBrainzContext';
 import Navbar from './components/layout/Navbar';
@@ -40,6 +40,23 @@ function NotFound() {
 
 function App() {
   const { t, i18n } = useTranslation();
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const route = pathname.replace(/\/+$/, '') || '/';
+    const title = {
+      '/': 'simon1g',
+      '/pixelart': `${t('nav.pixelArt')} | simon1g`,
+      '/photography': `${t('nav.photography')} | simon1g`,
+      '/astropics': `${t('nav.astrophotography')} | simon1g`,
+      '/about': `${t('nav.about')} | simon1g`,
+      '/about/games': `${t('games.title')} | simon1g`,
+      '/guestbook': `${t('guestbook.title')}! | simon1g`,
+      '/privacy': `${t('privacy.title')} | simon1g`,
+      '/send-message': `${t('sendMessage.title')} | simon1g`,
+    }[route] || `${t('common.notFoundTitle')} | simon1g`;
+
+    document.title = title;
+  }, [pathname, t]);
   const buildDate = i18n.resolvedLanguage?.startsWith('pl')
     ? __BUILD_DATE_PL__
     : __BUILD_DATE_EN__;
