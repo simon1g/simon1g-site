@@ -148,11 +148,15 @@
         gap: 0;
     }
 
-    .listenbrainz-icon,
-    .listenbrainz-icon-placeholder-wrapper,
     .listenbrainz-state,
     .listenbrainz-platform {
         display: none;
+    }
+
+    .listenbrainz-icon,
+    .listenbrainz-icon-placeholder-wrapper {
+        width: 32px;
+        height: 32px;
     }
 
     .listenbrainz-activity {
