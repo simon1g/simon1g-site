@@ -127,31 +127,15 @@
     gap: 5px;
 }
 
-/* Mobile layout - stack vertically and hide platform */
+/* Mobile: only album cover and song title */
 @media (max-width: 640px) {
-    .listenbrainz-content {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--spacing-sm);
-        padding-top: 5px;
-    }
-
-    .listenbrainz-label {
-        order: -1;
+    .listenbrainz-label,
+    .listenbrainz-state,
+    .listenbrainz-platform {
+        display: none;
     }
 
     .listenbrainz-activity-wrapper {
         width: 100%;
-    }
-
-    .listenbrainz-platform {
-        display: none;
-    }
-}
-
-/* Extra small screens - reduce padding */
-@media (max-width: 480px) {
-    .listenbrainz-content {
-        padding-top: 5px;
     }
 }
