@@ -141,3 +141,10 @@
 .listenbrainz-content[data-level="3"] .listenbrainz-label {
     display: none;
 }
+
+/* line up with the navbar logo on desktop */
+@media (min-width: 901px) {
+    .listenbrainz-content {
+        padding-left: calc(var(--spacing-md) + 0.5rem);
+    }
+}
