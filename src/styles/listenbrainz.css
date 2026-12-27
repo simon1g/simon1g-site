@@ -127,15 +127,17 @@
     gap: 5px;
 }
 
-/* Mobile: only album cover and song title */
-@media (max-width: 640px) {
-    .listenbrainz-label,
-    .listenbrainz-state,
-    .listenbrainz-platform {
-        display: none;
-    }
+/* 1: hide "on ListenBrainz" */
+.listenbrainz-content:is([data-level="1"], [data-level="2"], [data-level="3"]) .listenbrainz-platform {
+    display: none;
+}
 
-    .listenbrainz-activity-wrapper {
-        width: 100%;
-    }
+/* 2: "Now listening to" -> "Listening" */
+.listenbrainz-content:is([data-level="2"], [data-level="3"]) .lb-extra {
+    display: none;
+}
+
+/* 3: only cover, song and artist */
+.listenbrainz-content[data-level="3"] .listenbrainz-label {
+    display: none;
 }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useLayoutEffect } from 'react';
 import { Music, Activity } from 'lucide-react';
 import { useListenBrainz } from '../../context/ListenBrainzContext';
 
@@ -35,6 +35,26 @@ const ActivityContent = ({ activity }) => {
 
 export default function ListenBrainzBar() {
     const { activity, loading } = useListenBrainz();
+    const contentRef = useRef(null);
+
+    useLayoutEffect(() => {
+        const el = contentRef.current;
+        if (!el) return;
+
+        const fit = () => {
+            for (let level = 0; level <= 3; level++) {
+                el.dataset.level = level;
+                const overflowing = [...el.querySelectorAll('.listenbrainz-name, .listenbrainz-state')]
+                    .some((node) => node.scrollWidth > node.clientWidth);
+                if (!overflowing) break;
+            }
+        };
+
+        const observer = new ResizeObserver(fit);
+        observer.observe(el);
+        fit();
+        return () => observer.disconnect();
+    });
 
     if (!activity && !loading) return (
         <div className="listenbrainz-container">
@@ -60,8 +80,10 @@ export default function ListenBrainzBar() {
 
     return (
         <div className="listenbrainz-container">
-            <div className="listenbrainz-content">
-                <span className="listenbrainz-label">Now listening to</span>
+            <div className="listenbrainz-content" ref={contentRef}>
+                <span className="listenbrainz-label">
+                    <span className="lb-extra">Now </span>Listening<span className="lb-extra"> to</span>
+                </span>
                 <div className="listenbrainz-activity-wrapper">
                     {activity.details_url ? (
                         <a
