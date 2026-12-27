@@ -127,31 +127,44 @@
     gap: 5px;
 }
 
-/* Mobile layout - stack vertically and hide platform */
+/* Compact mobile layout showing only the track name */
 @media (max-width: 640px) {
+    :root {
+        --listenbrainz-bar-height: 40px;
+    }
+
     .listenbrainz-content {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--spacing-sm);
-        padding-top: 5px;
+        min-height: 39px;
+        gap: 0;
+        padding: 0 var(--spacing-md);
     }
 
     .listenbrainz-label {
-        order: -1;
+        display: none;
     }
 
     .listenbrainz-activity-wrapper {
         width: 100%;
+        gap: 0;
     }
 
+    .listenbrainz-icon,
+    .listenbrainz-icon-placeholder-wrapper,
+    .listenbrainz-state,
     .listenbrainz-platform {
         display: none;
+    }
+
+    .listenbrainz-activity {
+        width: 100%;
+        min-height: 39px;
     }
 }
 
 /* Extra small screens - reduce padding */
 @media (max-width: 480px) {
     .listenbrainz-content {
-        padding-top: 5px;
+        padding-right: var(--spacing-sm);
+        padding-left: var(--spacing-sm);
     }
 }
