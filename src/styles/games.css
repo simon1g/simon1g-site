@@ -32,6 +32,8 @@
     /* Typical game poster ratio */
     cursor: pointer;
     background-color: var(--card-bg);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 330px;
 }
 
 .game-icon {

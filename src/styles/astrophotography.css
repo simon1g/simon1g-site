@@ -24,6 +24,8 @@
     cursor: pointer;
     aspect-ratio: 1 / 1;
     background-color: var(--card-bg);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 300px;
 }
 
 .astro-img {

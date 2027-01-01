@@ -175,7 +175,7 @@ function jsonResponse(data, cacheable = true) {
         headers: {
             "content-type": "application/json",
             "Cache-Control": cacheable
-                ? "public, max-age=5, s-maxage=5"
+                ? "public, max-age=30, s-maxage=60"
                 : "no-store"
         }
     });

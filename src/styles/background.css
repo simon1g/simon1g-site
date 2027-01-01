@@ -1,25 +1,3 @@
-@keyframes twinkle {
-
-    0%,
-    100% {
-        opacity: 0.3;
-    }
-
-    50% {
-        opacity: 1;
-    }
-}
-
-@keyframes drift {
-    from {
-        transform: translateY(0);
-    }
-
-    to {
-        transform: translateY(-100vh);
-    }
-}
-
 @keyframes shootingStar {
     0% {
         transform: translateX(0) translateY(0) rotate(-45deg) scale(0);
@@ -64,17 +42,12 @@
     pointer-events: none;
 }
 
-.star {
+.star-canvas {
     position: absolute;
-    background: white;
-    border-radius: 50%;
-    opacity: 0.6;
-    box-shadow: 0 0 4px 1px rgba(255, 255, 255, 0.3);
-    will-change: transform;
-}
-
-.star.twinkle {
-    animation: twinkle var(--duration) infinite ease-in-out;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
 }
 
 .shooting-star {
@@ -91,7 +64,7 @@
     position: absolute;
     width: 100%;
     height: 100%;
-    will-change: transform;
+    transition: opacity var(--theme-transition-duration, 0.5s) var(--theme-transition-ease, ease);
 }
 
 /* Light mode: sun on a parabola + clouds, all below navbar and music bar */

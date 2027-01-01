@@ -28,6 +28,7 @@ _site/
 .wrangler/
 coverage/
 .vite/
+.cache/
 .next/
 .venv/
 

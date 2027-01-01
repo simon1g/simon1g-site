@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink } from 'react-router-dom';
 import { Menu, X, Volume2, VolumeX } from 'lucide-react';
@@ -32,36 +32,40 @@ export default function Navbar() {
         return () => document.removeEventListener('keydown', handleKeyDown);
     }, [isOpen]);
 
-    const toggleMenu = () => setIsOpen(!isOpen);
+    const toggleMenu = useCallback(() => setIsOpen((prev) => !prev), []);
 
-    const navItems = [
-        { name: t('nav.home'), path: '/' },
-        { name: t('nav.pixelArt'), path: '/pixelart' },
-        { name: t('nav.photography'), path: '/photography' },
-        { name: t('nav.astrophotography'), path: '/astropics' },
-        { name: t('nav.about'), path: '/about' },
-        { name: t('nav.guestbook'), path: '/guestbook' },
-        { name: t('nav.sendMessage'), path: '/send-message' },
-    ];
+    const handleNavClick = useCallback(() => {
+        playClick();
+        setIsOpen(false);
+    }, [playClick]);
 
-    const navLinksContent = (
-        <>
-            {navItems.map((item) => (
-                <NavLink
-                    key={item.path}
-                    to={item.path}
-                    className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                    onClick={() => {
-                        playClick();
-                        setIsOpen(false);
-                    }}
-                    onMouseEnter={playHover}
-                >
-                    {item.name}
-                </NavLink>
-            ))}
-        </>
-    );
+    const navLinksContent = useMemo(() => {
+        const navItems = [
+            { name: t('nav.home'), path: '/' },
+            { name: t('nav.pixelArt'), path: '/pixelart' },
+            { name: t('nav.photography'), path: '/photography' },
+            { name: t('nav.astrophotography'), path: '/astropics' },
+            { name: t('nav.about'), path: '/about' },
+            { name: t('nav.guestbook'), path: '/guestbook' },
+            { name: t('nav.sendMessage'), path: '/send-message' },
+        ];
+
+        return (
+            <>
+                {navItems.map((item) => (
+                    <NavLink
+                        key={item.path}
+                        to={item.path}
+                        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                        onClick={handleNavClick}
+                        onMouseEnter={playHover}
+                    >
+                        {item.name}
+                    </NavLink>
+                ))}
+            </>
+        );
+    }, [t, handleNavClick, playHover]);
 
     return (
         <>
@@ -70,10 +74,7 @@ export default function Navbar() {
                     <NavLink
                         to="/"
                         className="brand"
-                        onClick={() => {
-                            playClick();
-                            setIsOpen(false);
-                        }}
+                        onClick={handleNavClick}
                         onMouseEnter={playHover}
                     >
                         simon1g

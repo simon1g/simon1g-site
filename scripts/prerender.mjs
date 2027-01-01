@@ -68,12 +68,39 @@ function getLastmod(paths, previousLastmod) {
 
 const dist = path.resolve('dist');
 const serverDir = path.resolve('dist-server');
+const ogCacheDir = path.resolve('.cache/og');
+const OG_TEMPLATE_VERSION = '1';
 const entryFile = fs.readdirSync(serverDir).find((f) => f.startsWith('entry-server.'));
 const { render } = await import(pathToFileURL(path.join(serverDir, entryFile)).href);
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
-const background = fs.readFileSync(path.resolve('src/assets/og/og-background.png'));
-const fontData = fs.readFileSync(path.resolve('src/assets/og/RobotoMono-Bold.ttf'));
+const backgroundPath = path.resolve('src/assets/og/og-background.png');
+const fontPath = path.resolve('src/assets/og/RobotoMono-Bold.ttf');
+const background = fs.readFileSync(backgroundPath);
+const fontData = fs.readFileSync(fontPath);
+const backgroundHash = createHash('sha256').update(background).digest('hex');
+const fontHash = createHash('sha256').update(fontData).digest('hex');
 const backgroundSrc = `data:image/png;base64,${background.toString('base64')}`;
+
+async function getOgImage(meta) {
+  const cacheKey = createHash('sha256')
+    .update(JSON.stringify({
+      v: OG_TEMPLATE_VERSION,
+      title: meta.title,
+      description: meta.description,
+      bg: backgroundHash,
+      font: fontHash,
+    }))
+    .digest('hex')
+    .slice(0, 24);
+  const cachedPath = path.join(ogCacheDir, `${cacheKey}.png`);
+  if (fs.existsSync(cachedPath)) {
+    return fs.readFileSync(cachedPath);
+  }
+  const image = await createOgImage(meta);
+  fs.mkdirSync(ogCacheDir, { recursive: true });
+  fs.writeFileSync(cachedPath, image);
+  return image;
+}
 
 async function createOgImage(meta) {
   const svg = await satori({
@@ -188,7 +215,7 @@ for (const [route, meta] of Object.entries(pages)) {
     const appHtml = await render(route);
     const pageName = route === '/' ? 'home' : route.slice(1).replaceAll('/', '-');
     const imagePath = path.join(dist, 'og', `${pageName}.png`);
-    const image = await createOgImage(meta);
+    const image = await getOgImage(meta);
     fs.mkdirSync(path.dirname(imagePath), { recursive: true });
     fs.writeFileSync(imagePath, image);
     const imageHash = createHash('sha256').update(image).digest('hex').slice(0, 16);
@@ -258,5 +285,4 @@ const sitemap = fs.readFileSync(sitemapPath, 'utf8').replace(/<url>[\s\S]*?<\/ur
   return entry.replace(/<lastmod>.*?<\/lastmod>/, `<lastmod>${lastmod}</lastmod>`);
 });
 fs.writeFileSync(sitemapPath, sitemap);
-fs.cpSync(path.resolve('src/assets/og'), dist, { recursive: true });
 fs.cpSync(path.resolve('src/assets/buttons'), path.join(dist, 'buttons'), { recursive: true });

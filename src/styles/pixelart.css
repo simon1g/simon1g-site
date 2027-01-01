@@ -23,6 +23,8 @@
     aspect-ratio: 1 / 1;
     cursor: pointer;
     background-color: var(--card-bg);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 300px;
 }
 
 .pixel-img {
