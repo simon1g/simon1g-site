@@ -398,6 +398,42 @@ button {
     width: 100%;
 }
 
+.home-links .home-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 0;
+    color: var(--text-color);
+    box-shadow: none;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .home-links .home-btn:hover {
+        transform: translateY(-3px);
+        background: transparent;
+        border-color: #800000;
+        color: white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+}
+
+.home-links .home-btn:active,
+.home-links .home-btn:focus-visible {
+    transform: translateY(-3px);
+    background: transparent;
+    border-color: #800000;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='light'] .home-links .home-btn:hover,
+[data-theme='light'] .home-links .home-btn:active,
+[data-theme='light'] .home-links .home-btn:focus-visible {
+    background: var(--border-color);
+    border-color: #800000;
+    color: #800000;
+}
+
 .site-buttons-section {
     display: flex;
     flex-direction: column;
