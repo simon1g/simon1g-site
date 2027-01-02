@@ -49,22 +49,26 @@
     max-width: 340px;
     color: inherit;
     font: inherit;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     border: 1px solid var(--glass-border);
     cursor: pointer;
     position: relative;
     overflow: hidden;
+    transition: transform var(--rise-duration) var(--rise-easing),
+        border-color var(--rise-duration) var(--rise-easing),
+        box-shadow var(--rise-duration) var(--rise-easing),
+        background var(--rise-duration) var(--rise-easing);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .interest-item:hover {
-        transform: translateY(-5px);
+        transform: translateY(var(--rise-distance));
         border-color: var(--accent-color);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     }
 }
 
 .interest-item.active {
+    transform: translateY(var(--rise-distance));
     border-color: var(--accent-color);
     background: var(--glass-bg);
     box-shadow: 0 0 15px rgba(190, 18, 60, 0.3);
@@ -75,10 +79,6 @@
     .interest-item {
         width: 140px;
         max-width: none;
-    }
-
-    .interest-item.active {
-        transform: scale(1.05);
     }
 
     .interest-inline-description {
@@ -266,7 +266,7 @@
     border-radius: 0;
     text-decoration: none;
     font-weight: 600;
-    transition: all 0.5s ease;
+    transition: all var(--rise-duration) var(--rise-easing);
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
     backdrop-filter: blur(var(--glass-blur));
@@ -276,13 +276,13 @@
 
 @media (hover: hover) and (pointer: fine) {
     .about-social-link:hover {
-        transform: translateY(-3px);
+        transform: translateY(var(--rise-distance));
         box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     }
 }
 
 .about-social-link:active {
-    transform: translateY(-3px);
+    transform: translateY(var(--rise-distance));
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
@@ -525,18 +525,18 @@
     display: inline-flex;
     padding: 0;
     border: 1px solid var(--glass-border);
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all var(--rise-duration) var(--rise-easing);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .about-site-button:hover {
-        transform: translateY(-5px);
+        transform: translateY(var(--rise-distance));
         border-color: var(--accent-color);
     }
 }
 
 .about-site-button:active {
-    transform: translateY(-5px);
+    transform: translateY(var(--rise-distance));
     border-color: var(--accent-color);
 }
 

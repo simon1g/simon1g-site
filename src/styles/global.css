@@ -36,6 +36,11 @@
     /* Theme toggle (sync with html transition) */
     --theme-transition-duration: 0.5s;
     --theme-transition-ease: ease;
+
+    /* Shared rise animation for interactive buttons and cards */
+    --rise-distance: -5px;
+    --rise-duration: 0.5s;
+    --rise-easing: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 [data-theme='light'] {
@@ -337,7 +342,7 @@ button {
     color: var(--text-color);
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all var(--rise-duration) var(--rise-easing);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -345,7 +350,7 @@ button {
 
 @media (hover: hover) and (pointer: fine) {
     .home-btn:hover {
-        transform: translateY(-5px);
+        transform: translateY(var(--rise-distance));
         background: var(--accent-color);
         color: white;
         border-color: var(--accent-color);
@@ -353,7 +358,7 @@ button {
 }
 
 .home-btn:active {
-    transform: translateY(-5px);
+    transform: translateY(var(--rise-distance));
     background: var(--accent-color);
     color: white;
     border-color: var(--accent-color);
@@ -404,12 +409,12 @@ button {
     border-radius: 0;
     color: var(--text-color);
     box-shadow: none;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all var(--rise-duration) var(--rise-easing);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .home-links .home-btn:hover {
-        transform: translateY(-3px);
+        transform: translateY(var(--rise-distance));
         background: transparent;
         border-color: #800000;
         color: white;
@@ -419,7 +424,7 @@ button {
 
 .home-links .home-btn:active,
 .home-links .home-btn:focus-visible {
-    transform: translateY(-3px);
+    transform: translateY(var(--rise-distance));
     background: transparent;
     border-color: #800000;
     color: white;
@@ -466,18 +471,18 @@ button {
     display: inline-flex;
     flex: 0 0 auto;
     border: 1px solid var(--glass-border);
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all var(--rise-duration) var(--rise-easing);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .site-buttons a:hover {
-        transform: translateY(-5px);
+        transform: translateY(var(--rise-distance));
         border-color: var(--accent-color);
     }
 }
 
 .site-buttons a:active {
-    transform: translateY(-5px);
+    transform: translateY(var(--rise-distance));
     border-color: var(--accent-color);
 }
 

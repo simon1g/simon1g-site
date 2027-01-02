@@ -34,18 +34,23 @@
     background-color: var(--card-bg);
     content-visibility: auto;
     contain-intrinsic-size: auto 330px;
+    transition: transform var(--rise-duration) var(--rise-easing);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .game-card:hover {
+        transform: translateY(var(--rise-distance));
+    }
+}
+
+.game-card:active {
+    transform: translateY(var(--rise-distance));
 }
 
 .game-icon {
     width: 100%;
     height: auto;
     display: block;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.game-card:hover .game-icon {
-    transform: scale(1.05);
-    /* Slightly reduced scale effect for larger images to keep it subtle */
 }
 
 .game-card:focus-visible {
